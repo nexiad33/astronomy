@@ -1,5 +1,5 @@
 # Runs when you add or change anything inside gallery/ and rebuilds gallery.json automatically
-name: Build gallery list
+name: Gallery Update Action
 on:
   push:
     paths: ["gallery/**"]
