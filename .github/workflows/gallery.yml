@@ -1,1 +1,22 @@
-
+# Runs when you add or change anything inside gallery/ and rebuilds gallery.json automatically
+name: Build gallery list
+on:
+  push:
+    paths: ["gallery/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python build_gallery.py
+      - run: |
+          git config user.name "gallery-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add gallery.json
+          git diff --staged --quiet || git commit -m "Update gallery list"
+          git push
