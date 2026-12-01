@@ -1,5 +1,5 @@
 # Runs every day at 05:00 UTC and commits the new news.json
-name: Daily news
+name: News (Manual Update)
 on:
   schedule: [{cron: "0 5 * * *"}]
   workflow_dispatch:
