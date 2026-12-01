@@ -28,8 +28,8 @@ section{padding:14px 5vw 60px;min-height:calc(100vh - var(--nav));position:relat
 h2{font-size:2rem;margin-bottom:8px}h2::after{content:"";display:block;width:60px;height:3px;background:var(--accent);margin-top:8px}
 .sub{color:var(--muted);margin:12px 0 22px}
 #home{min-height:100vh;padding-top:var(--nav);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-/* Background photo (Andromeda). To change it, replace andromeda.jpg with another photo */
-#neb{position:fixed;inset:-4%;z-index:-3;background:linear-gradient(rgba(5,7,15,.5),rgba(5,7,15,.5)),url(andromeda.jpg) center/cover no-repeat;animation:kb 120s ease-in-out infinite alternate}
+/* Background photo. To change it, replace background.jpg (same name) with any other photo */
+#neb{position:fixed;inset:-4%;z-index:-3;background:linear-gradient(rgba(5,7,15,.5),rgba(5,7,15,.5)),url(background.jpg) center/cover no-repeat;animation:kb 120s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
 [data-theme=light] #neb{opacity:.22}
 /* Section animations */
@@ -76,16 +76,17 @@ h2{font-size:2rem;margin-bottom:8px}h2::after{content:"";display:block;width:60p
 .loc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}.loc input{flex:1;min-width:160px;max-width:280px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit}
 #cWx{min-height:340px}#newsGrid{min-height:240px}
 /* Stellarium: heading and buttons share one row, the sky fills the rest of the screen */
-#stellarium{padding-bottom:14px}
+#stellarium,#skymap{padding-bottom:14px}
 .stel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.stel-head h2{margin:0}.stel-head .bar{margin:0}
-#stelFrame{height:calc(100vh - var(--nav) - 108px);min-height:340px}
-@media(max-width:700px){#stelFrame{height:calc(100vh - var(--nav) - 160px)}}
+#stelFrame,#skyFrame{height:calc(100vh - var(--nav) - 108px);min-height:340px}
+@media(max-width:700px){#stelFrame,#skyFrame{height:calc(100vh - var(--nav) - 160px)}}
+.about{max-width:800px;font-size:1.12rem;line-height:1.85;margin-top:18px}
 .sites-h{margin:34px 0 4px;letter-spacing:.14em;color:var(--accent);font-size:1.15rem}
 .moon3d{display:block;border-radius:50%}
-.wxg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.wxg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
 .wxc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:.85rem}
 .wxh{display:flex;justify-content:space-between;align-items:center}.wxh b{font-size:1rem;text-transform:capitalize}
-.wxc .row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}.wxc .row span{color:var(--muted)}
+.wxc .row{display:flex;justify-content:space-between;gap:8px;white-space:nowrap;font-size:.8rem;padding:4px 0;border-bottom:1px solid var(--line)}.wxc .row span{color:var(--muted)}
 .bar2{height:6px;border-radius:3px;background:var(--line);margin:10px 0;overflow:hidden}.bar2 i{display:block;height:100%}
 @media(max-width:700px){.dow span{font-size:.65rem;padding:6px 0}.days,.dow{gap:4px}.day{min-height:84px;padding:6px;border-left-width:3px}.drow{flex-direction:column;gap:2px;align-items:flex-start}.drow img{width:34px;height:34px}.ptxt strong,.chips,.ast{display:none}.ptxt span{font-size:.7rem}.dtop b{font-size:.9rem}.dtop em{display:none}.detail{grid-template-columns:1fr}}
 /* ===== NEWS ===== */
@@ -96,7 +97,10 @@ h2{font-size:2rem;margin-bottom:8px}h2::after{content:"";display:block;width:60p
 /* ===== GALLERY ===== */
 .thumb{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:10px;cursor:pointer}
 #lightbox{position:fixed;inset:0;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;z-index:100}
-#lightbox.on{display:flex}#lightbox img{max-width:94vw;max-height:92vh}
+#lightbox.on{display:flex}#lightbox img{max-width:88vw;max-height:90vh;border-radius:6px;box-shadow:0 10px 50px rgba(0,0,0,.6)}
+.lbb{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;width:48px;height:48px;border-radius:50%;font-size:1.8rem;line-height:1;cursor:pointer}.lbb:hover{background:var(--accent);color:#1a0d00}
+.lbp{left:16px;top:50%;transform:translateY(-50%)}.lbn{right:16px;top:50%;transform:translateY(-50%)}.lbx{right:16px;top:16px;font-size:1.2rem}
+#lbCount{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;font-size:.9rem;background:rgba(0,0,0,.5);padding:3px 12px;border-radius:99px}
 footer{text-align:center;color:var(--muted);padding:30px;font-size:.85rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -112,6 +116,7 @@ footer{text-align:center;color:var(--muted);padding:30px;font-size:.85rem}
     <li><a href="#home" data-i="nav_home"></a></li>
     <li><a href="#calendar" data-i="nav_cal"></a></li>
     <li><a href="#stellarium" data-i="nav_stel"></a></li>
+    <li><a href="#skymap" data-i="nav_sky"></a></li>
     <li><a href="#news" data-i="nav_news"></a></li>
     <li><a href="#gallery" data-i="nav_gal"></a></li>
     <li><a href="#about" data-i="nav_about"></a></li>
@@ -152,6 +157,19 @@ footer{text-align:center;color:var(--muted);padding:30px;font-size:.85rem}
   <iframe id="stelFrame" class="frame" loading="lazy" allowfullscreen allow="geolocation; fullscreen"></iframe>
 </section>
 
+<!-- ===== SKY MAP: shows skymap.pdf (replace that file in GitHub with your own PDF, keep the same name) ===== -->
+<section id="skymap">
+  <div class="stel-head">
+    <h2 data-i="nav_sky"></h2>
+    <div class="bar">
+      <button class="btn" onclick="fs('skyFrame')" data-i="fullscreen"></button>
+      <a class="btn ghost" href="skymap.pdf" target="_blank" rel="noopener" data-i="open_pdf"></a>
+      <a class="btn ghost" href="skymap.pdf" download data-i="dl_pdf"></a>
+    </div>
+  </div>
+  <iframe id="skyFrame" class="frame" loading="lazy" allowfullscreen src="skymap.pdf#view=Fit"></iframe>
+</section>
+
 <!-- ===== SPACE NEWS: filled from news.json (updated daily by GitHub Action) ===== -->
 <section id="news">
   <h2 data-i="nav_news"></h2>
@@ -169,28 +187,28 @@ footer{text-align:center;color:var(--muted);padding:30px;font-size:.85rem}
 <!-- ===== ABOUT: write your own text here (both languages) in I18N: about_text ===== -->
 <section id="about">
   <h2 data-i="nav_about"></h2>
-  <p class="sub" data-i="about_text"></p>
+  <p class="about" data-i="about_text"></p>
 </section>
 
-<footer>© Nexiad Astro</footer>
+<footer data-i="footer"></footer>
 <div id="dayModal" class="modal"><div class="mbox" id="mBox" role="dialog"><div class="mctl"><button id="mPrev" aria-label="previous">&#8249;</button><button id="mNext" aria-label="next">&#8250;</button><button id="mClose" aria-label="close">&#10005;</button></div><div id="mBody"></div></div></div>
-<div id="lightbox"><img alt=""></div>
+<div id="lightbox"><button class="lbb lbp" id="lbPrev" aria-label="previous">&#8249;</button><img id="lbImg" alt=""><button class="lbb lbn" id="lbNext" aria-label="next">&#8250;</button><button class="lbb lbx" id="lbClose" aria-label="close">&#10005;</button><div id="lbCount"></div></div>
 
 <script>
 /* ===== TEXTS: edit English (en) and Greek (el) here ===== */
 const I18N={
- en:{nav_home:"Home",nav_cal:"Calendar",nav_stel:"Stellarium",nav_news:"Space News",nav_gal:"Gallery",nav_about:"About",
+ en:{nav_home:"Home",nav_cal:"Calendar",nav_stel:"Stellarium",nav_news:"Space News",nav_sky:"Sky Map",open_pdf:"Open in new tab",dl_pdf:"Download PDF",footer:"⭐ Created by Giorgos Kontos via Claude Code | All rights reserved",nav_gal:"Gallery",nav_about:"About me",
   hero_text:"Observing the night sky from Rhodes, Greece.",hero_btn:"Explore the sky",
   cal_sub:"Night sky calendar: Moon phases, meteor showers, eclipses and darkness times.",stel_sub:"Live night sky over Rhodes, Greece.",
   fullscreen:"Fullscreen",open_src:"Open original site",news_sub:"Latest astronomy news from timeanddate.com. Updated daily.",
   news_empty:"Open the latest astronomy news on timeanddate.com",gal_empty:"No albums yet.",all:"All",
-  about_text:"My name is Giorgos, and I’m an amateur astronomer based in Rhodes, Greece. Watching the night sky was always a big thing for me, evolving from simple childhood curiosity into a dedicated passion for exploring the cosmos. Living on an island surrounded by the Aegean gives me a unique vantage point to observe everything from lunar craters to distant deep-sky objects. Whether I’m tracking planets through my telescope or chasing meteor showers away from the city lights, I love capturing the quiet beauty of the universe and sharing the wonders of stargazing with others.",cal_today:"Today",wx_title:"Observing conditions for the next 7 nights",sunrise:"Sunrise",sunset:"Sunset",moonrise:"Moonrise",moonset:"Moonset",dark_from:"Darkness starts",dark_to:"Darkness ends",illum:"illuminated",events:"Events",no_events:"No listed events",cloud:"Cloud",r_good:"Good",zodiac:"Moon zodiac",age:"Moon age",days:"days",azim:"Moon azimuth",altit:"Moon altitude",ast:"Astro night",no_event:"No listed event",loc_ph:"Search a city, e.g. Athens",loc_go:"Search",loc_geo:"Use my location",loc_reset:"Rhodes, Greece",loc_none:"No results",loc_mine:"My location",sites_h:"ASTRONOMY WEBSITES",dark_win:"Darkness",r_fair:"Fair",r_poor:"Poor",c_layers:"Cloud low / mid / high",wind:"Wind (average)",gusts:"Wind gusts (max)",seeing:"Seeing",transp:"Transparency",temp:"Temp, humidity",at:"at",link_mb:"Meteoblue seeing charts",link_wind:"Windy map",wx_note:"Cloud, wind and gusts come from Open-Meteo, averaged over the dark hours of each night. For seeing and wind maps use the websites below."},
- el:{nav_home:"Αρχική",nav_cal:"Ημερολόγιο",nav_stel:"Stellarium",nav_news:"Νέα Διαστήματος",nav_gal:"Γκαλερί",nav_about:"Σχετικά",
+  about_text:"My name is Giorgos, and I’m an amateur astronomer based in Rhodes, Greece. Watching the night sky was always a big thing for me, evolving from simple childhood curiosity into a dedicated passion for exploring the cosmos. Living on an island surrounded by the Aegean gives me a unique vantage point to observe everything from lunar craters to distant deep-sky objects. Whether I’m tracking planets through my telescope or chasing meteor showers away from the city lights, I love capturing the quiet beauty of the universe and sharing the wonders of stargazing with others.",cal_today:"Today",wx_title:"Observing conditions for the next 7 nights (from darkness starts to darkness ends)",sunrise:"Sunrise",sunset:"Sunset",moonrise:"Moonrise",moonset:"Moonset",dark_from:"Darkness starts",dark_to:"Darkness ends",illum:"illuminated",events:"Events",no_events:"No listed events",cloud:"Cloud",r_good:"Good",zodiac:"Moon zodiac",age:"Moon age",days:"days",merid:"Meridian transit (Moon at its highest)",ast:"Astro night",no_event:"No listed event",loc_ph:"Search a city, e.g. Athens",loc_go:"Search",loc_geo:"Use my location",loc_reset:"Rhodes, Greece",loc_none:"No results",loc_mine:"My location",sites_h:"ASTRONOMY WEBSITES",dark_win:"Darkness",r_fair:"Fair",r_poor:"Poor",c_layers:"Cloud L / M / H",wind:"Wind (avg)",gusts:"Gusts (max)",seeing:"Seeing",transp:"Transparency",temp:"Temp, humidity",at:"at",link_mb:"Meteoblue seeing charts",link_wind:"Windy map",wx_note:"Cloud, wind and gusts come from Open-Meteo, averaged over the dark hours of each night. For seeing and wind maps use the websites below."},
+ el:{nav_home:"Αρχική",nav_cal:"Ημερολόγιο",nav_stel:"Stellarium",nav_news:"Νέα Διαστήματος",nav_sky:"Χάρτης Ουρανού",open_pdf:"Άνοιγμα σε νέα καρτέλα",dl_pdf:"Λήψη PDF",footer:"⭐ Δημιουργήθηκε από τον Giorgos Kontos μέσω Claude Code | Με επιφύλαξη παντός δικαιώματος",nav_gal:"Γκαλερί",nav_about:"Σχετικά με εμένα",
   hero_text:"Παρατηρώντας τον νυχτερινό ουρανό από τη Ρόδο.",hero_btn:"Εξερεύνησε τον ουρανό",
-  cal_sub:"Ημερολόγιο νυχτερινού ουρανού για τη Ρόδο: φάσεις Σελήνης, βροχές μετεωριτών, εκλείψεις και ώρες σκότους.",stel_sub:"Ζωντανός νυχτερινός ουρανός πάνω από τη Ρόδο.",
+  cal_sub:"Ημερολόγιο νυχτερινού ουρανού: φάσεις Σελήνης, βροχές μετεωριτών, εκλείψεις και ώρες σκότους.",stel_sub:"Ζωντανός νυχτερινός ουρανός πάνω από τη Ρόδο.",
   fullscreen:"Πλήρης οθόνη",open_src:"Άνοιγμα αρχικής σελίδας",news_sub:"Τελευταία νέα αστρονομίας από το timeanddate.com. Ενημερώνεται καθημερινά.",
   news_empty:"Άνοιξε τα τελευταία νέα αστρονομίας στο timeanddate.com",gal_empty:"Δεν υπάρχουν άλμπουμ ακόμα.",all:"Όλα",
-  about_text:"Σύντομα θα γράψω κάτι για μένα.",cal_today:"Σήμερα",wx_title:"Συνθήκες παρατήρησης για τις επόμενες 7 νύχτες (από την έναρξη έως τη λήξη του σκότους)",sunrise:"Ανατολή Ηλίου",sunset:"Δύση Ηλίου",moonrise:"Ανατολή Σελήνης",moonset:"Δύση Σελήνης",dark_from:"Έναρξη σκότους",dark_to:"Λήξη σκότους",illum:"φωτισμένη",events:"Γεγονότα",no_events:"Κανένα γεγονός",cloud:"Νέφωση",r_good:"Καλό",zodiac:"Ζώδιο Σελήνης",age:"Ηλικία Σελήνης",days:"ημέρες",azim:"Αζιμούθιο Σελήνης",altit:"Ύψος Σελήνης",ast:"Αστρονομική νύχτα",no_event:"Κανένα γεγονός",loc_ph:"Αναζήτηση πόλης, π.χ. Αθήνα",loc_go:"Αναζήτηση",loc_geo:"Η τοποθεσία μου",loc_reset:"Ρόδος, Ελλάδα",loc_none:"Κανένα αποτέλεσμα",loc_mine:"Η τοποθεσία μου",sites_h:"ΑΣΤΡΟΝΟΜΙΚΟΙ ΙΣΤΟΤΟΠΟΙ",dark_win:"Σκοτάδι",r_fair:"Μέτριο",r_poor:"Κακό",c_layers:"Νέφωση χαμηλή / μέση / ψηλή",wind:"Άνεμος (μέσος)",gusts:"Ριπές ανέμου (μέγιστο)",seeing:"Seeing",transp:"Διαφάνεια",temp:"Θερμοκρασία, υγρασία",at:"στις",link_mb:"Γραφήματα seeing Meteoblue",link_wind:"Χάρτης Windy",wx_note:"Η νέφωση, ο άνεμος και οι ριπές προέρχονται από το Open-Meteo, κατά μέσο όρο στις ώρες σκότους κάθε νύχτας. Για seeing και χάρτες ανέμου δες τους ιστοτόπους παρακάτω."}
+  about_text:"Με λένε Γιώργο και είμαι ερασιτέχνης αστρονόμος από τη Ρόδο. Η παρατήρηση του νυχτερινού ουρανού ήταν πάντα κάτι σημαντικό για μένα, και από μια απλή παιδική περιέργεια εξελίχθηκε σε ένα αφοσιωμένο πάθος για την εξερεύνηση του σύμπαντος. Το να ζω σε ένα νησί που περιβάλλεται από το Αιγαίο μου προσφέρει ένα μοναδικό σημείο παρατήρησης, από τους κρατήρες της Σελήνης μέχρι μακρινά αντικείμενα του βαθέος ουρανού. Είτε παρακολουθώ τους πλανήτες μέσα από το τηλεσκόπιό μου είτε κυνηγώ βροχές διαττόντων αστέρων μακριά από τα φώτα της πόλης, λατρεύω να αποτυπώνω την ήσυχη ομορφιά του σύμπαντος και να μοιράζομαι τα θαύματα της παρατήρησης των άστρων με τους άλλους.",cal_today:"Σήμερα",wx_title:"Συνθήκες παρατήρησης για τις επόμενες 7 νύχτες (από την έναρξη έως τη λήξη του σκότους)",sunrise:"Ανατολή Ηλίου",sunset:"Δύση Ηλίου",moonrise:"Ανατολή Σελήνης",moonset:"Δύση Σελήνης",dark_from:"Έναρξη σκότους",dark_to:"Λήξη σκότους",illum:"φωτισμένη",events:"Γεγονότα",no_events:"Κανένα γεγονός",cloud:"Νέφωση",r_good:"Καλό",zodiac:"Ζώδιο Σελήνης",age:"Ηλικία Σελήνης",days:"ημέρες",merid:"Μεσουράνημα (η Σελήνη στο υψηλότερο σημείο)",ast:"Αστρονομική νύχτα",no_event:"Κανένα γεγονός",loc_ph:"Αναζήτηση πόλης, π.χ. Αθήνα",loc_go:"Αναζήτηση",loc_geo:"Η τοποθεσία μου",loc_reset:"Ρόδος, Ελλάδα",loc_none:"Κανένα αποτέλεσμα",loc_mine:"Η τοποθεσία μου",sites_h:"ΑΣΤΡΟΝΟΜΙΚΟΙ ΙΣΤΟΤΟΠΟΙ",dark_win:"Σκοτάδι",r_fair:"Μέτριο",r_poor:"Κακό",c_layers:"Νέφωση Χ / Μ / Υ",wind:"Άνεμος (μέσος)",gusts:"Ριπές (μέγ.)",seeing:"Seeing",transp:"Διαφάνεια",temp:"Θερμοκρασία, υγρασία",at:"στις",link_mb:"Γραφήματα seeing Meteoblue",link_wind:"Χάρτης Windy",wx_note:"Η νέφωση, ο άνεμος και οι ριπές προέρχονται από το Open-Meteo, κατά μέσο όρο στις ώρες σκότους κάθε νύχτας. Για seeing και χάρτες ανέμου δες τους ιστοτόπους παρακάτω."}
 };
 let lang=localStorage.getItem("lang")||"en";
 function t(k){return I18N[lang][k]||k}
@@ -224,10 +242,16 @@ function renderGallery(){
  A.innerHTML=[""].concat(names).map(n=>`<button class="btn ${n===cur?"":"ghost"}" data-a="${n}">${n||t("all")}</button>`).join("");
  A.querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.a;renderGallery()});
  const list=(cur?[cur]:names).flatMap(n=>gal[n]);
- P.innerHTML=list.map(f=>`<img class="thumb" loading="lazy" src="${encodeURI(f)}" alt="">`).join("");
- P.querySelectorAll("img").forEach(i=>i.onclick=()=>{lightbox.firstElementChild.src=i.src;lightbox.classList.add("on")})}
-lightbox.onclick=()=>lightbox.classList.remove("on");
-addEventListener("keydown",e=>{if(e.key==="Escape")lightbox.classList.remove("on")});
+ gl=list.map(f=>encodeURI(f));P.innerHTML=gl.map(f=>`<img class="thumb" loading="lazy" src="${f}" alt="">`).join("");
+ P.querySelectorAll("img").forEach((i,n)=>i.onclick=()=>openLb(n))}
+/* Gallery slideshow: arrows on screen, keyboard left and right, swipe on phones */
+let gl=[],gi=0;
+function openLb(n){if(!gl.length)return;gi=(n+gl.length)%gl.length;lbImg.src=gl[gi];lbCount.textContent=(gi+1)+" / "+gl.length;lightbox.classList.add("on")}
+const closeLb=()=>lightbox.classList.remove("on");
+lbPrev.onclick=e=>{e.stopPropagation();openLb(gi-1)};lbNext.onclick=e=>{e.stopPropagation();openLb(gi+1)};lbClose.onclick=closeLb;
+lightbox.onclick=e=>{if(e.target===lightbox)closeLb()};
+addEventListener("keydown",e=>{if(!lightbox.classList.contains("on"))return;if(e.key==="ArrowLeft")openLb(gi-1);if(e.key==="ArrowRight")openLb(gi+1);if(e.key==="Escape")closeLb()});
+{let x0=0;lightbox.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});lightbox.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)openLb(gi+(dx<0?1:-1))})}
 /* ===== CALENDAR: our own calculations for Rhodes (no outside data except the weather strip) ===== */
 let LAT=36.43,LNG=28.22,TZ="Europe/Athens",LOCNAME="Rhodes, Greece";const RAD=Math.PI/180,DAY=864e5,OBL=RAD*23.4397;
 const jd=ts=>ts/DAY+2440587.5-2451545;
@@ -241,8 +265,9 @@ const sunAlt=ts=>{const d=jd(ts);return altOf(sunPos(d),d)}, moonAlt=ts=>{const 
 const elong=ts=>{const d=jd(ts);return(((moonPos(d).l-sunPos(d).l)%(2*Math.PI))+2*Math.PI)%(2*Math.PI)};
 const tzOff=ts=>new Date(new Date(ts).toLocaleString("en-US",{timeZone:TZ}))-new Date(new Date(ts).toLocaleString("en-US",{timeZone:"UTC"}));
 const dayStart=(y,m,d)=>Date.UTC(y,m,d)-tzOff(Date.UTC(y,m,d,12));
-function cross(fn,th,t0,t1){let up=null,down=null,pv=fn(t0)-th;for(let t=t0+3e5;t<=t1;t+=3e5){const v=fn(t)-th;if(pv<0&&v>=0&&!up)up=t;if(pv>=0&&v<0&&!down)down=t;pv=v}return{up,down}}
-const hm=t=>t?new Date(t).toLocaleTimeString("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit"}):"—";
+function bis(fn,th,a,b){const lo=fn(a)-th<0;for(let i=0;i<24;i++){const m=(a+b)/2;if((fn(m)-th<0)===lo)a=m;else b=m}return(a+b)/2}
+function cross(fn,th,t0,t1){let up=null,down=null,pv=fn(t0)-th,pt=t0;for(let t=t0+3e5;t<=t1;t+=3e5){const v=fn(t)-th;if(pv<0&&v>=0&&!up)up=bis(fn,th,pt,t);if(pv>=0&&v<0&&!down)down=bis(fn,th,pt,t);pv=v;pt=t}return{up,down}}
+const hm=t=>t?new Date(Math.round(t/6e4)*6e4).toLocaleTimeString("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit"}):"—";
 
 /* 3D Moon: each icon is a lit sphere, drawn pixel by pixel with the real Sun direction for that day. p = phase 0..1 (0 new, 0.5 full) */
 const MARIA=[[-.25,-.35,.3,.5],[.12,-.33,.2,.5],[.3,-.1,.24,.5],[.52,.12,.18,.45],[.68,-.27,.1,.5],[-.62,-.05,.38,.4],[-.25,.38,.22,.4],[-.62,.38,.13,.4],[.42,.25,.1,.4]];
@@ -300,20 +325,19 @@ function renderCal(){
 }
 /* ===== DAY POPUP: a compact card next to the day you pressed (centered on small screens) ===== */
 const ZOD={en:["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"],el:["Κριός","Ταύρος","Δίδυμοι","Καρκίνος","Λέων","Παρθένος","Ζυγός","Σκορπιός","Τοξότης","Αιγόκερως","Υδροχόος","Ιχθύες"]},ZG="♈♉♊♋♌♍♎♏♐♑♒♓";
-const CMP={en:["N","NE","E","SE","S","SW","W","NW"],el:["Β","ΒΑ","Α","ΝΑ","Ν","ΝΔ","Δ","ΒΔ"]};
-function azAlt(ts){const d=jd(ts),c=moonPos(d),H=RAD*(280.16+360.9856235*d)+RAD*LNG-c.ra,p=RAD*LAT;
- return{alt:Math.asin(Math.sin(p)*Math.sin(c.dec)+Math.cos(p)*Math.cos(c.dec)*Math.cos(H))/RAD,az:(Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(p)-Math.tan(c.dec)*Math.cos(p))/RAD+180+360)%360}}
+/* Moon meridian transit: the moment the Moon crosses the north to south line and is at its highest */
+function moonSinH(ts){const d=jd(ts),c=moonPos(d);return Math.sin(RAD*(280.16+360.9856235*d)+RAD*LNG-c.ra)}
 function openDay(a){
  const d=csel,t0=dayStart(cy,cm,d),e=elong(t0+12*36e5),p=e/(2*Math.PI),k=(1-Math.cos(e))/2,pe=phaseEvent(t0);
  const s=cross(sunAlt,-.833,t0,t0+DAY),m=cross(moonAlt,.125,t0,t0+DAY),dk=cross(sunAlt,-18,t0+12*36e5,t0+36*36e5),ev=evsOn(cy,cm,d);
  const lon=((moonPos(jd(t0+12*36e5)).l/RAD)%360+360)%360,zi=Math.floor(lon/30),zd=Math.floor(lon%30);
- const isToday=cy===now0.getFullYear()&&cm===now0.getMonth()&&d===now0.getDate(),ts=isToday?Date.now():t0+22*36e5,aa=azAlt(ts),tl=hm(ts),to=lang==="el"?"έως":"to";
+ const to=lang==="el"?"έως":"to",mer=cross(moonSinH,0,t0,t0+DAY).up;
  const tile=(ic,lab,val,cls="")=>`<div class="tile ${cls}"><i>${ic}</i><div><small>${lab}</small><b>${val}</b></div></div>`;
  mBody.innerHTML=`<div class="mhead">${moonSVG(p,60)}<div><h3>${new Date(cy,cm,d).toLocaleDateString(locale(),{weekday:"short",day:"numeric",month:"long",year:"numeric"})}</h3>
  <div class="mph">${PH[lang][Math.round(p*8)%8]}, ${(k*100).toFixed(1)}% ${t("illum")}</div><div class="msub">${t("ast")}: ${hm(dk.down)} ${to} ${hm(dk.up)}</div></div></div>
  ${pe?`<div class="pev">${PH[lang][pe.q*2]} ${t("at")} ${hm(pe.t)}</div>`:""}
  <div class="tiles">${tile(ZG[zi],t("zodiac"),ZOD[lang][zi]+" "+zd+"°")}${tile("◐",t("age"),(p*29.53).toFixed(1)+" "+t("days"))}
- ${tile("🧭",t("azim")+" · "+tl,Math.round(aa.az)+"° "+CMP[lang][Math.round(aa.az/45)%8])}${tile("📐",t("altit")+" · "+tl,aa.alt.toFixed(1)+"°")}
+ ${tile("↥",t("merid"),hm(mer),"wide")}
  ${tile("☾↑",t("moonrise"),hm(m.up))}${tile("☾↓",t("moonset"),hm(m.down))}${tile("☀↑",t("sunrise"),hm(s.up))}${tile("☀↓",t("sunset"),hm(s.down))}
  ${tile("🌃",t("dark_from"),hm(dk.down))}${tile("🌅",t("dark_to"),hm(dk.up))}
  ${tile("📅",t("events"),ev.length?ev.map(v=>`<span class="evr">${chip(v.t)} ${v.n}</span>`).join("<br>"):t("no_event"),"wide")}</div>`;
@@ -332,13 +356,15 @@ addEventListener("keydown",e=>{if(!dayModal.classList.contains("on"))return;if(e
 
 const SITES=()=>[
  ["Meteoblue",LOCNAME==="Rhodes, Greece"?"https://www.meteoblue.com/en/weather/outdoorsports/seeing/rhodes_greece_400666":"https://www.meteoblue.com/en/search?query="+encodeURIComponent(LOCNAME),"Seeing and astronomy forecast","Seeing και πρόγνωση αστρονομίας"],
+ ["The Sky Live","https://theskylive.com/","A Complete Guide to the Solar System and the Night Sky","Πλήρης οδηγός για το Ηλιακό Σύστημα και τον νυχτερινό ουρανό"],
+ ["Clear Outside",LOCNAME==="Rhodes, Greece"?"https://clearoutside.com/forecast/36.44/28.23":`https://clearoutside.com/forecast/${LAT.toFixed(2)}/${LNG.toFixed(2)}`,"Secondary Seeing and astronomy forecast","Δευτερεύον seeing και πρόγνωση αστρονομίας"],
  ["Windy",`https://www.windy.com/${LAT}/${LNG}?${LAT},${LNG},9`,"Wind, gusts and weather maps","Άνεμος, ριπές και χάρτες καιρού"],
  ["After Dark Calendar","https://www.astromaniacmagazine.com/after-dark-calendar","Monthly sky calendar","Μηνιαίο ημερολόγιο ουρανού"],
  ["Sky Map","https://sky-map.org/","Interactive sky atlas","Διαδραστικός χάρτης ουρανού"],
  ["In The Sky","https://in-the-sky.org/ephemeris.php","Positions of planets and objects","Θέσεις πλανητών και αντικειμένων"],
  ["Solar System Scope","https://www.solarsystemscope.com/","3D solar system explorer","Τρισδιάστατο ηλιακό σύστημα"],
  ["NASA","https://eyes.nasa.gov/apps/solar-system/#/home","NASA solar system in 3D","Το ηλιακό σύστημα της NASA σε 3D"],
- ["Time & Date","https://www.timeanddate.com/astronomy/","Sun, Moon and sky events","Ήλιος, Σελήνη και αστρονομικά γεγονότα"]];
+ ["Time &amp; Date","https://www.timeanddate.com/astronomy/","Sun, Moon and sky events","Ήλιος, Σελήνη και αστρονομικά γεγονότα"]];
 function renderLinks(){sites.innerHTML=SITES().map(x=>`<a class="card" target="_blank" rel="noopener" href="${x[1]}"><div class="b"><h3>${x[0]}</h3><small>${x[lang==="el"?3:2]}</small></div></a>`).join("")}
 function renderWx(){
  cWx.innerHTML=wx.map(w=>{const good=w.c<25,fair=w.c<60,col=good?"#5fd38d":fair?"#ffb36b":"#ff5470";
