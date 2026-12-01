@@ -181,10 +181,10 @@ footer{text-align:center;color:var(--muted);padding:30px;font-size:.85rem}
 const I18N={
  en:{nav_home:"Home",nav_cal:"Calendar",nav_stel:"Stellarium",nav_news:"Space News",nav_gal:"Gallery",nav_about:"About",
   hero_text:"Observing the night sky from Rhodes, Greece.",hero_btn:"Explore the sky",
-  cal_sub:"Night sky calendar for Rhodes: Moon phases, meteor showers, eclipses and darkness times.",stel_sub:"Live night sky over Rhodes, Greece.",
+  cal_sub:"Night sky calendar: Moon phases, meteor showers, eclipses and darkness times.",stel_sub:"Live night sky over Rhodes, Greece.",
   fullscreen:"Fullscreen",open_src:"Open original site",news_sub:"Latest astronomy news from timeanddate.com. Updated daily.",
   news_empty:"Open the latest astronomy news on timeanddate.com",gal_empty:"No albums yet.",all:"All",
-  about_text:"About me coming soon.",cal_today:"Today",wx_title:"Observing conditions for the next 7 nights (from darkness starts to darkness ends)",sunrise:"Sunrise",sunset:"Sunset",moonrise:"Moonrise",moonset:"Moonset",dark_from:"Darkness starts",dark_to:"Darkness ends",illum:"illuminated",events:"Events",no_events:"No listed events",cloud:"Cloud",r_good:"Good",zodiac:"Moon zodiac",age:"Moon age",days:"days",azim:"Moon azimuth",altit:"Moon altitude",ast:"Astro night",no_event:"No listed event",loc_ph:"Search a city, e.g. Athens",loc_go:"Search",loc_geo:"Use my location",loc_reset:"Rhodes, Greece",loc_none:"No results",loc_mine:"My location",sites_h:"ASTRONOMY WEBSITES",dark_win:"Darkness",r_fair:"Fair",r_poor:"Poor",c_layers:"Cloud low / mid / high",wind:"Wind (average)",gusts:"Wind gusts (max)",seeing:"Seeing",transp:"Transparency",temp:"Temp, humidity",at:"at",link_mb:"Meteoblue seeing charts",link_wind:"Windy map",wx_note:"Cloud, wind and gusts come from Open-Meteo, averaged over the dark hours of each night. For seeing and wind maps use the websites below."},
+  about_text:"My name is Giorgos, and I’m an amateur astronomer based in Rhodes, Greece. Watching the night sky was always a big thing for me, evolving from simple childhood curiosity into a dedicated passion for exploring the cosmos. Living on an island surrounded by the Aegean gives me a unique vantage point to observe everything from lunar craters to distant deep-sky objects. Whether I’m tracking planets through my telescope or chasing meteor showers away from the city lights, I love capturing the quiet beauty of the universe and sharing the wonders of stargazing with others.",cal_today:"Today",wx_title:"Observing conditions for the next 7 nights",sunrise:"Sunrise",sunset:"Sunset",moonrise:"Moonrise",moonset:"Moonset",dark_from:"Darkness starts",dark_to:"Darkness ends",illum:"illuminated",events:"Events",no_events:"No listed events",cloud:"Cloud",r_good:"Good",zodiac:"Moon zodiac",age:"Moon age",days:"days",azim:"Moon azimuth",altit:"Moon altitude",ast:"Astro night",no_event:"No listed event",loc_ph:"Search a city, e.g. Athens",loc_go:"Search",loc_geo:"Use my location",loc_reset:"Rhodes, Greece",loc_none:"No results",loc_mine:"My location",sites_h:"ASTRONOMY WEBSITES",dark_win:"Darkness",r_fair:"Fair",r_poor:"Poor",c_layers:"Cloud low / mid / high",wind:"Wind (average)",gusts:"Wind gusts (max)",seeing:"Seeing",transp:"Transparency",temp:"Temp, humidity",at:"at",link_mb:"Meteoblue seeing charts",link_wind:"Windy map",wx_note:"Cloud, wind and gusts come from Open-Meteo, averaged over the dark hours of each night. For seeing and wind maps use the websites below."},
  el:{nav_home:"Αρχική",nav_cal:"Ημερολόγιο",nav_stel:"Stellarium",nav_news:"Νέα Διαστήματος",nav_gal:"Γκαλερί",nav_about:"Σχετικά",
   hero_text:"Παρατηρώντας τον νυχτερινό ουρανό από τη Ρόδο.",hero_btn:"Εξερεύνησε τον ουρανό",
   cal_sub:"Ημερολόγιο νυχτερινού ουρανού για τη Ρόδο: φάσεις Σελήνης, βροχές μετεωριτών, εκλείψεις και ώρες σκότους.",stel_sub:"Ζωντανός νυχτερινός ουρανός πάνω από τη Ρόδο.",
@@ -331,14 +331,14 @@ addEventListener("resize",closeDay);
 addEventListener("keydown",e=>{if(!dayModal.classList.contains("on"))return;if(e.key==="Escape")closeDay();if(e.key==="ArrowLeft")stepDay(-1);if(e.key==="ArrowRight")stepDay(1)});
 
 const SITES=()=>[
- ["Meteoblue Seeing",LOCNAME==="Rhodes, Greece"?"https://www.meteoblue.com/en/weather/outdoorsports/seeing/rhodes_greece_400666":"https://www.meteoblue.com/en/search?query="+encodeURIComponent(LOCNAME),"Seeing and astronomy forecast","Seeing και πρόγνωση αστρονομίας"],
+ ["Meteoblue",LOCNAME==="Rhodes, Greece"?"https://www.meteoblue.com/en/weather/outdoorsports/seeing/rhodes_greece_400666":"https://www.meteoblue.com/en/search?query="+encodeURIComponent(LOCNAME),"Seeing and astronomy forecast","Seeing και πρόγνωση αστρονομίας"],
  ["Windy",`https://www.windy.com/${LAT}/${LNG}?${LAT},${LNG},9`,"Wind, gusts and weather maps","Άνεμος, ριπές και χάρτες καιρού"],
- ["Astromaniac After Dark Calendar","https://www.astromaniacmagazine.com/after-dark-calendar","Monthly sky calendar","Μηνιαίο ημερολόγιο ουρανού"],
+ ["After Dark Calendar","https://www.astromaniacmagazine.com/after-dark-calendar","Monthly sky calendar","Μηνιαίο ημερολόγιο ουρανού"],
  ["Sky Map","https://sky-map.org/","Interactive sky atlas","Διαδραστικός χάρτης ουρανού"],
- ["In The Sky ephemeris","https://in-the-sky.org/ephemeris.php","Positions of planets and objects","Θέσεις πλανητών και αντικειμένων"],
+ ["In The Sky","https://in-the-sky.org/ephemeris.php","Positions of planets and objects","Θέσεις πλανητών και αντικειμένων"],
  ["Solar System Scope","https://www.solarsystemscope.com/","3D solar system explorer","Τρισδιάστατο ηλιακό σύστημα"],
- ["NASA Eyes","https://eyes.nasa.gov/apps/solar-system/#/home","NASA solar system in 3D","Το ηλιακό σύστημα της NASA σε 3D"],
- ["timeanddate Astronomy","https://www.timeanddate.com/astronomy/","Sun, Moon and sky events","Ήλιος, Σελήνη και αστρονομικά γεγονότα"]];
+ ["NASA","https://eyes.nasa.gov/apps/solar-system/#/home","NASA solar system in 3D","Το ηλιακό σύστημα της NASA σε 3D"],
+ ["Time & Date","https://www.timeanddate.com/astronomy/","Sun, Moon and sky events","Ήλιος, Σελήνη και αστρονομικά γεγονότα"]];
 function renderLinks(){sites.innerHTML=SITES().map(x=>`<a class="card" target="_blank" rel="noopener" href="${x[1]}"><div class="b"><h3>${x[0]}</h3><small>${x[lang==="el"?3:2]}</small></div></a>`).join("")}
 function renderWx(){
  cWx.innerHTML=wx.map(w=>{const good=w.c<25,fair=w.c<60,col=good?"#5fd38d":fair?"#ffb36b":"#ff5470";
