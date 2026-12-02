@@ -163,7 +163,6 @@ footer{text-align:center;color:var(--muted);padding:30px;font-size:.85rem}
     <h2 data-i="nav_sky"></h2>
     <div class="bar">
       <button class="btn" onclick="fs('skyFrame')" data-i="fullscreen"></button>
-      <a class="btn ghost" href="skymap.pdf" target="_blank" rel="noopener" data-i="open_pdf"></a>
       <a class="btn ghost" href="skymap.pdf" download data-i="dl_pdf"></a>
     </div>
   </div>
@@ -337,8 +336,9 @@ function openDay(a){
  <div class="mph">${PH[lang][Math.round(p*8)%8]}, ${(k*100).toFixed(1)}% ${t("illum")}</div><div class="msub">${t("ast")}: ${hm(dk.down)} ${to} ${hm(dk.up)}</div></div></div>
  ${pe?`<div class="pev">${PH[lang][pe.q*2]} ${t("at")} ${hm(pe.t)}</div>`:""}
  <div class="tiles">${tile(ZG[zi],t("zodiac"),ZOD[lang][zi]+" "+zd+"°")}${tile("◐",t("age"),(p*29.53).toFixed(1)+" "+t("days"))}
+ ${tile("☀↑",t("sunrise"),hm(s.up))}${tile("☀↓",t("sunset"),hm(s.down))}
+ ${tile("☾↑",t("moonrise"),hm(m.up))}${tile("☾↓",t("moonset"),hm(m.down))}
  ${tile("↥",t("merid"),hm(mer),"wide")}
- ${tile("☾↑",t("moonrise"),hm(m.up))}${tile("☾↓",t("moonset"),hm(m.down))}${tile("☀↑",t("sunrise"),hm(s.up))}${tile("☀↓",t("sunset"),hm(s.down))}
  ${tile("🌃",t("dark_from"),hm(dk.down))}${tile("🌅",t("dark_to"),hm(dk.up))}
  ${tile("📅",t("events"),ev.length?ev.map(v=>`<span class="evr">${chip(v.t)} ${v.n}</span>`).join("<br>"):t("no_event"),"wide")}</div>`;
  dayModal.classList.add("on");placeBox(a)}
@@ -356,8 +356,8 @@ addEventListener("keydown",e=>{if(!dayModal.classList.contains("on"))return;if(e
 
 const SITES=()=>[
  ["Meteoblue",LOCNAME==="Rhodes, Greece"?"https://www.meteoblue.com/en/weather/outdoorsports/seeing/rhodes_greece_400666":"https://www.meteoblue.com/en/search?query="+encodeURIComponent(LOCNAME),"Seeing and astronomy forecast","Seeing και πρόγνωση αστρονομίας"],
- ["The Sky Live","https://theskylive.com/","A Complete Guide to the Solar System and the Night Sky","Πλήρης οδηγός για το Ηλιακό Σύστημα και τον νυχτερινό ουρανό"],
  ["Clear Outside",LOCNAME==="Rhodes, Greece"?"https://clearoutside.com/forecast/36.44/28.23":`https://clearoutside.com/forecast/${LAT.toFixed(2)}/${LNG.toFixed(2)}`,"Secondary Seeing and astronomy forecast","Δευτερεύον seeing και πρόγνωση αστρονομίας"],
+ ["The Sky Live","https://theskylive.com/","A Complete Guide to the Solar System and the Night Sky","Πλήρης οδηγός για το Ηλιακό Σύστημα και τον νυχτερινό ουρανό"],
  ["Windy",`https://www.windy.com/${LAT}/${LNG}?${LAT},${LNG},9`,"Wind, gusts and weather maps","Άνεμος, ριπές και χάρτες καιρού"],
  ["After Dark Calendar","https://www.astromaniacmagazine.com/after-dark-calendar","Monthly sky calendar","Μηνιαίο ημερολόγιο ουρανού"],
  ["Sky Map","https://sky-map.org/","Interactive sky atlas","Διαδραστικός χάρτης ουρανού"],
