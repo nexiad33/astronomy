@@ -3,109 +3,195 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="logo.png">
-<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__ok)document.documentElement.classList.remove("js")},3000)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nexiad Astro</title>
+<meta name="description" content="Observing the night sky from Rhodes, Greece.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&family=Literata:opsz,wght@7..72,300;7..72,400;7..72,500&display=swap">
 <style>
-/* ===== THEME: change colours here ===== */
-:root{--bg:#05070f;--panel:#0d1220;--text:#e8ecf5;--muted:#8d97ad;--accent:#ff8a3d;--accent2:#ffb36b;--nav:60px;--line:#1b2237;--inset:#0a0f1c;--card1:#101830;--card2:#0b1020;--dowbg:#141b30;--navbg:rgba(5,7,15,.85);--sel1:#2a1a12;--sel2:#150e10}
-[data-theme=light]{--bg:#f3efe6;--panel:#fff;--text:#1b2233;--muted:#5b6579;--accent:#d9631a;--accent2:#c2550f;--line:#ddd5c5;--inset:#f1ece1;--card1:#fff;--card2:#f8f4ea;--dowbg:#ebe4d3;--navbg:rgba(243,239,230,.9);--sel1:#ffe9d6;--sel2:#fff3e8}
+/* ===== THEME: change colours here (taken from the logo: night, Pleiades blue, gold) ===== */
+:root{color-scheme:dark;--bg:#050814;--veil:rgba(5,8,20,.74);--panel:#0d1427;--inset:#080e1e;--line:#212d4b;--text:#e9eefb;--muted:#9ba8c6;--accent:#e2bb6a;--onaccent:#1c1403;--blue:#93b8ff;--navbg:rgba(5,8,20,.78);--sel:#1b2036;--nav:68px;
+ --display:"Literata",Georgia,serif;--body:"Commissioner",system-ui,"Segoe UI",sans-serif;--wrap:1240px;--gut:clamp(16px,4vw,40px);--pad:max(var(--gut),calc((100% - var(--wrap))/2))}
+[data-theme=light]{color-scheme:light;--bg:#eef2fa;--veil:rgba(238,242,250,.92);--panel:#fff;--inset:#eef2fa;--line:#d3dbec;--text:#121a30;--muted:#4c5978;--accent:#80590c;--onaccent:#fff;--blue:#2952a8;--navbg:rgba(238,242,250,.9);--sel:#fbf1da}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-padding-top:var(--nav)}
-body{background:var(--bg);color:var(--text);font-family:system-ui,Segoe UI,Roboto,sans-serif;line-height:1.6}
-a{color:var(--accent);text-decoration:none}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--body)}
+a{color:var(--blue);text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.15;text-wrap:balance}
+[hidden]{display:none!important}
+/* Night vision: only red light reaches your eyes. Covers the whole page, including the sky frames */
+#redveil{display:none;position:fixed;inset:0;background:#ec0000;mix-blend-mode:multiply;pointer-events:none;z-index:999}
+.red #redveil{display:block}
+.red iframe:fullscreen{filter:grayscale(1) brightness(.6) sepia(1) hue-rotate(-50deg) saturate(6)}
+/* Background photo: replace background.jpg to change it (also update the photo credit in the footer). Shooting stars are drawn on top by sky.js */
+#neb{position:fixed;inset:0;z-index:-3;background:linear-gradient(90deg,rgba(5,8,20,.45),transparent 60%),url(background.jpg) center 35%/cover no-repeat}
+#neb canvas{display:block;width:100%;height:100%}
+[data-theme=light] #neb{opacity:.14}
 /* ===== NAV ===== */
-nav{position:fixed;top:0;left:0;right:0;height:60px;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:var(--navbg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.logo{display:block;line-height:0}.logo img{height:46px;width:46px;border-radius:10px;background:#fff;transition:.3s}.logo:hover img{transform:scale(1.08) rotate(-3deg)}
-nav ul{display:flex;gap:22px;list-style:none;align-items:center}
-nav ul a{color:var(--text);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
-nav ul a{position:relative}nav ul a::after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:0;background:var(--accent);transition:width .3s}nav ul a:hover,nav ul a.on{color:var(--accent)}nav ul a:hover::after,nav ul a.on::after{width:100%}
-#lang,#theme{background:none;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:3px 10px;cursor:pointer}
-#burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
-@media(max-width:820px){#burger{display:block}nav ul{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--panel);padding:16px}nav ul.open{display:flex}}
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);background:var(--navbg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{display:block;line-height:0;flex:none}.logo img{height:52px;width:52px;border-radius:50%;background:#000}
+nav ul{display:flex;gap:4px;list-style:none;align-items:center}
+nav ul a{display:block;color:var(--muted);font-size:.95rem;padding:7px 13px;border-radius:99px;white-space:nowrap}
+nav ul a:hover{color:var(--text)}
+nav ul a.on{color:var(--text);background:var(--sel);box-shadow:inset 0 0 0 1px var(--line)}
+.tools{display:flex;gap:8px;margin-left:auto}
+.tools button,#burger{height:40px;min-width:40px;padding:0 10px;display:grid;place-items:center;background:none;border:1px solid var(--line);border-radius:99px;font-size:.9rem}
+.tools button:hover,#burger:hover{border-color:var(--accent)}
+#night i{width:14px;height:14px;border-radius:50%;background:#e5342b}
+#night[aria-pressed=true]{border-color:#e5342b;box-shadow:0 0 0 2px #e5342b}
+#burger{display:none;font-size:1.3rem}
+@media(max-width:1360px){nav ul a{font-size:.9rem;padding:7px 8px}}
+@media(max-width:1200px){#burger{display:grid}nav ul{display:none;position:absolute;top:var(--nav);left:0;right:0;flex-direction:column;align-items:stretch;background:var(--panel);border-bottom:1px solid var(--line);padding:10px var(--gut) 16px;max-height:calc(100vh - var(--nav));overflow:auto}nav ul.open{display:flex}nav ul a{font-size:1.05rem;padding:11px 14px}}
 /* ===== SECTIONS ===== */
-section{padding:14px 5vw 60px;min-height:calc(100vh - var(--nav));position:relative}
-h2{font-size:2rem;margin-bottom:8px}h2::after{content:"";display:block;width:60px;height:3px;background:var(--accent);margin-top:8px}
-.sub{color:var(--muted);margin:12px 0 22px}
-#home{min-height:100vh;padding-top:var(--nav);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-/* Background photo. To change it, replace background.jpg (same name) with any other photo */
-#neb{position:fixed;inset:-4%;z-index:-3;background:linear-gradient(rgba(5,7,15,.5),rgba(5,7,15,.5)),url(background.jpg) center/cover no-repeat;animation:kb 120s ease-in-out infinite alternate}
-@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
-[data-theme=light] #neb{opacity:.22}
-/* Section animations */
-.js section>*{opacity:0;transition:opacity .6s ease}
-.js section.in>*{opacity:1}
-@media(prefers-reduced-motion:reduce){.js section>*{opacity:1;transition:none}#neb{animation:none}}
-#home h1{font-size:clamp(2.6rem,9vw,6rem);letter-spacing:.15em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;color:transparent}
-#home p{color:var(--muted);max-width:560px;margin:14px 0 28px}
-.btn{display:inline-block;background:var(--accent);color:#1a0d00;border:0;padding:10px 22px;border-radius:8px;font-weight:600;cursor:pointer}
-.btn.ghost{background:none;border:1px solid var(--accent);color:var(--accent)}
-.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-/* ===== EMBEDS (calendar, stellarium) ===== */
-.frame{width:100%;height:calc(100vh - var(--nav) - 195px);min-height:420px;border:1px solid var(--line);border-radius:12px;background:#000}
-/* Calendar */
-.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.cal-head h3{font-size:1.7rem;text-transform:capitalize}
-.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.dow{margin-bottom:8px}
-.dow span{text-align:center;color:var(--accent2);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--dowbg);border-radius:8px;padding:8px 0}
-.day{background:linear-gradient(160deg,var(--card1),var(--card2));border:1px solid var(--line);border-left:4px solid var(--ev,#2a334d);border-radius:12px;color:var(--text);padding:10px;min-height:150px;display:flex;flex-direction:column;gap:8px;cursor:pointer;font:inherit;text-align:left;transition:.15s}
-.day:hover{transform:translateY(-2px);border-color:var(--accent)}.day.empty{visibility:hidden}
-.day.today{box-shadow:0 0 0 2px var(--accent) inset}.day.sel{background:linear-gradient(160deg,var(--sel1),var(--sel2));border-color:var(--accent)}
-.dtop{display:flex;justify-content:space-between;align-items:center}.dtop b{font-size:1.2rem}
-.dtop em{font-style:normal;background:var(--accent);color:#1a0d00;font-size:.62rem;font-weight:800;padding:2px 8px;border-radius:99px;text-transform:uppercase}
-.drow{display:flex;align-items:center;gap:10px}.drow img{flex:none;filter:drop-shadow(0 0 8px rgba(255,200,140,.3))}
-.ptxt strong{display:block;font-size:.95rem;line-height:1.15}.ptxt span{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+section{padding:44px var(--pad) 80px;min-height:calc(100vh - var(--nav));position:relative;background:var(--veil)}
+h2{font-size:clamp(2rem,4.2vw,3rem);letter-spacing:-.015em}
+.sub{color:var(--muted);margin:10px 0 28px;max-width:65ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 20px;border-radius:99px;border:1px solid var(--accent);background:var(--accent);color:var(--onaccent);font-weight:600;font-size:.95rem}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--accent);filter:none}
+.bar{display:flex;gap:10px;flex-wrap:wrap}
+/* ===== HOME ===== */
+#home{min-height:100vh;min-height:100svh;padding-top:calc(var(--nav) + 32px);padding-bottom:28px;display:flex;flex-direction:column;justify-content:flex-end;gap:36px;background:linear-gradient(180deg,transparent 35%,var(--veil))}
+.hero{margin-block:auto}
+#home .btn.ghost{background:var(--navbg);border-color:var(--muted)}#home .btn.ghost:hover{border-color:var(--accent)}
+#home h1{font-size:clamp(2.8rem,8.5vw,6.6rem);font-weight:400;letter-spacing:.02em;line-height:1;text-shadow:0 4px 40px rgba(0,0,0,.6)}
+#home .lead{font-size:clamp(1.1rem,1.8vw,1.4rem);margin:18px 0 28px;max-width:34ch;text-shadow:0 2px 12px #000}
+[data-theme=light] #home h1,[data-theme=light] #home .lead{text-shadow:none}
+/* Tonight: the real night from sunset to sunrise */
+.tonight{background:var(--navbg);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:22px clamp(16px,2.5vw,30px);min-height:218px}
+.tn-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.tn-head h2{font-size:1.5rem}.tn-where{color:var(--muted);font-size:.9rem}
+.tn-moon{margin-left:auto;display:flex;align-items:center;gap:12px;text-align:right;font-size:.9rem;line-height:1.35}.tn-moon span{display:block;color:var(--muted)}.tn-moon img{box-shadow:0 0 0 1px var(--line)}
+.tn-sky{position:relative;margin:20px 0 14px}
+.tn-band{height:34px;border-radius:8px;border:1px solid var(--line)}.tonight.intro .tn-band{animation:dusk 1.4s ease-out both}
+.tn-up{position:relative;height:6px;margin-top:6px;border-radius:3px;background:var(--line)}.tn-up i{position:absolute;top:0;bottom:0;background:var(--text);border-radius:3px}
+.tn-now{position:absolute;top:-6px;bottom:-4px;width:2px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+@keyframes dusk{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.tn-times{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tn-times div:nth-child(2){text-align:center}.tn-times div:nth-child(3){text-align:center}.tn-times div:last-child{text-align:right}
+.tn-times small{display:block;color:var(--muted);font-size:.82rem}.tn-times b{font-size:1.35rem;font-weight:600;font-variant-numeric:tabular-nums}
+.tn-foot{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:.85rem;color:var(--muted)}
+.tn-key{display:inline-block;width:18px;height:6px;border-radius:3px;background:var(--text);margin-right:6px;vertical-align:middle}
+@media(max-width:620px){.tn-times{grid-template-columns:1fr 1fr}.tn-times div:nth-child(odd){text-align:left}.tn-times div:nth-child(even){text-align:right}.tn-moon{margin-left:0;text-align:left;width:100%}}
+/* ===== CALENDAR ===== */
+.loc{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.loc>span{display:flex;align-items:center;gap:7px;margin-right:6px}.loc svg{color:var(--accent)}
+.locbox{position:relative;flex:1;min-width:200px}
+.loc input{width:100%;min-height:42px;background:var(--inset);border:1px solid var(--line);border-radius:99px;padding:8px 18px}
+.locdd{position:absolute;top:100%;left:0;right:0;margin-top:6px;background:var(--panel);border:1px solid var(--accent);border-radius:14px;box-shadow:0 12px 34px rgba(0,0,0,.5);z-index:40;max-height:270px;overflow:auto}
+.locdd button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 14px}.locdd button:last-child{border-bottom:0}
+.locdd button:hover,.locdd button.on{background:var(--sel)}.locdd button span{color:var(--muted);font-size:.85rem}.locnone{padding:11px 14px;color:var(--muted)}
+#locMsg{margin:8px 0 0}#locMsg:empty{display:none}
+.cal-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:32px 0 16px}
+.cal-head h3{font-size:1.8rem;text-transform:capitalize}.cal-head .bar{gap:8px;flex-wrap:nowrap}.cal-head .btn{min-width:42px;padding-inline:16px}
+.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow span{text-align:center;color:var(--muted);font-size:.85rem;text-transform:capitalize;padding:6px 0;overflow:hidden}
+.day{min-width:0;min-height:158px;display:flex;flex-direction:column;gap:8px;text-align:left;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.day:hover{border-color:var(--accent)}.day.empty{visibility:hidden}
+.day.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.day.sel{background:var(--sel)}
+.dtop{display:flex;justify-content:space-between;align-items:center}.dtop b{font-family:var(--display);font-weight:500;font-size:1.25rem}
+.dtop em{font-style:normal;background:var(--accent);color:var(--onaccent);font-size:.7rem;font-weight:600;padding:1px 8px;border-radius:99px}
+.drow{display:flex;align-items:center;gap:10px}.drow img{flex:none;width:44px;height:44px}
+.ptxt strong{display:block;font-size:.88rem;font-weight:600;line-height:1.2}.ptxt span{display:block;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.ast{font-size:.75rem;color:var(--muted);line-height:1.35}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
-.chip{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c);border:1px solid var(--c);border-radius:99px;padding:1px 8px}
-.detail{display:grid;grid-template-columns:auto 1fr;gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:18px}
-.detail h3{font-size:1.4rem;text-transform:capitalize}
-.pev{display:inline-block;background:var(--accent);color:#1a0d00;font-weight:800;border-radius:10px;padding:7px 14px;margin:8px 0}
-.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}.times div{background:var(--inset);border-radius:10px;padding:10px;font-size:1.1rem;font-weight:600}.times small{color:var(--muted);display:block;font-size:.72rem;font-weight:400}
-.evr{margin:8px 0}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+.moon3d{display:block;border-radius:50%}
+@media(max-width:1000px){.drow{flex-direction:column;align-items:flex-start;gap:4px}.ptxt strong,.ast{display:none}.day{min-height:112px}.day .chip{font-size:0;padding:0;border:0}}
+@media(max-width:620px){.days,.dow{gap:3px}.dow span{font-size:.7rem}.day{min-height:88px;padding:5px 3px;gap:4px;align-items:center;border-radius:9px}.dtop b{font-size:.9rem}.dtop em{display:none}.drow{align-items:center;gap:1px}.drow img{width:30px;height:30px}.ptxt span{font-size:.65rem}}
+/* ===== DAY POPUP ===== */
 .modal{position:fixed;inset:0;z-index:120;display:none;pointer-events:none}.modal.on{display:block}
 .modal.dim.on{display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(2,4,10,.72);backdrop-filter:blur(6px);pointer-events:auto}
-.mbox{pointer-events:auto;position:fixed;width:min(430px,calc(100vw - 20px));max-height:calc(100vh - 20px);overflow:auto;background:var(--panel);border:2px solid var(--accent);border-radius:18px;padding:16px;box-shadow:0 18px 60px rgba(0,0,0,.55);animation:mpop .22s ease}
+.mbox{pointer-events:auto;position:fixed;width:min(440px,calc(100vw - 20px));max-height:calc(100vh - 20px);overflow:auto;background:var(--panel);border:1px solid var(--accent);border-radius:20px;padding:18px;box-shadow:0 18px 60px rgba(0,0,0,.55);animation:mpop .22s ease}
 .modal.dim .mbox{position:relative;left:auto!important;top:auto!important}
-@keyframes mpop{from{transform:scale(.94) translateY(10px);opacity:0}to{transform:none;opacity:1}}
-.mctl{position:absolute;top:10px;right:10px;display:flex;gap:6px}.mctl button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:1rem;line-height:1}.mctl button:hover{color:var(--accent);border-color:var(--accent)}
-.mhead{display:flex;gap:12px;align-items:center;padding-right:104px}.mhead h3{font-size:.98rem;margin:0}.mph{font-size:.88rem;font-weight:600}.msub{color:var(--muted);font-size:.78rem}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.tile{display:flex;align-items:center;gap:10px;background:var(--inset);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
-.tile>i{font-style:normal;font-size:1.25rem;min-width:30px;text-align:center;color:var(--accent)}
-.tile small{display:block;color:var(--muted);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase}.tile b{font-size:.92rem}.tile.wide{grid-column:1/-1}
-.ast{font-size:.68rem;color:var(--muted);line-height:1.3}
-.loc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}.locbox{position:relative;flex:1;min-width:190px;max-width:340px}.loc input{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px 12px;font:inherit}
-#cWx{min-height:340px}#newsGrid{min-height:240px}
-/* Stellarium: heading and buttons share one row, the sky fills the rest of the screen */
-#stellarium,#skymap{padding-bottom:14px}
-.stel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.stel-head h2{margin:0}.stel-head .bar{margin:0}
-#stelFrame,#skyFrame{height:calc(100vh - var(--nav) - 108px);min-height:340px}
-@media(max-width:700px){#stelFrame,#skyFrame{height:calc(100vh - var(--nav) - 160px)}}
-.about{max-width:800px;font-size:1.12rem;line-height:1.85;margin-top:18px}
-.locdd{position:absolute;top:100%;left:0;right:0;margin-top:4px;background:var(--panel);border:1px solid var(--accent);border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.5);z-index:40;max-height:270px;overflow:auto}.locdd[hidden]{display:none}
-.locdd button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);padding:10px 12px;cursor:pointer;font:inherit}.locdd button:last-child{border-bottom:0}
-.locdd button:hover,.locdd button.on{background:var(--inset);color:var(--accent)}.locdd button span{color:var(--muted);font-size:.85rem}.locnone{padding:10px 12px;color:var(--muted)}
-.sites-h{margin:34px 0 4px;letter-spacing:.14em;color:var(--accent);font-size:1.15rem}
-.moon3d{display:block;border-radius:50%}
-.wxg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
-.wxc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:.85rem}
-.wxh{display:flex;justify-content:space-between;align-items:center}.wxh b{font-size:1rem;text-transform:capitalize}
-.wxc .row{display:flex;justify-content:space-between;gap:8px;white-space:nowrap;font-size:.8rem;padding:4px 0;border-bottom:1px solid var(--line)}.wxc .row span{color:var(--muted)}
-.bar2{height:6px;border-radius:3px;background:var(--line);margin:10px 0;overflow:hidden}.bar2 i{display:block;height:100%}
-@media(max-width:700px){.dow span{font-size:.65rem;padding:6px 0}.days,.dow{gap:4px}.day{min-height:84px;padding:6px;border-left-width:3px}.drow{flex-direction:column;gap:2px;align-items:flex-start}.drow img{width:34px;height:34px}.ptxt strong,.chips,.ast{display:none}.ptxt span{font-size:.7rem}.dtop b{font-size:.9rem}.dtop em{display:none}.detail{grid-template-columns:1fr}}
-/* ===== NEWS ===== */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;transition:.2s;display:block;color:var(--text)}.card .b{padding:14px 16px}.nthumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--inset)}
-.card:hover{border-color:var(--accent);transform:translateY(-3px)}
-.card small{color:var(--muted)}.card h3{font-size:1rem;margin:6px 0}
+@keyframes mpop{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.mctl{display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px}.mctl button{background:none;border:1px solid var(--line);border-radius:50%;width:34px;height:34px;line-height:1}.mctl button:hover{border-color:var(--accent)}
+.mhead{display:flex;gap:14px;align-items:center}.mhead h3{font-size:1.1rem;text-transform:capitalize}.mph{font-size:.9rem;font-weight:600}.msub{color:var(--muted);font-size:.8rem}
+.pev{display:inline-block;background:var(--accent);color:var(--onaccent);font-weight:600;border-radius:99px;padding:5px 14px;margin-top:12px;font-size:.9rem}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.tile{display:flex;align-items:center;gap:10px;background:var(--inset);border-radius:10px;padding:8px 10px;min-width:0}
+.tile>i{font-style:normal;font-size:1.15rem;min-width:28px;text-align:center;color:var(--accent)}
+.tile small{display:block;color:var(--muted);font-size:.72rem}.tile b{font-size:.92rem;font-weight:600}.tile.wide{grid-column:1/-1}
+.evr{display:inline-block;margin:3px 0}
+/* ===== WEATHER ===== */
+.block-h{font-size:1.5rem;margin:56px 0 16px;max-width:36ch}
+.wxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+#cWx{min-height:260px;align-content:start}
+.wxc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.wxh{display:flex;justify-content:space-between;align-items:center}.wxh b{font-family:var(--display);font-weight:500;font-size:1.1rem;text-transform:capitalize}
+.bar2{height:5px;border-radius:3px;background:var(--line);margin:12px 0 8px;overflow:hidden}.bar2 i{display:block;height:100%}
+.wxc .row{display:flex;justify-content:space-between;gap:8px;font-size:.84rem;padding:4px 0}.wxc .row span{color:var(--muted)}.wxc .row b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tn-see{display:flex;flex-wrap:wrap;align-items:center;gap:6px}/* ===== WEBSITES: a directory ===== */
+#sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));column-gap:40px}
+#sites .card{display:block;padding:14px 0;border-top:1px solid var(--line);color:var(--text)}
+#sites h3{font-size:1.1rem}#sites small{color:var(--muted);font-size:.88rem}#sites .card:hover h3{color:var(--accent)}
+/* ===== STELLARIUM and SKY MAP ===== */
+#stellarium,#skymap{padding-top:20px;padding-bottom:20px}
+.stel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.stel-head h2{font-size:2rem}
+.frame{display:block;width:100%;border:1px solid var(--line);border-radius:18px;background:#000;height:calc(100vh - var(--nav) - 108px);min-height:360px}
+@media(max-width:620px){.frame{height:calc(100vh - var(--nav) - 170px)}}
+/* ===== NEWS: newest story is large ===== */
+#newsGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px;min-height:240px;align-content:start}
+#newsGrid .card{color:var(--text);display:block}
+.nthumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--inset);border-radius:14px;margin-bottom:10px;border:1px solid var(--line)}
+#newsGrid small{color:var(--muted)}#newsGrid h3{font-size:1.08rem;margin-top:2px}#newsGrid .card:hover h3{color:var(--accent)}
+#newsGrid .card:first-child{grid-column:span 2;grid-row:span 2}#newsGrid .card:first-child h3{font-size:1.9rem}
+@media(max-width:1000px){#newsGrid{grid-template-columns:1fr 1fr}#newsGrid .card:first-child{grid-row:auto}}
+@media(max-width:620px){#newsGrid{grid-template-columns:1fr}#newsGrid .card:first-child{grid-column:auto}#newsGrid .card:first-child h3{font-size:1.4rem}}
 /* ===== GALLERY ===== */
-.thumb{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:10px;cursor:pointer}
-#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;z-index:100}
-#lightbox.on{display:flex}#lightbox img{max-width:88vw;max-height:90vh;border-radius:6px;box-shadow:0 10px 50px rgba(0,0,0,.6)}
-.lbb{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;width:48px;height:48px;border-radius:50%;font-size:1.8rem;line-height:1;cursor:pointer}.lbb:hover{background:var(--accent);color:#1a0d00}
-.lbp{left:16px;top:50%;transform:translateY(-50%)}.lbn{right:16px;top:50%;transform:translateY(-50%)}.lbx{right:16px;top:16px;font-size:1.2rem}
-#lbCount{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;font-size:.9rem;background:rgba(0,0,0,.5);padding:3px 12px;border-radius:99px}
-footer{text-align:center;color:var(--muted);padding:30px;font-size:.85rem}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.g-bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:20px 0}
+#gviews{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px}
+#gviews button{background:none;border:0;border-radius:99px;padding:7px 18px;color:var(--muted)}
+#gviews button[aria-pressed=true]{background:var(--sel);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
+.g-show{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:stretch}
+.g-stage{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:#000;min-height:min(72vh,680px)}
+.g-stage::before{content:"";position:absolute;inset:-40px;background:var(--img) center/cover;filter:blur(36px) brightness(.45)}
+.g-main{position:absolute;inset:18px;background:none;border:0;cursor:zoom-in}
+.g-main img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 40px rgba(0,0,0,.65));animation:appear .6s ease}
+@keyframes appear{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.g-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(10,16,32,.75);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:1.6rem;line-height:1}
+.g-arrow.p{left:12px}.g-arrow.n{right:12px}.g-arrow:hover{border-color:var(--accent)}
+.g-info{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.g-info h3{font-size:1.7rem}.g-info h4{font-size:.9rem;font-weight:600;margin-top:4px}
+.g-code{color:var(--accent);margin-top:-8px}
+.g-info dl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g-info dt{color:var(--muted);font-size:.8rem}.g-info dd{font-weight:600}
+.g-light{font-family:var(--display);font-weight:300;font-size:1.05rem;line-height:1.6;border-block:1px solid var(--line);padding:12px 0}
+.g-chart{width:100%;height:auto;display:block}.g-chart text{fill:var(--muted);font-size:10px}.g-chart .dk{fill:var(--blue);opacity:.13}.g-chart .gr{stroke:var(--line)}.g-chart .hz{stroke:var(--muted)}.g-chart .cv{fill:none;stroke:var(--accent);stroke-width:2.5}.g-chart .pk{fill:var(--text)}
+.g-axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem;margin-top:-8px}.g-axis i{display:inline-block;width:10px;height:10px;background:var(--blue);opacity:.3;margin-right:5px}
+.g-note{font-size:.88rem;color:var(--muted)}.g-note b{color:var(--text);font-weight:600}
+.g-info .btn{margin-top:auto}
+.g-strip{display:flex;gap:12px;overflow-x:auto;padding:16px 3px 6px}
+.g-thumb{flex:0 0 168px;background:none;border:0;text-align:left}
+.g-thumb img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;border:2px solid transparent;opacity:.65}
+.g-thumb.on img,.g-thumb:hover img{opacity:1;border-color:var(--accent)}
+.g-thumb span{display:block;font-size:.82rem;color:var(--muted);margin-top:4px}.g-thumb.on span{color:var(--text)}
+.g-mapsub{margin:0 0 14px}
+.g-mapwrap{overflow-x:auto;border-radius:20px;border:1px solid var(--line)}
+.g-map{display:block;width:100%;min-width:760px;height:auto}
+.g-map .sky{fill:#050a1a}.g-map .up{fill:#4f7fd6;opacity:.14}.g-map .grid line{stroke:#fff;opacity:.08}.g-map .grid text{fill:#7f8db0;font-size:12px}
+.g-map .bgs{fill:#fff;opacity:.45}.g-map .mw{fill:#b9c9f5;opacity:.3}.g-map .guides{fill:#e9eefb;font-size:13px}
+.pin{cursor:pointer}.pin line{stroke:#e2bb6a}.pin .ring{fill:none;stroke:#e2bb6a;stroke-width:2.5}.pin:hover .ring,.pin:focus-visible .ring{stroke:#fff;stroke-width:5}.pin text{fill:#fff;font-size:15px;font-weight:600;text-anchor:middle;paint-order:stroke;stroke:#050a1a;stroke-width:4px}
+.g-key{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px;font-size:.85rem;color:var(--muted)}.g-key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px}.k-up{background:#4f7fd6;opacity:.45}.k-mw{background:#b9c9f5;opacity:.7}
+@media(max-width:900px){.g-show{grid-template-columns:minmax(0,1fr)}.g-stage{min-height:0;aspect-ratio:1}.g-main{inset:10px}}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:130}
+#lightbox.on{display:flex;overflow:hidden}#lightbox img{max-width:88vw;max-height:86vh;touch-action:none;user-select:none;cursor:zoom-in}
+#lightbox .lbb{z-index:2}
+.lbb{position:absolute;background:rgba(20,28,50,.8);border:1px solid rgba(255,255,255,.25);color:#fff;width:48px;height:48px;border-radius:50%;font-size:1.8rem;line-height:1}.lbb:hover{border-color:var(--accent)}
+.lbp{left:14px;top:50%;transform:translateY(-50%)}.lbn{right:14px;top:50%;transform:translateY(-50%)}.lbx{right:14px;top:14px;font-size:1.2rem}
+#lbCount{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;text-align:center;color:#fff;font-size:.85rem;background:rgba(0,0,0,.65);padding:4px 14px;border-radius:14px;z-index:2}
+/* ===== ABOUT ===== */
+#about{min-height:0;padding-top:64px;padding-bottom:96px}
+.about-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center;margin-top:28px}
+.about-grid img{width:100%;aspect-ratio:1;border-radius:50%;background:#000;border:1px solid var(--line)}
+.about{font-family:var(--display);font-weight:300;font-size:clamp(1.1rem,1.7vw,1.35rem);line-height:1.8;max-width:62ch}
+@media(max-width:760px){.about-grid{grid-template-columns:1fr}.about-grid img{max-width:200px}}
+footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:.85rem;background:var(--bg);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -114,38 +200,51 @@ footer{text-align:center;color:var(--muted);padding:30px;font-size:.85rem}
 <!-- ===== MENU: edit labels in the I18N block below ===== -->
 <nav>
   <a class="logo" href="#home" title="Home"><img src="logo.png" alt="Nexiad Astro"></a>
-  <button id="burger" aria-label="menu">☰</button>
   <ul id="menu">
     <li><a href="#home" data-i="nav_home"></a></li>
     <li><a href="#calendar" data-i="nav_cal"></a></li>
+    <li><a href="#research" data-i="nav_research"></a></li>
     <li><a href="#stellarium" data-i="nav_stel"></a></li>
     <li><a href="#skymap" data-i="nav_sky"></a></li>
     <li><a href="#news" data-i="nav_news"></a></li>
     <li><a href="#gallery" data-i="nav_gal"></a></li>
+    <li><a href="#donations" data-i="nav_don"></a></li>
     <li><a href="#about" data-i="nav_about"></a></li>
-    <li><button id="lang">EL</button></li>
-    <li><button id="theme" aria-label="theme">☀</button></li>
   </ul>
+  <div class="tools">
+    <button id="lang">EL</button>
+    <button id="night" aria-pressed="false"><i></i></button>
+    <button id="theme" aria-label="theme">☀</button>
+    <button id="burger" aria-label="menu" aria-expanded="false" aria-controls="menu">☰</button>
+  </div>
 </nav>
 
 <!-- ===== HOME ===== -->
 <section id="home">
-  <h1>NEXIAD ASTRO</h1>
-  <p data-i="hero_text"></p>
-  <a class="btn" href="#stellarium" data-i="hero_btn"></a>
+  <div class="hero">
+    <h1>NEXIAD ASTRO</h1>
+    <p class="lead" data-i="hero_text"></p>
+    <div class="bar"><a class="btn" href="#stellarium" data-i="hero_btn"></a><a class="btn ghost" href="#calendar" data-i="nav_cal"></a></div>
+  </div>
+  <div class="tonight intro" id="tonight"></div>
 </section>
 
 <!-- ===== CALENDAR: our own, built in the script below (edit events in RECUR and ONEOFF) ===== -->
 <section id="calendar">
   <h2 data-i="nav_cal"></h2>
   <p class="sub" data-i="cal_sub"></p>
-  <div class="loc"><span>📍 <b id="locName"></b></span><div class="locbox"><input id="locIn" type="search" autocomplete="off"><div class="locdd" id="locDd" hidden></div></div><button class="btn ghost" id="locGeo" data-i="loc_geo"></button><button class="btn ghost" id="locReset" data-i="loc_reset"></button></div><div class="sub" id="locMsg" style="margin:6px 0"></div>
-  <div class="cal-head"><button class="btn ghost" id="cPrev">&#8249;</button><h3 id="cTitle"></h3><span><button class="btn ghost" id="cToday" data-i="cal_today"></button> <button class="btn ghost" id="cNext">&#8250;</button></span></div>
+  <div class="loc"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><b id="locName"></b></span><div class="locbox"><input id="locIn" type="search" autocomplete="off"><div class="locdd" id="locDd" hidden></div></div><button class="btn ghost" id="locGeo" data-i="loc_geo"></button><button class="btn ghost" id="locReset" data-i="loc_reset"></button></div><div class="sub" id="locMsg" role="status"></div>
+  <div class="cal-head"><h3 id="cTitle"></h3><div class="bar"><button class="btn ghost" id="cPrev" aria-label="previous month">&#8249;</button><button class="btn ghost" id="cToday" data-i="cal_today"></button><button class="btn ghost" id="cNext" aria-label="next month">&#8250;</button></div></div>
   <div class="dow" id="cDow"></div><div class="days" id="cDays"></div>
-    <h3 style="margin-top:22px" data-i="wx_title"></h3><div class="wxg" id="cWx"></div>
-  <p class="sub" data-i="wx_note"></p>
-  <h3 class="sites-h" data-i="sites_h"></h3>
-  <div class="grid" id="sites"></div>
+  <h3 class="block-h" data-i="wx_title"></h3><div class="wxg" id="cWx"></div>
+  <p class="sub" style="margin-top:14px" data-i="wx_note"></p>
+</section>
+
+<!-- ===== RESEARCH: the astronomy websites (edit the list in SITES, in the script) ===== -->
+<section id="research">
+  <h2 data-i="nav_research"></h2>
+  <h3 class="block-h" style="margin-top:24px" data-i="sites_h"></h3>
+  <div id="sites"></div>
 </section>
 
 <!-- ===== STELLARIUM: centred on Rhodes (lat 36.43, lng 28.22) ===== -->
@@ -176,41 +275,51 @@ footer{text-align:center;color:var(--muted);padding:30px;font-size:.85rem}
 <section id="news">
   <h2 data-i="nav_news"></h2>
   <p class="sub"><span data-i="news_sub"></span> <span id="newsDate"></span></p>
-  <div class="grid" id="newsGrid"></div>
+  <div id="newsGrid"></div>
 </section>
 
 <!-- ===== GALLERY: filled from gallery.json (made by build_gallery.py) ===== -->
 <section id="gallery">
   <h2 data-i="nav_gal"></h2>
-  <div class="bar" id="albums"></div>
-  <div class="grid" id="photos"></div>
+  <div class="g-bar"><div class="bar" id="albums"></div><div id="gviews"></div></div>
+  <div id="photos"></div>
+</section>
+
+<!-- ===== DONATIONS: the caption is in I18N: don_text ===== -->
+<section id="donations">
+  <h2 data-i="nav_don"></h2>
+  <p class="about" style="margin-top:20px" data-i="don_text"></p>
+  <p style="margin-top:24px"><a class="btn" href="https://ko-fi.com/nexiad" target="_blank" rel="noopener" data-i="don_btn"></a></p>
 </section>
 
 <!-- ===== ABOUT: write your own text here (both languages) in I18N: about_text ===== -->
 <section id="about">
   <h2 data-i="nav_about"></h2>
-  <p class="about" data-i="about_text"></p>
+  <div class="about-grid"><img src="logo.png" alt="" loading="lazy"><p class="about" data-i="about_text"></p></div>
 </section>
 
-<footer data-i="footer"></footer>
+<!-- The photo licence (CC BY 4.0) requires this credit: keep it while background.jpg is this observatory photo -->
+<footer><div data-i="footer"></div><div>Background photo: <a href="https://commons.wikimedia.org/wiki/File:Milky_Way_Front_and_Center_(iotw2334a).jpg" target="_blank" rel="noopener">CTIO/NOIRLab/NSF/AURA/T. Slovinský</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, resized</div></footer>
 <div id="dayModal" class="modal"><div class="mbox" id="mBox" role="dialog"><div class="mctl"><button id="mPrev" aria-label="previous">&#8249;</button><button id="mNext" aria-label="next">&#8250;</button><button id="mClose" aria-label="close">&#10005;</button></div><div id="mBody"></div></div></div>
+<div id="redveil"></div>
 <div id="lightbox"><button class="lbb lbp" id="lbPrev" aria-label="previous">&#8249;</button><img id="lbImg" alt=""><button class="lbb lbn" id="lbNext" aria-label="next">&#8250;</button><button class="lbb lbx" id="lbClose" aria-label="close">&#10005;</button><div id="lbCount"></div></div>
 
+<script src="gallery.js"></script>
 <script>
 /* ===== TEXTS: edit English (en) and Greek (el) here ===== */
 const I18N={
- en:{nav_home:"Home",nav_cal:"Calendar",nav_stel:"Stellarium",nav_news:"Space News",nav_sky:"Sky Map",open_pdf:"Open in new tab",dl_pdf:"Download PDF",footer:"⭐ Created by Giorgos Kontos via Claude Code | All rights reserved",nav_gal:"Gallery",nav_about:"About me",
+ en:{tonight:"Tonight",moon_up:"Moon above the horizon",night_vision:"Night vision (red screen)",nav_home:"Home",nav_cal:"Calendar",nav_research:"Research",nav_stel:"Stellarium",nav_news:"Space News",nav_sky:"Sky Map",open_pdf:"Open in new tab",dl_pdf:"Download PDF",footer:"⭐ Created by Giorgos Kontos via Claude Code | All rights reserved",nav_gal:"Gallery",nav_don:"Donations",don_btn:"☕ Support me on Ko-fi",don_text:"Dear astrofriend, everything here is free and always will be. This site was born from long nights under the sky of Rhodes and the wish to share that wonder with you. A donation is never necessary, but it is deeply appreciated: even one coffee helps me keep the site alive and bring more to my astrofriends. And if all you can give is a visit and a look up at the stars tonight, that already means a lot. Clear skies!",nav_about:"About me",
   hero_text:"Observing the night sky from Rhodes, Greece.",hero_btn:"Explore the sky",
   cal_sub:"Night sky calendar: Moon phases, meteor showers, eclipses and darkness times.",stel_sub:"Live night sky over Rhodes, Greece.",
   fullscreen:"Fullscreen",open_src:"Open original site",news_sub:"Latest astronomy news from timeanddate.com. Updated daily.",
   news_empty:"Open the latest astronomy news on timeanddate.com",gal_empty:"No albums yet.",all:"All",
-  about_text:"My name is Giorgos, and I’m an amateur astronomer based in Rhodes, Greece. Watching the night sky was always a big thing for me, evolving from simple childhood curiosity into a dedicated passion for exploring the cosmos. Living on an island surrounded by the Aegean gives me a unique vantage point to observe everything from lunar craters to distant deep-sky objects. Whether I’m tracking planets through my telescope or chasing meteor showers away from the city lights, I love capturing the quiet beauty of the universe and sharing the wonders of stargazing with others.",cal_today:"Today",wx_title:"Observing conditions for the next 7 nights (from darkness starts to darkness ends)",sunrise:"Sunrise",sunset:"Sunset",moonrise:"Moonrise",moonset:"Moonset",dark_from:"Darkness starts",dark_to:"Darkness ends",illum:"illuminated",events:"Events",no_events:"No listed events",cloud:"Cloud",r_good:"Good",zodiac:"Moon zodiac",age:"Moon age",days:"days",merid:"Meridian transit (Moon at its highest)",ast:"Astro night",no_event:"No listed event",loc_ph:"Search a city, e.g. Athens",loc_go:"Search",loc_geo:"Use my location",loc_reset:"Rhodes, Greece",loc_none:"No results",geo_wait:"Waiting for your browser permission...",geo_denied:"Location is blocked. Click the lock icon next to the address, allow Location, then try again.",geo_timeout:"Finding your location took too long. Please try again.",geo_fail:"Could not get your location.",geo_unsupported:"This browser does not support location.",geo_secure:"Location works only on a secure page (https), such as your GitHub Pages address.",loc_mine:"My location",sites_h:"ASTRONOMY WEBSITES",dark_win:"Darkness",r_fair:"Fair",r_poor:"Poor",c_layers:"Cloud L / M / H",wind:"Wind (avg)",gusts:"Gusts (max)",seeing:"Seeing",transp:"Transparency",temp:"Temp, humidity",at:"at",link_mb:"Meteoblue seeing charts",link_wind:"Windy map",wx_note:"Cloud, wind and gusts come from Open-Meteo, averaged over the dark hours of each night. For seeing and wind maps use the websites below."},
- el:{nav_home:"Αρχική",nav_cal:"Ημερολόγιο",nav_stel:"Stellarium",nav_news:"Νέα Διαστήματος",nav_sky:"Χάρτης Ουρανού",open_pdf:"Άνοιγμα σε νέα καρτέλα",dl_pdf:"Λήψη PDF",footer:"⭐ Δημιουργήθηκε από τον Giorgos Kontos μέσω Claude Code | Με επιφύλαξη παντός δικαιώματος",nav_gal:"Γκαλερί",nav_about:"Σχετικά με εμένα",
+  about_text:"My name is Giorgos, and I’m an amateur astronomer based in Rhodes, Greece. Watching the night sky was always a big thing for me, evolving from simple childhood curiosity into a dedicated passion for exploring the cosmos. Living on an island surrounded by the Aegean gives me a unique vantage point to observe everything from lunar craters to distant deep-sky objects. Whether I’m tracking planets through my telescope or chasing meteor showers away from the city lights, I love capturing the quiet beauty of the universe and sharing the wonders of stargazing with others.",cal_today:"Today",wx_title:"Observing conditions for the next 7 nights (from darkness starts to darkness ends)",sunrise:"Sunrise",sunset:"Sunset",moonrise:"Moonrise",moonset:"Moonset",dark_from:"Darkness starts",dark_to:"Darkness ends",illum:"illuminated",events:"Events",no_events:"No listed events",cloud:"Cloud",r_good:"Good",zodiac:"Moon zodiac",age:"Moon age",days:"days",merid:"Meridian transit (Moon at its highest)",ast:"Astro night",no_event:"No listed event",loc_ph:"Search a city, e.g. Athens",loc_go:"Search",loc_geo:"Use my location",loc_reset:"Rhodes, Greece",loc_none:"No results",geo_wait:"Waiting for your browser permission...",geo_denied:"Location is blocked. Click the lock icon next to the address, allow Location, then try again.",geo_timeout:"Finding your location took too long. Please try again.",geo_fail:"Could not get your location.",geo_unsupported:"This browser does not support location.",geo_secure:"Location works only on a secure page (https), such as your GitHub Pages address.",loc_mine:"My location",sites_h:"ASTRONOMY WEBSITES",dark_win:"Darkness",r_fair:"Fair",r_poor:"Poor",c_layers:"Cloud L / M / H",see_est:"Seeing (meteoblue)",wind:"Wind (avg)",gusts:"Gusts (max)",seeing:"Seeing",transp:"Transparency",temp:"Temp, humidity",at:"at",link_mb:"Meteoblue seeing charts",link_wind:"Windy map",wx_note:"Cloud, wind and gusts come from Open-Meteo, averaged over the dark hours of each night. Seeing is meteoblue's Index 1 · Index 2 (5 is best), shown for Rhodes and the next 3 nights only. For wind maps use the websites under Research."},
+ el:{tonight:"Απόψε",moon_up:"Σελήνη πάνω από τον ορίζοντα",night_vision:"Νυχτερινή όραση (κόκκινη οθόνη)",nav_home:"Αρχική",nav_cal:"Ημερολόγιο",nav_research:"Έρευνα",nav_stel:"Stellarium",nav_news:"Νέα Διαστήματος",nav_sky:"Χάρτης Ουρανού",open_pdf:"Άνοιγμα σε νέα καρτέλα",dl_pdf:"Λήψη PDF",footer:"⭐ Δημιουργήθηκε από τον Giorgos Kontos μέσω Claude Code | Με επιφύλαξη παντός δικαιώματος",nav_gal:"Γκαλερί",nav_don:"Δωρεές",don_btn:"☕ Κέρασέ με έναν καφέ στο Ko-fi",don_text:"Αγαπητέ αστρόφιλε, όλα εδώ είναι δωρεάν και θα παραμείνουν δωρεάν. Αυτή η σελίδα γεννήθηκε από μεγάλες νύχτες κάτω από τον ουρανό της Ρόδου και από την επιθυμία να μοιραστώ αυτό το δέος μαζί σου. Η δωρεά δεν είναι ποτέ απαραίτητη, αλλά την εκτιμώ βαθιά: ακόμη κι ένας καφές με βοηθά να κρατώ τη σελίδα ζωντανή και να φέρνω περισσότερα στους αστρόφιλους φίλους μου. Κι αν το μόνο που μπορείς να δώσεις είναι μια επίσκεψη και μια ματιά στα αστέρια απόψε, και αυτό σημαίνει πολλά. Καλούς ουρανούς!",nav_about:"Σχετικά με εμένα",
   hero_text:"Παρατηρώντας τον νυχτερινό ουρανό από τη Ρόδο.",hero_btn:"Εξερεύνησε τον ουρανό",
   cal_sub:"Ημερολόγιο νυχτερινού ουρανού: φάσεις Σελήνης, βροχές μετεωριτών, εκλείψεις και ώρες σκότους.",stel_sub:"Ζωντανός νυχτερινός ουρανός πάνω από τη Ρόδο.",
   fullscreen:"Πλήρης οθόνη",open_src:"Άνοιγμα αρχικής σελίδας",news_sub:"Τελευταία νέα αστρονομίας από το timeanddate.com. Ενημερώνεται καθημερινά.",
   news_empty:"Άνοιξε τα τελευταία νέα αστρονομίας στο timeanddate.com",gal_empty:"Δεν υπάρχουν άλμπουμ ακόμα.",all:"Όλα",
-  about_text:"Με λένε Γιώργο, είμαι ερασιτέχνης αστρονόμος και ζω στη Ρόδο. Ο νυχτερινός ουρανός με απασχολεί από παιδί. Ξεκίνησε ως απλή περιέργεια και έγινε πάθος για το σύμπαν. Παρατηρώ από τους κρατήρες της Σελήνης μέχρι μακρινά σώματα του βαθέως ουρανού, ειδικά όταν πηγαίνω στον Μονόλιθο. Εκεί ο ουρανός είναι Bortle 3, από τους καλύτερους της Ελλάδας για νυχτερινή παρατήρηση, και μακριά από τα φώτα της πόλης περιμένω και τις βροχές διαττόντων. Κοιτάζω επίσης τους πλανήτες με το τηλεσκόπιό μου.",cal_today:"Σήμερα",wx_title:"Συνθήκες παρατήρησης για τις επόμενες 7 νύχτες (από την έναρξη έως τη λήξη του σκότους)",sunrise:"Ανατολή Ηλίου",sunset:"Δύση Ηλίου",moonrise:"Ανατολή Σελήνης",moonset:"Δύση Σελήνης",dark_from:"Έναρξη σκότους",dark_to:"Λήξη σκότους",illum:"φωτισμένη",events:"Γεγονότα",no_events:"Κανένα γεγονός",cloud:"Νέφωση",r_good:"Καλό",zodiac:"Ζώδιο Σελήνης",age:"Ηλικία Σελήνης",days:"ημέρες",merid:"Μεσουράνημα (η Σελήνη στο υψηλότερο σημείο)",ast:"Αστρονομική νύχτα",no_event:"Κανένα γεγονός",loc_ph:"Αναζήτηση πόλης, π.χ. Αθήνα",loc_go:"Αναζήτηση",loc_geo:"Η τοποθεσία μου",loc_reset:"Ρόδος, Ελλάδα",loc_none:"Κανένα αποτέλεσμα",geo_wait:"Αναμονή για την άδεια του προγράμματος περιήγησης...",geo_denied:"Η τοποθεσία είναι αποκλεισμένη. Πάτα το εικονίδιο του λουκέτου δίπλα στη διεύθυνση, επίτρεψε την Τοποθεσία και ξαναδοκίμασε.",geo_timeout:"Ο εντοπισμός πήρε πολύ ώρα. Δοκίμασε ξανά.",geo_fail:"Δεν ήταν δυνατός ο εντοπισμός της τοποθεσίας σου.",geo_unsupported:"Αυτό το πρόγραμμα περιήγησης δεν υποστηρίζει τοποθεσία.",geo_secure:"Η τοποθεσία λειτουργεί μόνο σε ασφαλή σελίδα (https), όπως η διεύθυνση του GitHub Pages.",loc_mine:"Η τοποθεσία μου",sites_h:"ΑΣΤΡΟΝΟΜΙΚΟΙ ΙΣΤΟΤΟΠΟΙ",dark_win:"Σκοτάδι",r_fair:"Μέτριο",r_poor:"Κακό",c_layers:"Νέφωση Χ / Μ / Υ",wind:"Άνεμος (μέσος)",gusts:"Ριπές (μέγ.)",seeing:"Seeing",transp:"Διαφάνεια",temp:"Θερμοκρασία, υγρασία",at:"στις",link_mb:"Γραφήματα seeing Meteoblue",link_wind:"Χάρτης Windy",wx_note:"Η νέφωση, ο άνεμος και οι ριπές προέρχονται από το Open-Meteo, κατά μέσο όρο στις ώρες σκότους κάθε νύχτας. Για seeing και χάρτες ανέμου δες τους ιστοτόπους παρακάτω."}
+  about_text:"Με λένε Γιώργο, είμαι ερασιτέχνης αστρονόμος και ζω στη Ρόδο. Ο νυχτερινός ουρανός με απασχολεί από παιδί. Ξεκίνησε ως απλή περιέργεια και έγινε πάθος για το σύμπαν. Παρατηρώ από τους κρατήρες της Σελήνης μέχρι μακρινά σώματα του βαθέως ουρανού, ειδικά όταν πηγαίνω στον Μονόλιθο. Εκεί ο ουρανός είναι Bortle 3, από τους καλύτερους της Ελλάδας για νυχτερινή παρατήρηση, και μακριά από τα φώτα της πόλης περιμένω και τις βροχές διαττόντων όπως οι Περσείδες (Perseids) και οι Διδυμίδες (Geminids). Παρατηρώ επίσης με μεγάλο ενδιαφέρον και τους πλανήτες του ηλιακού μας συστήματος με το τηλεσκόπιό μου.",cal_today:"Σήμερα",wx_title:"Συνθήκες παρατήρησης για τις επόμενες 7 νύχτες (από την έναρξη έως τη λήξη του σκότους)",sunrise:"Ανατολή Ηλίου",sunset:"Δύση Ηλίου",moonrise:"Ανατολή Σελήνης",moonset:"Δύση Σελήνης",dark_from:"Έναρξη σκότους",dark_to:"Λήξη σκότους",illum:"φωτισμένη",events:"Γεγονότα",no_events:"Κανένα γεγονός",cloud:"Νέφωση",r_good:"Καλό",zodiac:"Ζώδιο Σελήνης",age:"Ηλικία Σελήνης",days:"ημέρες",merid:"Μεσουράνημα (η Σελήνη στο υψηλότερο σημείο)",ast:"Αστρονομική νύχτα",no_event:"Κανένα γεγονός",loc_ph:"Αναζήτηση πόλης, π.χ. Αθήνα",loc_go:"Αναζήτηση",loc_geo:"Η τοποθεσία μου",loc_reset:"Ρόδος, Ελλάδα",loc_none:"Κανένα αποτέλεσμα",geo_wait:"Αναμονή για την άδεια του προγράμματος περιήγησης...",geo_denied:"Η τοποθεσία είναι αποκλεισμένη. Πάτα το εικονίδιο του λουκέτου δίπλα στη διεύθυνση, επίτρεψε την Τοποθεσία και ξαναδοκίμασε.",geo_timeout:"Ο εντοπισμός πήρε πολύ ώρα. Δοκίμασε ξανά.",geo_fail:"Δεν ήταν δυνατός ο εντοπισμός της τοποθεσίας σου.",geo_unsupported:"Αυτό το πρόγραμμα περιήγησης δεν υποστηρίζει τοποθεσία.",geo_secure:"Η τοποθεσία λειτουργεί μόνο σε ασφαλή σελίδα (https), όπως η διεύθυνση του GitHub Pages.",loc_mine:"Η τοποθεσία μου",sites_h:"ΑΣΤΡΟΝΟΜΙΚΟΙ ΙΣΤΟΤΟΠΟΙ",dark_win:"Σκοτάδι",r_fair:"Μέτριο",r_poor:"Κακό",c_layers:"Νέφωση Χ / Μ / Υ",see_est:"Seeing (meteoblue)",wind:"Άνεμος (μέσος)",gusts:"Ριπές (μέγ.)",seeing:"Seeing",transp:"Διαφάνεια",temp:"Θερμοκρασία, υγρασία",at:"στις",link_mb:"Γραφήματα seeing Meteoblue",link_wind:"Χάρτης Windy",wx_note:"Η νέφωση, ο άνεμος και οι ριπές προέρχονται από το Open-Meteo, κατά μέσο όρο στις ώρες σκότους κάθε νύχτας. Το seeing είναι οι δείκτες Index 1 · Index 2 του meteoblue (το 5 είναι το καλύτερο), μόνο για τη Ρόδο και τις επόμενες 3 νύχτες. Για χάρτες ανέμου δες τους ιστοτόπους στην Έρευνα."}
 };
 let lang=localStorage.getItem("lang")||"en";
 function t(k){return I18N[lang][k]||k}
@@ -218,42 +327,28 @@ function applyLang(){
  document.documentElement.lang=lang;
  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
  document.getElementById("lang").textContent=lang==="en"?"EL":"EN";
- renderNews();renderGallery();renderCal();renderWx();renderLinks();locIn.placeholder=t("loc_ph");if(dayModal.classList.contains("on"))openDay(cDays.querySelector(`[data-d="${csel}"]`));
+ night.title=t("night_vision");night.setAttribute("aria-label",t("night_vision"));renderTonight();renderNews();renderGallery();renderCal();renderWx();renderLinks();locIn.placeholder=t("loc_ph");if(dayModal.classList.contains("on"))openDay(cDays.querySelector(`[data-d="${csel}"]`));
 }
 document.getElementById("lang").onclick=()=>{lang=lang==="en"?"el":"en";localStorage.setItem("lang",lang);applyLang()};
-document.getElementById("burger").onclick=()=>menu.classList.toggle("open");
-menu.onclick=()=>menu.classList.remove("open");
+const setMenu=o=>{menu.classList.toggle("open",o);burger.setAttribute("aria-expanded",o)};
+burger.onclick=()=>setMenu(!menu.classList.contains("open"));
+menu.onclick=()=>setMenu(false);
 
 /* ===== FULLSCREEN BUTTON ===== */
 function fs(id){const e=document.getElementById(id);(e.requestFullscreen||e.webkitRequestFullscreen).call(e)}
 
 /* ===== NEWS ===== */
+const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 let news={items:[]};
 fetch("news.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{news=d;renderNews()}).catch(()=>{renderNews()});
 function renderNews(){
  const g=document.getElementById("newsGrid");
- document.getElementById("newsDate").textContent=news.updated?"("+news.updated+")":"";
- g.innerHTML=news.items.length?news.items.map(n=>`<a class="card" target="_blank" rel="noopener" href="${n.url}">${n.image?`<img class="nthumb" loading="lazy" referrerpolicy="no-referrer" src="${n.image}" alt="">`:""}<div class="b"><small>${n.date||""}</small><h3>${n.title}</h3></div></a>`).join(""):`<a class="card" target="_blank" rel="noopener" href="https://www.timeanddate.com/news/astronomy/"><div class="b"><h3>${t("news_empty")}</h3></div></a>`}
+ document.getElementById("newsDate").textContent=news.updated?"("+news.updated.split("-").reverse().join("-")+")":"";
+ g.innerHTML=news.items.length?news.items.map(n=>`<a class="card" target="_blank" rel="noopener" href="${esc(n.url)}">${n.image?`<img class="nthumb" loading="lazy" referrerpolicy="no-referrer" src="${esc(n.image)}" alt="">`:""}<div class="b"><small>${esc(n.date||"")}</small><h3>${esc(n.title)}</h3></div></a>`).join(""):`<a class="card" target="_blank" rel="noopener" href="https://www.timeanddate.com/news/astronomy/"><div class="b"><h3>${t("news_empty")}</h3></div></a>`}
 
 /* ===== GALLERY ===== */
 let gal={},cur="";
 fetch("gallery.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{gal=d;renderGallery()}).catch(()=>{});
-function renderGallery(){
- const names=Object.keys(gal),A=document.getElementById("albums"),P=document.getElementById("photos");
- if(!names.length){A.innerHTML="";P.innerHTML=`<p class="sub">${t("gal_empty")}</p>`;return}
- A.innerHTML=[""].concat(names).map(n=>`<button class="btn ${n===cur?"":"ghost"}" data-a="${n}">${n||t("all")}</button>`).join("");
- A.querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.a;renderGallery()});
- const list=(cur?[cur]:names).flatMap(n=>gal[n]);
- gl=list.map(f=>encodeURI(f));P.innerHTML=gl.map(f=>`<img class="thumb" loading="lazy" src="${f}" alt="">`).join("");
- P.querySelectorAll("img").forEach((i,n)=>i.onclick=()=>openLb(n))}
-/* Gallery slideshow: arrows on screen, keyboard left and right, swipe on phones */
-let gl=[],gi=0;
-function openLb(n){if(!gl.length)return;gi=(n+gl.length)%gl.length;lbImg.src=gl[gi];lbCount.textContent=(gi+1)+" / "+gl.length;lightbox.classList.add("on")}
-const closeLb=()=>lightbox.classList.remove("on");
-lbPrev.onclick=e=>{e.stopPropagation();openLb(gi-1)};lbNext.onclick=e=>{e.stopPropagation();openLb(gi+1)};lbClose.onclick=closeLb;
-lightbox.onclick=e=>{if(e.target===lightbox)closeLb()};
-addEventListener("keydown",e=>{if(!lightbox.classList.contains("on"))return;if(e.key==="ArrowLeft")openLb(gi-1);if(e.key==="ArrowRight")openLb(gi+1);if(e.key==="Escape")closeLb()});
-{let x0=0;lightbox.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});lightbox.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)openLb(gi+(dx<0?1:-1))})}
 /* ===== CALENDAR: our own calculations for Rhodes (no outside data except the weather strip) ===== */
 let LAT=36.43,LNG=28.22,TZ="Europe/Athens",LOCNAME="Rhodes, Greece";const RAD=Math.PI/180,DAY=864e5,OBL=RAD*23.4397;
 const jd=ts=>ts/DAY+2440587.5-2451545;
@@ -306,7 +401,7 @@ const evsOn=(y,m,d)=>[...RECUR.filter(e=>e[0]===m+1&&e[1]===d).map(e=>({n:e[lang
  ...ONEOFF.filter(e=>e[0]===y&&e[1]===m+1&&e[2]===d).map(e=>({n:e[lang==="el"?4:3],t:e[5]}))];
 
 /* ===== RENDER ===== */
-const now0=new Date();let cy=now0.getFullYear(),cm=now0.getMonth(),csel=now0.getDate(),wx=[];
+const now0=new Date();let cy=now0.getFullYear(),cm=now0.getMonth(),csel=now0.getDate(),wx=[],mbHours={};
 const locale=()=>lang==="el"?"el-GR":"en-GB";
 const TL={k:["Moon","Σελήνη"],m:["Meteor","Μετεωρίτες"],e:["Eclipse","Έκλειψη"],s:["Season","Εποχή"],p:["Planets","Πλανήτες"]};
 const chip=ty=>`<span class="chip" style="--c:${COL[ty]}">${TL[ty][lang==="el"?1:0]}</span>`;
@@ -342,8 +437,8 @@ function openDay(a){
  ${tile("☀↑",t("sunrise"),hm(s.up))}${tile("☀↓",t("sunset"),hm(s.down))}
  ${tile("☾↑",t("moonrise"),hm(m.up))}${tile("☾↓",t("moonset"),hm(m.down))}
  ${tile("↥",t("merid"),hm(mer),"wide")}
- ${tile("🌃",t("dark_from"),hm(dk.down))}${tile("🌅",t("dark_to"),hm(dk.up))}
- ${tile("📅",t("events"),ev.length?ev.map(v=>`<span class="evr">${chip(v.t)} ${v.n}</span>`).join("<br>"):t("no_event"),"wide")}</div>`;
+ ${tile("★",t("dark_from"),hm(dk.down))}${tile("☼",t("dark_to"),hm(dk.up))}
+ ${tile("✦",t("events"),ev.length?ev.map(v=>`<span class="evr">${chip(v.t)} ${v.n}</span>`).join("<br>"):t("no_event"),"wide")}</div>`;
  dayModal.classList.add("on");placeBox(a)}
 function placeBox(a){const dim=innerWidth<820||!a;dayModal.classList.toggle("dim",dim);
  if(dim){mBox.style.left=mBox.style.top="";return}
@@ -357,8 +452,9 @@ addEventListener("scroll",()=>{if(dayModal.classList.contains("on")&&!dayModal.c
 addEventListener("resize",closeDay);
 addEventListener("keydown",e=>{if(!dayModal.classList.contains("on"))return;if(e.key==="Escape")closeDay();if(e.key==="ArrowLeft")stepDay(-1);if(e.key==="ArrowRight")stepDay(1)});
 
+const mbUrl=()=>LOCNAME==="Rhodes, Greece"?"https://www.meteoblue.com/en/weather/outdoorsports/seeing/rhodes_greece_400666":"https://www.meteoblue.com/en/search?query="+encodeURIComponent(LOCNAME);
 const SITES=()=>[
- ["Meteoblue",LOCNAME==="Rhodes, Greece"?"https://www.meteoblue.com/en/weather/outdoorsports/seeing/rhodes_greece_400666":"https://www.meteoblue.com/en/search?query="+encodeURIComponent(LOCNAME),"Seeing and astronomy forecast","Seeing και πρόγνωση αστρονομίας"],
+ ["Meteoblue",mbUrl(),"Seeing and astronomy forecast","Seeing και πρόγνωση αστρονομίας"],
  ["Clear Outside",LOCNAME==="Rhodes, Greece"?"https://clearoutside.com/forecast/36.44/28.23":`https://clearoutside.com/forecast/${LAT.toFixed(2)}/${LNG.toFixed(2)}`,"Secondary Seeing and astronomy forecast","Δευτερεύον seeing και πρόγνωση αστρονομίας"],
  ["The Sky Live","https://theskylive.com/","A Complete Guide to the Solar System and the Night Sky","Πλήρης οδηγός για το Ηλιακό Σύστημα και τον νυχτερινό ουρανό"],
  ["Windy",`https://www.windy.com/${LAT}/${LNG}?${LAT},${LNG},9`,"Wind, gusts and weather maps","Άνεμος, ριπές και χάρτες καιρού"],
@@ -369,17 +465,49 @@ const SITES=()=>[
  ["NASA","https://eyes.nasa.gov/apps/solar-system/#/home","NASA solar system in 3D","Το ηλιακό σύστημα της NASA σε 3D"],
  ["Time &amp; Date","https://www.timeanddate.com/astronomy/","Sun, Moon and sky events","Ήλιος, Σελήνη και αστρονομικά γεγονότα"]];
 function renderLinks(){sites.innerHTML=SITES().map(x=>`<a class="card" target="_blank" rel="noopener" href="${x[1]}"><div class="b"><h3>${x[0]}</h3><small>${x[lang==="el"?3:2]}</small></div></a>`).join("")}
+/* Seeing from meteoblue (seeing.json): Index 1 and 2 averaged over the dark hours. The file covers Rhodes only */
+function mbSeeing(a,b){
+ if(Math.abs(LAT-36.43)>.1||Math.abs(LNG-28.22)>.1)return null;
+ let n=0,x=0,y=0;
+ for(let ts=Math.ceil((a-18e5)/36e5)*36e5;ts<=b+18e5;ts+=36e5){const v=mbHours[new Date(ts).toLocaleString("sv-SE",{timeZone:"Europe/Athens"}).slice(0,13)];if(v){n++;x+=v[0];y+=v[1]}}
+ return n?[Math.round(x/n),Math.round(y/n)]:null}
+fetch("seeing.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{mbHours=d.hours||{};renderWx();renderTonight()}).catch(()=>{});
 function renderWx(){
- cWx.innerHTML=wx.map(w=>{const good=w.c<25,fair=w.c<60,col=good?"#5fd38d":fair?"#ffb36b":"#ff5470";
+ cWx.innerHTML=wx.map((w,i)=>{const good=w.c<25,fair=w.c<60,col=good?"#5fd38d":fair?"#ffb36b":"#ff5470",s=i<3?mbSeeing(w.ds,w.de):null; /* free forecast: first 3 nights only */
   return `<div class="wxc"><div class="wxh"><b>${new Date(w.k+"T12:00").toLocaleDateString(locale(),{weekday:"short",day:"numeric",month:"short"})}</b><span class="chip" style="--c:${col}">${t(good?"r_good":fair?"r_fair":"r_poor")}</span></div>
   <div class="bar2"><i style="width:${w.c}%;background:${col}"></i></div>
   <div class="row"><span>${t("dark_win")}</span><b>${hm(w.ds)} ${lang==="el"?"έως":"to"} ${hm(w.de)}</b></div>
   <div class="row"><span>${t("cloud")}</span><b>${w.c}%</b></div><div class="row"><span>${t("c_layers")}</span><b>${w.l} / ${w.m} / ${w.h}%</b></div>
+  <div class="row"><span>${t("see_est")}</span><b>${s?`${s[0]}/5 · ${s[1]}/5`:"–"}</b></div>
   <div class="row"><span>${t("wind")}</span><b>${w.w} km/h</b></div><div class="row"><span>${t("gusts")}</span><b>${w.g} km/h</b></div>
   <div class="row"><span>${t("temp")}</span><b>${w.t}°C, ${w.r}%</b></div></div>`}).join("")}
 cPrev.onclick=()=>{cm--;if(cm<0){cm=11;cy--}csel=1;renderCal()};
 cNext.onclick=()=>{cm++;if(cm>11){cm=0;cy++}csel=1;renderCal()};
 cToday.onclick=()=>{cy=now0.getFullYear();cm=now0.getMonth();csel=now0.getDate();renderCal()};
+
+/* ===== TONIGHT (home page): sky colour follows the real Sun height from sunset to sunrise ===== */
+function renderTonight(){
+ const now=Date.now(),key=ts=>new Date(ts).toLocaleDateString("sv-SE",{timeZone:TZ});
+ const at=back=>{const [y,m,d]=key(now).split("-").map(Number),t0=dayStart(y,m-1,d-back);return{t0,sun:cross(sunAlt,-.833,t0+12*36e5,t0+36*36e5)}};
+ let n=at(1);if(!n.sun.up||now>n.sun.up)n=at(0); /* before sunrise we are still in last night */
+ const {t0,sun}=n,noon=t0+12*36e5,e=elong(t0+DAY),p=e/(2*Math.PI),w=wx.find(x=>x.k===key(noon));
+ const s=w?mbSeeing(w.ds,w.de):null,dot=v=>v>=4?"#5fd38d":v===3?"#ffb36b":"#ff5470";
+ const head=`<div class="tn-head"><div><h2>${t("tonight")}</h2><div class="tn-where">${esc(LOCNAME)}, ${new Date(noon).toLocaleDateString(locale(),{timeZone:TZ,weekday:"long",day:"numeric",month:"long"})}</div></div>
+  ${w?`<span class="chip" style="--c:${w.c<25?"#5fd38d":w.c<60?"#ffb36b":"#ff5470"}">${t(w.c<25?"r_good":w.c<60?"r_fair":"r_poor")}, ${t("cloud")} ${w.c}%</span>`:""}
+  ${s?`<div class="tn-see">${s.map((v,i)=>`<span class="chip" style="--c:${dot(v)}">${t("seeing")} ${i+1}: ${v}/5</span>`).join("")}</div>`:""}
+  <div class="tn-moon">${moonSVG(p,52)}<div><b>${PH[lang][Math.round(p*8)%8]}</b><span>${((1-Math.cos(e))*50).toFixed(1)}% ${t("illum")}</span></div></div></div>`;
+ if(!sun.down||!sun.up){tonight.innerHTML=head;return}
+ const a=sun.down-18e5,b=sun.up+18e5,pc=ts=>((ts-a)/(b-a)*100).toFixed(2);
+ const dk=cross(sunAlt,-18,noon,t0+36*36e5);
+ const STOPS=[[0,[214,140,92]],[-6,[88,104,168]],[-12,[38,54,106]],[-18,[6,10,26]]];
+ const sky=h=>{if(h>=0)return"rgb(214,140,92)";if(h<=-18)return"rgb(6,10,26)";const i=STOPS.findIndex(s=>h>=s[0]),[h1,c1]=STOPS[i-1],[h2,c2]=STOPS[i],k=(h1-h)/(h1-h2);return`rgb(${c1.map((c,j)=>Math.round(c+(c2[j]-c)*k))})`};
+ const grad=Array.from({length:61},(_,i)=>{const ts=a+(b-a)*i/60;return`${sky(sunAlt(ts))} ${pc(ts)}%`}).join();
+ let up=[],from=null;for(let i=0;i<=200;i++){const ts=a+(b-a)*i/200,on=moonAlt(ts)>.125;if(on&&from===null)from=ts;if(from!==null&&(!on||i===200)){up.push([from,ts]);from=null}}
+ const cell=(l,v)=>`<div><small>${t(l)}</small><b>${hm(v)}</b></div>`;
+ tonight.innerHTML=head+`<div class="tn-sky" aria-hidden="true"><div class="tn-band" style="background:linear-gradient(90deg,${grad})"></div><div class="tn-up">${up.map(u=>`<i style="left:${pc(u[0])}%;width:${pc(u[1])-pc(u[0])}%"></i>`).join("")}</div>${now>a&&now<b?`<div class="tn-now" style="left:${pc(now)}%"></div>`:""}</div>
+  <div class="tn-times">${cell("sunset",sun.down)}${cell("dark_from",dk.down)}${cell("dark_to",dk.up)}${cell("sunrise",sun.up)}</div>
+  <div class="tn-foot"><span><i class="tn-key"></i>${t("moon_up")}</span></div>`}
+setInterval(renderTonight,6e4);setTimeout(()=>tonight.classList.remove("intro"),3000);
 
 /* ===== OBSERVING WEATHER (Open-Meteo): only the hours between "darkness starts" and "darkness ends" of each night ===== */
 let wxToken=0;
@@ -393,12 +521,12 @@ function loadWx(){
    const a=dk.down||t0+21*36e5,b=dk.up||t0+27*36e5,o={n:0,c:0,l:0,m:0,h:0,t:0,r:0,w:0,g:0};
    H.time.forEach((u,j)=>{const ts=u*1000;if(ts>=a-18e5&&ts<=b+18e5){o.n++;o.c+=H.cloud_cover[j];o.l+=H.cloud_cover_low[j];o.m+=H.cloud_cover_mid[j];o.h+=H.cloud_cover_high[j];o.t+=H.temperature_2m[j];o.r+=H.relative_humidity_2m[j];o.w+=H.wind_speed_10m[j];o.g=Math.max(o.g,H.wind_gusts_10m[j])}});
    if(o.n){const r=v=>Math.round(v/o.n);wx.push({k:`${Y}-${String(M+1).padStart(2,"0")}-${String(Dd).padStart(2,"0")}`,ds:a,de:b,c:r(o.c),l:r(o.l),m:r(o.m),h:r(o.h),t:r(o.t),r:r(o.r),w:r(o.w),g:Math.round(o.g)})}}
-  renderWx()}).catch(()=>{})}
+  renderWx();renderTonight()}).catch(()=>{})}
 
 /* ===== LOCATION: default Rhodes, change with search or GPS (saved in the browser) ===== */
 const DEF={name:"Rhodes, Greece",lat:36.43,lng:28.22,tz:"Europe/Athens"};
 function setLoc(o){LAT=o.lat;LNG=o.lng;TZ=o.tz;LOCNAME=o.name;try{localStorage.setItem("loc",JSON.stringify(o))}catch(e){}
- locName.textContent=LOCNAME;refreshStellarium();wx=[];renderWx();renderCal();loadWx();renderLinks()}
+ locName.textContent=LOCNAME;refreshStellarium();wx=[];renderWx();renderCal();renderTonight();loadWx();renderLinks();renderGallery()}
 /* Live city search: results appear while you type, press one to choose it */
 let locTimer=0,locItems=[],locSel=-1,locReq=0;
 const locClose=()=>{locDd.hidden=true;locSel=-1};
@@ -432,9 +560,13 @@ function setTheme(m){document.documentElement.dataset.theme=m;theme.textContent=
 theme.onclick=()=>setTheme(document.documentElement.dataset.theme==="light"?"dark":"light");
 setTheme((()=>{try{return localStorage.getItem("theme")}catch(e){}})()||"dark");
 
-/* ===== ANIMATIONS: sections fade in, the menu highlights the current section ===== */
+/* ===== NIGHT VISION (saved in the browser) ===== */
+function setNight(on){document.documentElement.classList.toggle("red",on);night.setAttribute("aria-pressed",on);try{localStorage.setItem("night",on?"1":"")}catch(e){}}
+night.onclick=()=>setNight(!document.documentElement.classList.contains("red"));
+setNight((()=>{try{return !!localStorage.getItem("night")}catch(e){return false}})());
+
+/* ===== The menu highlights the current section ===== */
 const secs=[...document.querySelectorAll("section")];
-const rev=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.08});secs.forEach(s=>rev.observe(s));
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});secs.forEach(s=>spy.observe(s));
 
 /* ===== SMOOTH, EXACT ANCHORING: one animation, recalculated every frame, so every section stops exactly under the menu and stays there ===== */
@@ -458,7 +590,8 @@ function stelUrl(){return `https://stellarium.com/sky/?lat=${LAT}&lng=${LNG}&ele
 function refreshStellarium(){stelFrame.src=stelUrl();stelOpen.href=stelUrl()}
 refreshStellarium();
 
-applyLang();window.__ok=1;
+applyLang();
 </script>
+<script src="sky.js"></script>
 </body>
 </html>
