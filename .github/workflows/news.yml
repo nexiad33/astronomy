@@ -1,7 +1,8 @@
-# Runs every day at 05:00 UTC and commits the new news.json and seeing.json
+# Runs every day at 02:23 UTC (04:23 Greece in winter, 05:23 in summer) and commits the new news.json and seeing.json.
+# The early, off-peak minute leaves room for GitHub's scheduling delays so the data is ready by 06:00 Greek time.
 name: News (Manual Update)
 on:
-  schedule: [{cron: "0 5 * * *"}]
+  schedule: [{cron: "23 2 * * *"}]
   workflow_dispatch:
 permissions:
   contents: write
