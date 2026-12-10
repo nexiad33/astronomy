@@ -48,7 +48,8 @@ nav ul a.on{color:var(--text);background:var(--sel);box-shadow:inset 0 0 0 1px v
 @media(max-width:1360px){nav ul a{font-size:.9rem;padding:7px 8px}}
 @media(max-width:1200px){#burger{display:grid}nav ul{display:none;position:absolute;top:var(--nav);left:0;right:0;flex-direction:column;align-items:stretch;background:var(--panel);border-bottom:1px solid var(--line);padding:10px var(--gut) 16px;max-height:calc(100vh - var(--nav));overflow:auto}nav ul.open{display:flex}nav ul a{font-size:1.05rem;padding:11px 14px}}
 /* ===== SECTIONS ===== */
-section{padding:44px var(--pad) 80px;min-height:calc(100vh - var(--nav));position:relative;background:var(--veil)}
+/* every section gets the same space above and below (--sp), so the gaps between all categories are even */
+section{--sp:48px;padding:var(--sp) var(--pad);position:relative;background:var(--veil)}
 h2{font-size:clamp(2rem,4.2vw,3rem);letter-spacing:-.015em}
 .sub{color:var(--muted);margin:10px 0 28px;max-width:65ch}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 20px;border-radius:99px;border:1px solid var(--accent);background:var(--accent);color:var(--onaccent);font-weight:600;font-size:.95rem}
@@ -134,10 +135,10 @@ h2{font-size:clamp(2rem,4.2vw,3rem);letter-spacing:-.015em}
 #sites .card{display:block;padding:14px 0;border-top:1px solid var(--line);color:var(--text)}
 #sites h3{font-size:1.1rem}#sites small{color:var(--muted);font-size:.88rem}#sites .card:hover h3{color:var(--accent)}
 /* ===== STELLARIUM and SKY MAP ===== */
-#stellarium,#skymap{padding-top:20px;padding-bottom:20px}
 .stel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.stel-head h2{font-size:2rem}
-.frame{display:block;width:100%;border:1px solid var(--line);border-radius:18px;background:#000;height:calc(100vh - var(--nav) - 108px);min-height:360px}
-@media(max-width:620px){.frame{height:calc(100vh - var(--nav) - 170px)}}
+/* the frame fills the screen under the menu: screen minus menu, the two section spaces and the title row */
+.frame{display:block;width:100%;border:1px solid var(--line);border-radius:18px;background:#000;height:calc(100vh - var(--nav) - 2*var(--sp) - 58px);min-height:360px}
+@media(max-width:620px){.frame{height:calc(100vh - var(--nav) - 2*var(--sp) - 110px)}}
 /* ===== NEWS: newest story is large ===== */
 #newsGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px;min-height:240px;align-content:start}
 #newsGrid .card{color:var(--text);display:block}
@@ -188,13 +189,12 @@ h2{font-size:clamp(2rem,4.2vw,3rem);letter-spacing:-.015em}
 .lbp{left:14px;top:50%;transform:translateY(-50%)}.lbn{right:14px;top:50%;transform:translateY(-50%)}.lbx{right:14px;top:14px;font-size:1.2rem}
 #lbCount{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;text-align:center;color:#fff;font-size:.85rem;background:rgba(0,0,0,.65);padding:4px 14px;border-radius:14px;z-index:2}
 /* ===== ABOUT ===== */
-#donations{min-height:0;padding-bottom:40px}
-#about{min-height:0;padding-top:64px;padding-bottom:96px}
 .about-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center;margin-top:28px}
 .about-grid img{width:100%;aspect-ratio:1;border-radius:50%;background:#000;border:1px solid var(--line)}
 .about{font-family:var(--display);font-weight:300;font-size:clamp(1.1rem,1.7vw,1.35rem);line-height:1.8;max-width:62ch}
 @media(max-width:760px){.about-grid{grid-template-columns:1fr}.about-grid img{max-width:200px}}
-footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:.85rem;background:var(--bg);border-top:1px solid var(--line)}
+footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:.85rem;background:var(--bg);border-top:1px solid var(--line);display:grid;gap:6px}
+.f-by{color:var(--text);font-size:.95rem}.f-rights{font-size:.8rem}
 /* ===== GLASS: every panel is frosted glass over the night sky (colours in --glass, --gline, --ghi at the top) ===== */
 .tonight,.loc,.day,.wxc,.g-info,.mbox,.locdd,.panel,#newsGrid .card,#gviews{background:linear-gradient(155deg,var(--ghi),transparent 42%),var(--glass);border:1px solid var(--gline);box-shadow:inset 0 1px 0 var(--ghi),var(--gshadow)}
 .tonight,.loc,.wxc,.g-info,.mbox,.locdd,.panel,#newsGrid .card{-webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35)}
@@ -229,6 +229,16 @@ footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:.8
 .g-tog{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:rgba(10,16,32,.75);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:.85rem;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .g-tog:hover{border-color:var(--accent)}.g-tog[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 @media(max-width:900px){.g-cmp{inset:10px}}
+/* ===== BACK TO TOP: round button at the bottom right, appears once you scroll down ===== */
+#toTop{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);z-index:60;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0b1226;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s,transform .3s,visibility .3s}
+#toTop.show{opacity:1;visibility:visible;transform:none}
+#toTop.show:hover{transform:translateY(-3px)}
+/* ===== CURSOR: a white dot that trails the mouse and inverts the colours under it, bigger over links and buttons (script near the end). Phones and tablets keep their normal touch ===== */
+#mcur{position:fixed;left:0;top:0;z-index:998;pointer-events:none;mix-blend-mode:difference;opacity:0;transition:opacity .25s}
+#mcur.on{opacity:1}
+#mcur i{display:block;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.2,.65,.2,1)}
+#mcur.big i{transform:scale(2.25)}
+@media(hover:none),(pointer:coarse){#mcur{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -339,22 +349,24 @@ footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:.8
 </section>
 
 <!-- The photo licence (CC BY 4.0) requires this credit: keep it while background.jpg is this observatory photo -->
-<footer><div data-i="footer"></div><div>Background photo: <a href="https://commons.wikimedia.org/wiki/File:Milky_Way_Front_and_Center_(iotw2334a).jpg" target="_blank" rel="noopener">CTIO/NOIRLab/NSF/AURA/T. Slovinský</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, resized</div></footer>
+<footer><div class="f-by" data-i="footer"></div><div>Background photo: <a href="https://commons.wikimedia.org/wiki/File:Milky_Way_Front_and_Center_(iotw2334a).jpg" target="_blank" rel="noopener">CTIO/NOIRLab/NSF/AURA/T. Slovinský</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, resized</div><div class="f-rights">&copy; <span id="fYear"></span> Nexiad Astro &middot; <span data-i="rights"></span></div></footer>
 <div id="dayModal" class="modal"><div class="mbox" id="mBox" role="dialog"><div class="mctl"><button id="mPrev" aria-label="previous">&#8249;</button><button id="mNext" aria-label="next">&#8250;</button><button id="mClose" aria-label="close">&#10005;</button></div><div id="mBody"></div></div></div>
 <div id="redveil"></div>
+<a href="#home" id="toTop"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></a>
+<div id="mcur" aria-hidden="true"><i></i></div>
 <div id="lightbox"><button class="lbb lbp" id="lbPrev" aria-label="previous">&#8249;</button><img id="lbImg" alt=""><button class="lbb lbn" id="lbNext" aria-label="next">&#8250;</button><button class="lbb lbx" id="lbClose" aria-label="close">&#10005;</button><div id="lbCount"></div></div>
 
 <script src="gallery.js"></script>
 <script>
 /* ===== TEXTS: edit English (en) and Greek (el) here ===== */
 const I18N={
- en:{tonight:"Tonight",moon_up:"Moon above the horizon",night_vision:"Night vision (red screen)",nav_home:"Home",nav_cal:"Calendar",nav_research:"Research",nav_stel:"Stellarium",nav_news:"Space News",nav_sky:"Sky Map",open_pdf:"Open in new tab",dl_pdf:"Download PDF",footer:"⭐ Created by Giorgos Kontos via Claude Code | All rights reserved",nav_gal:"Gallery",nav_don:"Donations",don_btn:"☕ Support me on Ko-fi",don_text:"Dear astrofriend, everything here is free and always will be. This site was born from long nights under the sky of Rhodes and the wish to share that wonder with you. A donation is never necessary, but it is deeply appreciated: even one coffee helps me keep the site alive and bring more to my astrofriends. And if all you can give is a visit and a look up at the stars tonight, that already means a lot. Clear skies!",nav_about:"About me",
+ en:{tonight:"Tonight",moon_up:"Moon above the horizon",night_vision:"Night vision (red screen)",nav_home:"Home",nav_cal:"Calendar",nav_research:"Research",nav_stel:"Stellarium",nav_news:"Space News",nav_sky:"Sky Map",open_pdf:"Open in new tab",dl_pdf:"Download PDF",footer:"⭐ Created by Giorgos Kontos",rights:"All rights reserved",to_top:"Back to top",nav_gal:"Gallery",nav_don:"Donations",don_btn:"☕ Support me on Ko-fi",don_text:"Dear astrofriend, everything here is free and always will be. This site was born from long nights under the sky of Rhodes and the wish to share that wonder with you. A donation is never necessary, but it is deeply appreciated: even one coffee helps me keep the site alive and bring more to my astrofriends. And if all you can give is a visit and a look up at the stars tonight, that already means a lot. Clear skies!",nav_about:"About me",
   hero_text:"Observing the night sky from Rhodes, Greece.",hero_btn:"Explore the sky",
   cal_sub:"Night sky calendar: Moon phases, meteor showers, eclipses and darkness times.",stel_sub:"Live night sky over Rhodes, Greece.",
   fullscreen:"Fullscreen",open_src:"Open original site",news_sub:"Latest astronomy news from timeanddate.com. Updated daily.",
   news_empty:"Open the latest astronomy news on timeanddate.com",gal_empty:"No albums yet.",all:"All",
   about_text:"My name is Giorgos, and I’m an amateur astronomer based in Rhodes, Greece. Watching the night sky was always a big thing for me, evolving from simple childhood curiosity into a dedicated passion for exploring the cosmos. Living on an island surrounded by the Aegean gives me a unique vantage point to observe everything from lunar craters to distant deep-sky objects. Whether I’m tracking planets through my telescope or chasing meteor showers away from the city lights, I love capturing the quiet beauty of the universe and sharing the wonders of stargazing with others.",cal_today:"Today",cd_until:"Darkness begins in",cd_left:"Dark sky now, it ends in",cd_none:"No full darkness tonight",wx_title:"Observing conditions for the next 7 nights (from darkness starts to darkness ends)",sunrise:"Sunrise",sunset:"Sunset",moonrise:"Moonrise",moonset:"Moonset",dark_from:"Darkness starts",dark_to:"Darkness ends",illum:"illuminated",events:"Events",no_events:"No listed events",cloud:"Cloud",r_good:"Good",zodiac:"Moon zodiac",age:"Moon age",days:"days",merid:"Meridian transit (Moon at its highest)",ast:"Astro night",no_event:"No listed event",loc_ph:"Search a city, e.g. Athens",loc_go:"Search",loc_geo:"Use my location",loc_reset:"Rhodes, Greece",loc_none:"No results",geo_wait:"Waiting for your browser permission...",geo_denied:"Location is blocked. Click the lock icon next to the address, allow Location, then try again.",geo_timeout:"Finding your location took too long. Please try again.",geo_fail:"Could not get your location.",geo_unsupported:"This browser does not support location.",geo_secure:"Location works only on a secure page (https), such as your GitHub Pages address.",loc_mine:"My location",sites_h:"ASTRONOMY WEBSITES",dark_win:"Darkness",r_fair:"Fair",r_poor:"Poor",c_layers:"Cloud L / M / H",see_est:"Seeing (meteoblue)",wind:"Wind (avg)",gusts:"Gusts (max)",seeing:"Seeing",transp:"Transparency",temp:"Temp, humidity",at:"at",link_mb:"Meteoblue seeing charts",link_wind:"Windy map",wx_note:"Cloud, wind and gusts come from Open-Meteo, averaged over the dark hours of each night. Seeing is meteoblue's Index 1 · Index 2 (5 is best), shown for Rhodes and the next 3 nights only. For wind maps use the websites under Research."},
- el:{tonight:"Απόψε",moon_up:"Σελήνη πάνω από τον ορίζοντα",night_vision:"Νυχτερινή όραση (κόκκινη οθόνη)",nav_home:"Αρχική",nav_cal:"Ημερολόγιο",nav_research:"Έρευνα",nav_stel:"Stellarium",nav_news:"Νέα Διαστήματος",nav_sky:"Χάρτης Ουρανού",open_pdf:"Άνοιγμα σε νέα καρτέλα",dl_pdf:"Λήψη PDF",footer:"⭐ Δημιουργήθηκε από τον Giorgos Kontos μέσω Claude Code | Με επιφύλαξη παντός δικαιώματος",nav_gal:"Γκαλερί",nav_don:"Δωρεές",don_btn:"☕ Κέρασέ με έναν καφέ στο Ko-fi",don_text:"Αγαπητέ αστρόφιλε, όλα εδώ είναι δωρεάν και θα παραμείνουν δωρεάν. Αυτή η σελίδα γεννήθηκε από μεγάλες νύχτες κάτω από τον ουρανό της Ρόδου και από την επιθυμία να μοιραστώ αυτό το δέος μαζί σου. Η δωρεά δεν είναι ποτέ απαραίτητη, αλλά την εκτιμώ βαθιά: ακόμη κι ένας καφές με βοηθά να κρατώ τη σελίδα ζωντανή και να φέρνω περισσότερα στους αστρόφιλους φίλους μου. Κι αν το μόνο που μπορείς να δώσεις είναι μια επίσκεψη και μια ματιά στα αστέρια απόψε, και αυτό σημαίνει πολλά. Καλούς ουρανούς!",nav_about:"Σχετικά με εμένα",
+ el:{tonight:"Απόψε",moon_up:"Σελήνη πάνω από τον ορίζοντα",night_vision:"Νυχτερινή όραση (κόκκινη οθόνη)",nav_home:"Αρχική",nav_cal:"Ημερολόγιο",nav_research:"Έρευνα",nav_stel:"Stellarium",nav_news:"Νέα Διαστήματος",nav_sky:"Χάρτης Ουρανού",open_pdf:"Άνοιγμα σε νέα καρτέλα",dl_pdf:"Λήψη PDF",footer:"⭐ Δημιουργήθηκε από τον Giorgos Kontos",rights:"Με επιφύλαξη παντός δικαιώματος",to_top:"Επιστροφή στην κορυφή",nav_gal:"Γκαλερί",nav_don:"Δωρεές",don_btn:"☕ Κέρασέ με έναν καφέ στο Ko-fi",don_text:"Αγαπητέ αστρόφιλε, όλα εδώ είναι δωρεάν και θα παραμείνουν δωρεάν. Αυτή η σελίδα γεννήθηκε από μεγάλες νύχτες κάτω από τον ουρανό της Ρόδου και από την επιθυμία να μοιραστώ αυτό το δέος μαζί σου. Η δωρεά δεν είναι ποτέ απαραίτητη, αλλά την εκτιμώ βαθιά: ακόμη κι ένας καφές με βοηθά να κρατώ τη σελίδα ζωντανή και να φέρνω περισσότερα στους αστρόφιλους φίλους μου. Κι αν το μόνο που μπορείς να δώσεις είναι μια επίσκεψη και μια ματιά στα αστέρια απόψε, και αυτό σημαίνει πολλά. Καλούς ουρανούς!",nav_about:"Σχετικά με εμένα",
   hero_text:"Παρατηρώντας τον νυχτερινό ουρανό από τη Ρόδο.",hero_btn:"Εξερεύνησε τον ουρανό",
   cal_sub:"Ημερολόγιο νυχτερινού ουρανού: φάσεις Σελήνης, βροχές μετεωριτών, εκλείψεις και ώρες σκότους.",stel_sub:"Ζωντανός νυχτερινός ουρανός πάνω από τη Ρόδο.",
   fullscreen:"Πλήρης οθόνη",open_src:"Άνοιγμα αρχικής σελίδας",news_sub:"Τελευταία νέα αστρονομίας από το timeanddate.com. Ενημερώνεται καθημερινά.",
@@ -367,7 +379,7 @@ function applyLang(){
  document.documentElement.lang=lang;
  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
  document.getElementById("lang").textContent=lang==="en"?"EL":"EN";
- night.title=t("night_vision");night.setAttribute("aria-label",t("night_vision"));renderTonight();renderNews();renderGallery();renderCal();renderWx();renderLinks();locIn.placeholder=t("loc_ph");if(dayModal.classList.contains("on"))openDay(cDays.querySelector(`[data-d="${csel}"]`));
+ night.title=t("night_vision");toTop.setAttribute("aria-label",t("to_top"));toTop.title=t("to_top");night.setAttribute("aria-label",t("night_vision"));renderTonight();renderNews();renderGallery();renderCal();renderWx();renderLinks();locIn.placeholder=t("loc_ph");if(dayModal.classList.contains("on"))openDay(cDays.querySelector(`[data-d="${csel}"]`));
 }
 document.getElementById("lang").onclick=()=>{lang=lang==="en"?"el":"en";localStorage.setItem("lang",lang);applyLang()};
 const setMenu=o=>{menu.classList.toggle("open",o);burger.setAttribute("aria-expanded",o)};
@@ -492,7 +504,8 @@ addEventListener("scroll",()=>{if(dayModal.classList.contains("on")&&!dayModal.c
 addEventListener("resize",closeDay);
 addEventListener("keydown",e=>{if(!dayModal.classList.contains("on"))return;if(e.key==="Escape")closeDay();if(e.key==="ArrowLeft")stepDay(-1);if(e.key==="ArrowRight")stepDay(1)});
 
-const mbUrl=()=>LOCNAME==="Rhodes, Greece"?"https://www.meteoblue.com/en/weather/outdoorsports/seeing/rhodes_greece_400666":"https://www.meteoblue.com/en/search?query="+encodeURIComponent(LOCNAME);
+/* meteoblue opens any place from its coordinates, written like 37.984N23.728E (south and west are negative numbers, e.g. -33.868N151.209E) */
+const mbUrl=()=>LOCNAME==="Rhodes, Greece"?"https://www.meteoblue.com/en/weather/outdoorsports/seeing/rhodes_greece_400666":`https://www.meteoblue.com/en/weather/outdoorsports/seeing/${LAT.toFixed(3)}N${LNG.toFixed(3)}E`;
 const SITES=()=>[
  ["Meteoblue",mbUrl(),"Seeing and astronomy forecast","Seeing και πρόγνωση αστρονομίας"],
  ["Clear Outside",LOCNAME==="Rhodes, Greece"?"https://clearoutside.com/forecast/36.44/28.23":`https://clearoutside.com/forecast/${LAT.toFixed(2)}/${LNG.toFixed(2)}`,"Secondary Seeing and astronomy forecast","Δευτερεύον seeing και πρόγνωση αστρονομίας"],
@@ -504,7 +517,12 @@ const SITES=()=>[
  ["Solar System Scope","https://www.solarsystemscope.com/","3D solar system explorer","Τρισδιάστατο ηλιακό σύστημα"],
  ["NASA","https://eyes.nasa.gov/apps/solar-system/#/home","NASA solar system in 3D","Το ηλιακό σύστημα της NASA σε 3D"],
  ["Time &amp; Date","https://www.timeanddate.com/astronomy/","Sun, Moon and sky events","Ήλιος, Σελήνη και αστρονομικά γεγονότα"]];
-function renderLinks(){sites.innerHTML=SITES().map(x=>`<a class="card" target="_blank" rel="noopener" href="${x[1]}"><div class="b"><h3>${x[0]}</h3><small>${x[lang==="el"?3:2]}</small></div></a>`).join("")}
+function renderLinks(){sites.innerHTML=SITES().map(x=>`<a class="card" target="_blank" rel="noopener" href="${x[1]}"${x[0]==="The Sky Live"?" data-skylive":""}><div class="b"><h3>${x[0]}</h3><small>${x[lang==="el"?3:2]}</small></div></a>`).join("")}
+/* The Sky Live has no location in its links, so a click sends the chosen location to its own location form (opens in a new tab) */
+sites.addEventListener("click",e=>{const a=e.target.closest("[data-skylive]");if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();
+ const f=document.createElement("form");f.method="post";f.action="https://theskylive.com/setlocation";f.target="_blank";
+ for(const[k,v]of[["latitude",LAT.toFixed(3)],["longitude",LNG.toFixed(3)],["location",LOCNAME],["goto","/"]]){const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;f.appendChild(i)}
+ document.body.appendChild(f);f.submit();f.remove()});
 /* Seeing from meteoblue (seeing.json): Index 1 and 2 averaged over the dark hours. The file covers Rhodes only */
 function mbSeeing(a,b){
  if(Math.abs(LAT-36.43)>.1||Math.abs(LNG-28.22)>.1)return null;
@@ -647,6 +665,22 @@ refreshStellarium();
 if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
  const rv=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{e.target.style.transitionDelay=Math.min(i,6)*90+"ms";e.target.classList.add("in");rv.unobserve(e.target)}),{rootMargin:"0px 0px -6% 0px"});
  document.querySelectorAll("section:not(#home)>*").forEach(el=>{el.classList.add("rv");rv.observe(el)});
+}
+
+/* ===== BACK TO TOP: shows after you scroll most of a screen down. It is a link to #home, so it glides up with the smooth anchoring above ===== */
+fYear.textContent=new Date().getFullYear();
+const topBtn=()=>toTop.classList.toggle("show",scrollY>innerHeight*.6);addEventListener("scroll",topBtn,{passive:true});topBtn();
+
+/* ===== CURSOR: the dot follows the mouse with a soft delay (EASE: 1 sticks to the mouse, smaller trails more) ===== */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+ const EASE=matchMedia("(prefers-reduced-motion:reduce)").matches?1:.22,HOT="a,button,input,select,textarea,label,[role=button],.g-main,.g-cmp";
+ let x=0,y=0,tx=0,ty=0,run=false;
+ const draw=()=>{x+=(tx-x)*EASE;y+=(ty-y)*EASE;mcur.style.transform=`translate(${x}px,${y}px)`;run=Math.abs(tx-x)+Math.abs(ty-y)>.2;if(run)requestAnimationFrame(draw)};
+ addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;tx=e.clientX;ty=e.clientY;
+  if(!mcur.classList.contains("on")){x=tx;y=ty;mcur.classList.add("on")}if(!run){run=true;requestAnimationFrame(draw)}},{passive:true});
+ addEventListener("pointerover",e=>mcur.classList.toggle("big",!!e.target.closest(HOT)));
+ /* hide it when the mouse leaves the page or moves into Stellarium or the PDF (frames have their own cursor) */
+ addEventListener("pointerout",e=>{if(!e.relatedTarget||e.relatedTarget.tagName==="IFRAME")mcur.classList.remove("on")});
 }
 
 applyLang();
