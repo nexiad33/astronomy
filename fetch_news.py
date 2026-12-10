@@ -34,7 +34,15 @@ class P(HTMLParser):
 
 html = urllib.request.urlopen(urllib.request.Request(URL, headers=HEADERS), timeout=30).read().decode("utf-8", "ignore")
 p = P(); p.feed(html)
-items = list(p.items.values())[:12]
+def when(it):
+    """The publish date as a date, or None for links without one (like the news archive)."""
+    try: return datetime.datetime.strptime(it["date"], "%b %d, %Y")
+    except ValueError: return None
+# The page does not list stories strictly by date, so sort them: newest first, links without a date at the end.
+found = list(p.items.values())
+dated = sorted((i for i in found if when(i)), key=when, reverse=True)
+undated = [i for i in found if not when(i)][:1]          # keeps the "All Astronomy News" archive link as the last card
+items = dated[:12 - len(undated)] + undated
 print(len(items), "headlines found")
 if not items:
     print("No headlines parsed. Page size:", len(html)); sys.exit(1)   # makes the Action fail visibly

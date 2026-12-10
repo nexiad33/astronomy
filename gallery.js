@@ -1,5 +1,8 @@
 /* ===== GALLERY: "Exhibit" view, "Where in the sky" view and zoomable full screen =====
    A photo is recognised from its file name (for example "M42-final.jpg" or "Orion nebula.png").
+   BEFORE AND AFTER: put the unprocessed frame in a "raw" folder inside the album, with the same name as the photo
+   (for example gallery/Deep Sky/raw/M8-final.jpg next to gallery/Deep Sky/M8-final.png). The extension may differ.
+   Export it with the same crop and size as the final photo, so the two line up. A "Before and after" button then appears.
    To add an object, add a line to CATALOG:
    [code, file name pattern, hours of right ascension, declination, distance in light years, English name, Greek name, English constellation, Greek constellation] */
 const CATALOG=[
@@ -24,14 +27,15 @@ const CATALOG=[
 const GUIDES=[[6.752,-16.72,"Sirius","Σείριος"],[5.919,7.41,"Betelgeuse","Μπετελγκέζ"],[5.278,46,"Capella","Αίγα"],[14.261,19.18,"Arcturus","Αρκτούρος"],[18.616,38.78,"Vega","Βέγας"],[19.846,8.87,"Altair","Αλτάιρ"],[20.69,45.28,"Deneb","Ντενέμπ"],[16.49,-26.43,"Antares","Αντάρης"],[10.139,11.97,"Regulus","Βασιλίσκος"],[13.42,-11.16,"Spica","Στάχυς"],[2.53,89.26,"Polaris","Πολικός"]];
 
 const GT={
- en:{v_show:"Exhibit",v_map:"Where in the sky",g_con:"Constellation",g_dist:"Distance",g_ly:"light years",g_million:"million",g_light:"The light in this photo travelled for about {d} years before reaching the camera.",g_tonight:"Its height tonight from {p}",g_peak:"Highest in the dark: {a}° at {t}",g_low:"Too low to photograph during tonight's darkness",g_best:"Best time of year: {m}",g_open:"Open full screen",g_hint:"Scroll or pinch to zoom, drag to move",g_map:"Each photo sits where its object is in the real sky. Press one to see it.",g_now:"Above your horizon now",g_mw:"Milky Way",g_dark:"Dark hours"},
- el:{v_show:"Έκθεση",v_map:"Πού στον ουρανό",g_con:"Αστερισμός",g_dist:"Απόσταση",g_ly:"έτη φωτός",g_million:"εκατ.",g_light:"Το φως αυτής της φωτογραφίας ταξίδεψε περίπου {d} χρόνια μέχρι να φτάσει στην κάμερα.",g_tonight:"Το ύψος του απόψε από: {p}",g_peak:"Μέγιστο ύψος στο σκοτάδι: {a}° στις {t}",g_low:"Πολύ χαμηλά για φωτογράφιση στο αποψινό σκοτάδι",g_best:"Καλύτερη εποχή: {m}",g_open:"Άνοιγμα σε πλήρη οθόνη",g_hint:"Κύλισε ή τσίμπησε για μεγέθυνση, σύρε για μετακίνηση",g_map:"Κάθε φωτογραφία βρίσκεται εκεί που είναι το αντικείμενο στον πραγματικό ουρανό. Πάτησε μία για να τη δεις.",g_now:"Πάνω από τον ορίζοντά σου τώρα",g_mw:"Γαλαξίας",g_dark:"Ώρες σκότους"}
+ en:{v_show:"Exhibit",v_map:"Where in the sky",g_con:"Constellation",g_dist:"Distance",g_ly:"light years",g_million:"million",g_light:"The light in this photo travelled for about {d} years before reaching the camera.",g_tonight:"Its height tonight from {p}",g_peak:"Highest in the dark: {a}° at {t}",g_low:"Too low to photograph during tonight's darkness",g_best:"Best time of year: {m}",g_open:"Open full screen",g_hint:"Scroll or pinch to zoom, drag to move",g_map:"Each photo sits where its object is in the real sky. Press one to see it.",g_now:"Above your horizon now",g_mw:"Milky Way",g_dark:"Dark hours",g_cmp:"Before and after",g_raw:"Raw",g_fin:"Processed",g_drag:"Move the line to compare the raw frame with the processed photo"},
+ el:{v_show:"Έκθεση",v_map:"Πού στον ουρανό",g_con:"Αστερισμός",g_dist:"Απόσταση",g_ly:"έτη φωτός",g_million:"εκατ.",g_light:"Το φως αυτής της φωτογραφίας ταξίδεψε περίπου {d} χρόνια μέχρι να φτάσει στην κάμερα.",g_tonight:"Το ύψος του απόψε από: {p}",g_peak:"Μέγιστο ύψος στο σκοτάδι: {a}° στις {t}",g_low:"Πολύ χαμηλά για φωτογράφιση στο αποψινό σκοτάδι",g_best:"Καλύτερη εποχή: {m}",g_open:"Άνοιγμα σε πλήρη οθόνη",g_hint:"Κύλισε ή τσίμπησε για μεγέθυνση, σύρε για μετακίνηση",g_map:"Κάθε φωτογραφία βρίσκεται εκεί που είναι το αντικείμενο στον πραγματικό ουρανό. Πάτησε μία για να τη δεις.",g_now:"Πάνω από τον ορίζοντά σου τώρα",g_mw:"Γαλαξίας",g_dark:"Ώρες σκότους",g_cmp:"Πριν και μετά",g_raw:"Ακατέργαστη",g_fin:"Επεξεργασμένη",g_drag:"Μετακίνησε τη γραμμή για να συγκρίνεις την ακατέργαστη λήψη με την τελική φωτογραφία"}
 };
 const gt=(k,v={})=>GT[lang][k].replace(/\{(\w)\}/g,(_,x)=>v[x]);
 
-let gview="show",gsel="",gl=[];
-const photoInfo=f=>{const file=f.split("/").pop().replace(/\.\w+$/,""),o=CATALOG.find(c=>c.re.test(file));
- return{src:encodeURI(f),album:f.split("/")[1]||"",obj:o,title:o?o.name[lang]:file.replace(/[_-]+/g," ").replace(/\b(final|compressed|siril)\b/gi,"").trim()||file}};
+let gview="show",gsel="",gl=[],gcmp=false,gsweep=false;   // gcmp: the before and after view is on
+/* gallery.json lists each photo as its path, or as {"src": path, "raw": path of the raw frame} */
+const photoInfo=e=>{const f=typeof e==="string"?e:e.src,file=f.split("/").pop().replace(/\.\w+$/,""),o=CATALOG.find(c=>c.re.test(file));
+ return{src:encodeURI(f),raw:e.raw?encodeURI(e.raw):"",album:f.split("/")[1]||"",obj:o,title:o?o.name[lang]:file.replace(/[_-]+/g," ").replace(/\b(final|compressed|siril)\b/gi,"").trim()||file}};
 const far=ly=>ly>=1e6?(ly/1e6).toLocaleString(locale(),{maximumFractionDigits:1})+" "+GT[lang].g_million:ly.toLocaleString(locale());
 const altAt=(o,ts)=>altOf({ra:o.ra*15*RAD,dec:o.dec*RAD},jd(ts));
 
@@ -55,10 +59,14 @@ function nightChart(o){
  <p class="g-note"><b>${peak&&peak.h>10?gt("g_peak",{a:Math.round(peak.h),t:hm(peak.ts)}):gt("g_low")}</b></p>${season}`}
 
 function exhibit(list){
- let i=Math.max(0,list.findIndex(p=>p.src===gsel));const p=list[i],o=p.obj;gsel=p.src;
+ let i=Math.max(0,list.findIndex(p=>p.src===gsel));const p=list[i],o=p.obj,cmp=gcmp&&p.raw;gsel=p.src;
  return `<div class="g-show">
   <div class="g-stage" style="--img:url('${p.src.replace(/'/g,"%27")}')">
-   <button class="g-main" data-open="${i}" aria-label="${GT[lang].g_open}"><img src="${p.src}" alt="${esc(p.title)}"></button>
+   ${cmp?`<div class="g-cmp" style="--x:50%"><img src="${p.src}" alt="${esc(p.title)}"><img class="raw" src="${p.raw}" alt="">
+    <span class="g-lab l">${GT[lang].g_raw}</span><span class="g-lab r">${GT[lang].g_fin}</span><i class="line"></i>
+    <span class="knob" role="slider" tabindex="0" aria-label="${GT[lang].g_drag}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2 2 7l5 5M17 2l5 5-5 5"/></svg></span></div>`
+   :`<button class="g-main" data-open="${i}" aria-label="${GT[lang].g_open}"><img src="${p.src}" alt="${esc(p.title)}"></button>`}
+   ${p.raw?`<button class="g-tog" data-cmp aria-pressed="${!!cmp}">◐ ${GT[lang].g_cmp}</button>`:""}
    ${list.length>1?`<button class="g-arrow p" data-step="-1" aria-label="previous">&#8249;</button><button class="g-arrow n" data-step="1" aria-label="next">&#8250;</button>`:""}
   </div>
   <div class="g-info">
@@ -117,7 +125,22 @@ function renderGallery(){
  P.querySelectorAll("[data-pick]").forEach(b=>{const go=()=>{gsel=b.dataset.pick;gview="show";renderGallery()};b.onclick=go;b.onkeydown=e=>{if(b.tagName!=="BUTTON"&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go()}}});
  P.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{const i=list.findIndex(p=>p.src===gsel);gsel=list[(i+ +b.dataset.step+list.length)%list.length].src;renderGallery()});
  P.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openLb(+b.dataset.open));
+ P.querySelectorAll("[data-cmp]").forEach(b=>b.onclick=()=>{gcmp=!gcmp;gsweep=gcmp;renderGallery()});
+ const cmp=P.querySelector(".g-cmp");if(cmp)wireCompare(cmp,gsweep);gsweep=false;
 }
+
+/* ===== BEFORE AND AFTER slider: drag anywhere on the photo, or focus the round knob and use the arrow keys.
+   When it opens, the line sweeps from the right edge to the middle, uncovering the processed photo ===== */
+function wireCompare(el,sweep){
+ const knob=el.querySelector(".knob");let x=50,touched=false;
+ const set=v=>{x=Math.min(100,Math.max(0,v));el.style.setProperty("--x",x+"%");knob.setAttribute("aria-valuenow",Math.round(x))};
+ const at=e=>{const r=el.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)};
+ el.onpointerdown=e=>{touched=true;el.setPointerCapture(e.pointerId);if(e.pointerType==="mouse")at(e);el.onpointermove=at};
+ el.onpointerup=el.onpointercancel=()=>{el.onpointermove=null};
+ knob.onkeydown=e=>{const k={ArrowLeft:-5,ArrowRight:5,Home:-100,End:100}[e.key];if(k){e.preventDefault();touched=true;set(x+k)}};
+ if(!sweep||matchMedia("(prefers-reduced-motion:reduce)").matches)return set(50);
+ const t0=performance.now(),step=now=>{if(touched)return;const k=Math.min(1,(now-t0)/1200);set(100-50*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};
+ set(100);requestAnimationFrame(step)}
 
 /* ===== FULL SCREEN with zoom: wheel, double click, pinch, drag. Arrows and swipe change photo ===== */
 let gi=0,z=1,zx=0,zy=0;
