@@ -116,22 +116,47 @@ const CATALOG=[
  ["M108","m[ _-]?108|surfboard",11.192,55.67,46e6,"Surfboard Galaxy","Γαλαξίας της Σανίδας του Σερφ","Ursa Major","Μεγάλη Άρκτος"],
  ["M109","m[ _-]?109",11.96,53.37,835e5,"Barred Spiral Galaxy M109","Ραβδωτός Σπειροειδής Γαλαξίας M109","Ursa Major","Μεγάλη Άρκτος"],
  ["M110","m[ _-]?110",0.673,41.68,269e4,"Dwarf Galaxy M110","Νάνος Γαλαξίας M110","Andromeda","Ανδρομέδα"],
- ["NGC 7000","ngc[ _-]?7000|north america",20.988,44.33,2600,"North America Nebula","Νεφέλωμα της Βόρειας Αμερικής","Cygnus","Κύκνος"]
+ ["NGC 7000","ngc[ _-]?7000|north america",20.988,44.33,2600,"North America Nebula","Νεφέλωμα της Βόρειας Αμερικής","Cygnus","Κύκνος"],
+ ["Sirius","sirius",6.752,-16.72,8.6,"Sirius","Σείριος","Canis Major","Μεγάλος Κύων"],
+ ["Polaris","polaris|north star",2.53,89.26,433,"Polaris, the North Star","Πολικός Αστέρας","Ursa Minor","Μικρή Άρκτος"],
+ ["Lyra","lyra|vega",18.85,36,null,"Constellation Lyra","Αστερισμός Λύρα","Lyra","Λύρα"],   // null distance: a constellation or asterism has no single distance
+ ["Cr 399","brocchi|coathanger|collinder[ _-]?399",19.43,20.18,null,"Brocchi's Cluster (Coathanger)","Σμήνος του Brocchi (Κρεμάστρα)","Vulpecula","Αλώπηξ"]
 ].map(c=>({code:c[0],cre:new RegExp("(^|[^a-z0-9])"+c[0].replace(" ","[ _-]?")+"(?![0-9])","i"),re:new RegExp("(^|[^a-z0-9])("+c[1]+")(?![0-9])","i"),ra:c[2],dec:c[3],ly:c[4],name:{en:c[5],el:c[6]},con:{en:c[7],el:c[8]}}));
+
+/* The Sun, Moon, planets and comets move across the sky, so they get facts instead of a fixed position:
+   [file name pattern, English name, Greek name, [[label from GT, English value, Greek value], ...], English fact, Greek fact] */
+const SOLAR=[
+ ["sun","Sun","Ήλιος",[["g_size","1,392,700 km","1.392.700 km"],["g_earth","149.6 million km","149,6 εκατ. km"]],"Its light takes about 8 minutes and 20 seconds to reach the camera. Never point a telescope at it without a proper solar filter.","Το φως του κάνει περίπου 8 λεπτά και 20 δευτερόλεπτα να φτάσει στην κάμερα. Ποτέ μη στρέφεις τηλεσκόπιο σε αυτόν χωρίς κατάλληλο ηλιακό φίλτρο."],
+ ["mercury","Mercury","Ερμής",[["g_size","4,879 km","4.879 km"],["g_sun","57.9 million km","57,9 εκατ. km"],["g_year","88 days","88 ημέρες"],["g_moons","0","0"]],"The smallest planet and the closest to the Sun. It never strays far from the Sun in our sky, so it is only seen low in twilight.","Ο μικρότερος πλανήτης και ο πλησιέστερος στον Ήλιο. Δεν απομακρύνεται ποτέ πολύ από τον Ήλιο στον ουρανό μας, γι' αυτό φαίνεται μόνο χαμηλά στο λυκόφως."],
+ ["venus","Venus","Αφροδίτη",[["g_size","12,104 km","12.104 km"],["g_sun","108.2 million km","108,2 εκατ. km"],["g_year","225 days","225 ημέρες"],["g_moons","0","0"]],"The brightest planet in our sky. A day on Venus (243 Earth days) lasts longer than its year.","Ο λαμπρότερος πλανήτης του ουρανού μας. Μια μέρα στην Αφροδίτη (243 γήινες μέρες) διαρκεί περισσότερο από το έτος της."],
+ ["mineral moon","Mineral Moon","Ορυκτολογική Σελήνη",[["g_size","3,474 km","3.474 km"],["g_earth","384,400 km","384.400 km"]],"The colours are real but boosted: blue areas are rich in titanium, orange and brown areas are richer in iron and poorer in titanium.","Τα χρώματα είναι πραγματικά αλλά ενισχυμένα: οι μπλε περιοχές είναι πλούσιες σε τιτάνιο, οι πορτοκαλί και καφέ πιο πλούσιες σε σίδηρο και φτωχότερες σε τιτάνιο."],
+ ["plato","Plato Crater","Κρατήρας Πλάτων",[["g_size","101 km","101 km"],["g_where","Moon, north edge of Mare Imbrium","Σελήνη, βόρεια άκρη της Θάλασσας των Βροχών"]],"Its floor was flooded by lava billions of years ago, which is why it looks so dark and smooth.","Ο πυθμένας του πλημμύρισε από λάβα πριν από δισεκατομμύρια χρόνια, γι' αυτό φαίνεται τόσο σκούρος και λείος."],
+ ["moon|lunar","Moon","Σελήνη",[["g_size","3,474 km","3.474 km"],["g_earth","384,400 km","384.400 km"],["g_orbit","27.3 days","27,3 ημέρες"]],"Its light takes about 1.3 seconds to reach the camera. It always shows us the same face.","Το φως της κάνει περίπου 1,3 δευτερόλεπτα να φτάσει στην κάμερα. Μας δείχνει πάντα την ίδια πλευρά της."],
+ ["mars","Mars","Άρης",[["g_size","6,779 km","6.779 km"],["g_sun","227.9 million km","227,9 εκατ. km"],["g_year","687 days","687 ημέρες"],["g_moons","2 (Phobos, Deimos)","2 (Φόβος, Δείμος)"]],"Home to Olympus Mons, the tallest volcano in the solar system, about 22 km high.","Εδώ βρίσκεται το Όλυμπος Μονς, το ψηλότερο ηφαίστειο του ηλιακού συστήματος, ύψους περίπου 22 km."],
+ ["jupiter","Jupiter","Δίας",[["g_size","139,820 km","139.820 km"],["g_sun","778.5 million km","778,5 εκατ. km"],["g_year","11.9 years","11,9 έτη"],["g_moons","over 90","πάνω από 90"]],"The largest planet: more than 1,300 Earths would fit inside it. The Great Red Spot is a storm wider than Earth.","Ο μεγαλύτερος πλανήτης: χωρούν μέσα του πάνω από 1.300 Γαίες. Η Μεγάλη Ερυθρά Κηλίδα είναι μια καταιγίδα φαρδύτερη από τη Γη."],
+ ["saturn","Saturn","Κρόνος",[["g_size","116,460 km","116.460 km"],["g_sun","1.43 billion km","1,43 δισ. km"],["g_year","29.4 years","29,4 έτη"],["g_moons","over 270","πάνω από 270"]],"Its rings are about 280,000 km across, yet mostly only tens of metres thick. Saturn is less dense than water.","Οι δακτύλιοί του έχουν διάμετρο περίπου 280.000 km, αλλά πάχος συνήθως μόλις μερικές δεκάδες μέτρα. Ο Κρόνος είναι λιγότερο πυκνός από το νερό."],
+ ["10p|tempel","Comet 10P/Tempel","Κομήτης 10P/Tempel",[["g_orbit","5.4 years","5,4 έτη"],["g_found","1873, Wilhelm Tempel","1873, Wilhelm Tempel"]],"A periodic comet: it comes back to the inner solar system about every 5.4 years.","Περιοδικός κομήτης: επιστρέφει στο εσωτερικό ηλιακό σύστημα περίπου κάθε 5,4 χρόνια."],
+ ["220p|mcnaught","Comet 220P/McNaught","Κομήτης 220P/McNaught",[["g_orbit","5.5 years","5,5 έτη"],["g_found","2004, Robert McNaught","2004, Robert McNaught"]],"A periodic comet: it comes back to the inner solar system about every 5.5 years.","Περιοδικός κομήτης: επιστρέφει στο εσωτερικό ηλιακό σύστημα περίπου κάθε 5,5 χρόνια."]
+].map(c=>({re:new RegExp("(^|[^a-z0-9])("+c[0]+")(?![a-z0-9])","i"),name:{en:c[1],el:c[2]},rows:c[3],fact:{en:c[4],el:c[5]}}));
+
+/* the date in a file name, day first: "Jupiter 3-6-2026" or just a year, "Mars - 2021" (not the number in "NGC 2024") */
+const DAY_RE=/(?<!\d)(\d{1,2})[-._](\d{1,2})[-._]((?:19|20)\d\d)(?!\d)/,YEAR_RE=/(?<![a-z\d])(?<!(?:ngc|ic)[ _-]?)((?:19|20)\d\d)(?!\d)/i;
+const shotDate=file=>{const m=file.match(DAY_RE);if(m&&+m[2]>=1&&+m[2]<=12&&+m[1]>=1&&+m[1]<=31)return new Date(Date.UTC(+m[3],m[2]-1,+m[1])).toLocaleDateString(locale(),{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+ const y=file.match(YEAR_RE);return y?y[1]:""};
 
 /* bright stars that help you find your way on the map: [hours, degrees, English, Greek] */
 const GUIDES=[[6.752,-16.72,"Sirius","Σείριος"],[5.919,7.41,"Betelgeuse","Μπετελγκέζ"],[5.278,46,"Capella","Αίγα"],[14.261,19.18,"Arcturus","Αρκτούρος"],[18.616,38.78,"Vega","Βέγας"],[19.846,8.87,"Altair","Αλτάιρ"],[20.69,45.28,"Deneb","Ντενέμπ"],[16.49,-26.43,"Antares","Αντάρης"],[10.139,11.97,"Regulus","Βασιλίσκος"],[13.42,-11.16,"Spica","Στάχυς"],[2.53,89.26,"Polaris","Πολικός"]];
 
 const GT={
- en:{v_show:"Exhibit",v_map:"Where in the sky",g_con:"Constellation",g_dist:"Distance",g_ly:"light years",g_million:"million",g_light:"The light in this photo travelled for about {d} years before reaching the camera.",g_tonight:"Its height tonight from {p}",g_peak:"Highest in the dark: {a}° at {t}",g_low:"Too low to photograph during tonight's darkness",g_best:"Best time of year: {m}",g_open:"Open full screen",g_hint:"Scroll or pinch to zoom, drag to move",g_map:"Each photo sits where its object is in the real sky. Press one to see it.",g_now:"Above your horizon now",g_mw:"Milky Way",g_dark:"Dark hours",g_cmp:"Before and after",g_raw:"Raw",g_fin:"Processed",g_drag:"Move the line to compare the raw frame with the processed photo"},
- el:{v_show:"Έκθεση",v_map:"Πού στον ουρανό",g_con:"Αστερισμός",g_dist:"Απόσταση",g_ly:"έτη φωτός",g_million:"εκατ.",g_light:"Το φως αυτής της φωτογραφίας ταξίδεψε περίπου {d} χρόνια μέχρι να φτάσει στην κάμερα.",g_tonight:"Το ύψος του απόψε από: {p}",g_peak:"Μέγιστο ύψος στο σκοτάδι: {a}° στις {t}",g_low:"Πολύ χαμηλά για φωτογράφιση στο αποψινό σκοτάδι",g_best:"Καλύτερη εποχή: {m}",g_open:"Άνοιγμα σε πλήρη οθόνη",g_hint:"Κύλισε ή τσίμπησε για μεγέθυνση, σύρε για μετακίνηση",g_map:"Κάθε φωτογραφία βρίσκεται εκεί που είναι το αντικείμενο στον πραγματικό ουρανό. Πάτησε μία για να τη δεις.",g_now:"Πάνω από τον ορίζοντά σου τώρα",g_mw:"Γαλαξίας",g_dark:"Ώρες σκότους",g_cmp:"Πριν και μετά",g_raw:"Ακατέργαστη",g_fin:"Επεξεργασμένη",g_drag:"Μετακίνησε τη γραμμή για να συγκρίνεις την ακατέργαστη λήψη με την τελική φωτογραφία"}
+ en:{v_show:"Exhibit",v_map:"Where in the sky",g_con:"Constellation",g_dist:"Distance",g_ly:"light years",g_million:"million",g_light:"The light in this photo travelled for about {d} years before reaching the camera.",g_tonight:"Its height tonight from {p}",g_peak:"Highest in the dark: {a}° at {t}",g_low:"Too low to photograph during tonight's darkness",g_best:"Best time of year: {m}",g_open:"Open full screen",g_hint:"Scroll or pinch to zoom, drag to move",g_map:"Each photo sits where its object is in the real sky. Press one to see it.",g_now:"Above your horizon now",g_mw:"Milky Way",g_dark:"Dark hours",g_cmp:"Before and after",g_raw:"Raw",g_fin:"Processed",g_drag:"Move the line to compare the raw frame with the processed photo",g_shot:"Photographed: {d}",g_size:"Diameter",g_sun:"Distance from the Sun",g_earth:"Distance from Earth",g_year:"A year lasts",g_moons:"Moons",g_orbit:"Orbit takes",g_found:"Discovered",g_where:"Where"},
+ el:{v_show:"Έκθεση",v_map:"Πού στον ουρανό",g_con:"Αστερισμός",g_dist:"Απόσταση",g_ly:"έτη φωτός",g_million:"εκατ.",g_light:"Το φως αυτής της φωτογραφίας ταξίδεψε περίπου {d} χρόνια μέχρι να φτάσει στην κάμερα.",g_tonight:"Το ύψος του απόψε από: {p}",g_peak:"Μέγιστο ύψος στο σκοτάδι: {a}° στις {t}",g_low:"Πολύ χαμηλά για φωτογράφιση στο αποψινό σκοτάδι",g_best:"Καλύτερη εποχή: {m}",g_open:"Άνοιγμα σε πλήρη οθόνη",g_hint:"Κύλισε ή τσίμπησε για μεγέθυνση, σύρε για μετακίνηση",g_map:"Κάθε φωτογραφία βρίσκεται εκεί που είναι το αντικείμενο στον πραγματικό ουρανό. Πάτησε μία για να τη δεις.",g_now:"Πάνω από τον ορίζοντά σου τώρα",g_mw:"Γαλαξίας",g_dark:"Ώρες σκότους",g_cmp:"Πριν και μετά",g_raw:"Ακατέργαστη",g_fin:"Επεξεργασμένη",g_drag:"Μετακίνησε τη γραμμή για να συγκρίνεις την ακατέργαστη λήψη με την τελική φωτογραφία",g_shot:"Φωτογράφιση: {d}",g_size:"Διάμετρος",g_sun:"Απόσταση από τον Ήλιο",g_earth:"Απόσταση από τη Γη",g_year:"Διάρκεια έτους",g_moons:"Δορυφόροι",g_orbit:"Περίοδος περιφοράς",g_found:"Ανακάλυψη",g_where:"Θέση"}
 };
 const gt=(k,v={})=>GT[lang][k].replace(/\{(\w)\}/g,(_,x)=>v[x]);
 
 let gview="show",gsel="",gl=[],gcmp=false,gsweep=false;   // gcmp: the before and after view is on
 /* gallery.json lists each photo as its path, or as {"src": path, "raw": path of the raw frame} */
-const photoInfo=e=>{const f=typeof e==="string"?e:e.src,file=f.split("/").pop().replace(/\.\w+$/,""),o=CATALOG.find(c=>c.cre.test(file))||CATALOG.find(c=>c.re.test(file));   // the code in the file name beats a nickname: "M92 Hercules" is M92, not M13
- return{src:encodeURI(f),raw:e.raw?encodeURI(e.raw):"",album:f.split("/")[1]||"",obj:o,title:o?o.name[lang]:file.replace(/[_-]+/g," ").replace(/\b(final|compressed|siril)\b/gi,"").trim()||file}};
+const photoInfo=e=>{const f=typeof e==="string"?e:e.src,file=f.split("/").pop().replace(/\.\w+$/,""),o=CATALOG.find(c=>c.cre.test(file))||CATALOG.find(c=>c.re.test(file)),s=!o&&SOLAR.find(c=>c.re.test(file));   // the code in the file name beats a nickname: "M92 Hercules" is M92, not M13
+ return{src:encodeURI(f),raw:e.raw?encodeURI(e.raw):"",album:f.split("/")[1]||"",obj:o,sol:s,date:shotDate(file),title:(o||s)?(o||s).name[lang]:file.replace(DAY_RE,"").replace(YEAR_RE,"").replace(/[_-]+/g," ").replace(/\b(final|compressed|siril)\b/gi,"").trim()||file}};
 const far=ly=>ly>=1e6?(ly/1e6).toLocaleString(locale(),{maximumFractionDigits:1})+" "+GT[lang].g_million:ly.toLocaleString(locale());
 const altAt=(o,ts)=>altOf({ra:o.ra*15*RAD,dec:o.dec*RAD},jd(ts));
 
@@ -168,8 +193,10 @@ function exhibit(list){
   <div class="g-info">
    <h3>${esc(p.title)}</h3>
    <p class="g-code">${o?o.code+", ":""}${esc(p.album)}</p>
-   ${o?`<dl><div><dt>${GT[lang].g_con}</dt><dd>${o.con[lang]}</dd></div><div><dt>${GT[lang].g_dist}</dt><dd>${far(o.ly)} ${GT[lang].g_ly}</dd></div></dl>
-   <p class="g-light">${gt("g_light",{d:far(o.ly)})}</p>${nightChart(o)}`:""}
+   ${p.date?`<p class="g-note">${gt("g_shot",{d:p.date})}</p>`:""}
+   ${o?`<dl><div><dt>${GT[lang].g_con}</dt><dd>${o.con[lang]}</dd></div>${o.ly?`<div><dt>${GT[lang].g_dist}</dt><dd>${far(o.ly)} ${GT[lang].g_ly}</dd></div>`:""}</dl>
+   ${o.ly?`<p class="g-light">${gt("g_light",{d:far(o.ly)})}</p>`:""}${nightChart(o)}`:""}
+   ${p.sol?`<dl>${p.sol.rows.map(r=>`<div><dt>${GT[lang][r[0]]}</dt><dd>${r[lang==="el"?2:1]}</dd></div>`).join("")}</dl><p class="g-light">${p.sol.fact[lang]}</p>`:""}
    <button class="btn" data-open="${i}">${GT[lang].g_open}</button>
   </div>
  </div>
