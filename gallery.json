@@ -1,43 +1,241 @@
 {
  "Comets": [
-  "gallery/Comets/10P_Tempel.jpg",
-  "gallery/Comets/220P_McNaught.jpg"
+  {
+   "src": "gallery/Comets/10P_Tempel.jpg",
+   "w": 1536,
+   "h": 2732,
+   "thumb": "gallery-cache/thumb/Comets/10P_Tempel.286393b2.jpg",
+   "large": "gallery-cache/large/Comets/10P_Tempel.286393b2.jpg"
+  },
+  {
+   "src": "gallery/Comets/220P_McNaught.jpg",
+   "w": 1429,
+   "h": 2541,
+   "thumb": "gallery-cache/thumb/Comets/220P_McNaught.499788a3.jpg",
+   "large": "gallery-cache/large/Comets/220P_McNaught.499788a3.jpg"
+  }
  ],
  "Deep Sky": [
-  "gallery/Deep Sky/M8-final.png",
-  "gallery/Deep Sky/M16 - Eagle Nebula-signed.jpg",
-  "gallery/Deep Sky/M27_final-signed.jpg",
-  "gallery/Deep Sky/M31_signed.jpg",
-  "gallery/Deep Sky/M33_signed.jpg",
-  "gallery/Deep Sky/M42_final_signed.jpg",
-  "gallery/Deep Sky/M44.jpg",
-  "gallery/Deep Sky/M45 - Pleiades-iphone.jpg",
-  "gallery/Deep Sky/M45_Pleiades_signed.jpg",
-  "gallery/Deep Sky/M51_signed.jpg",
-  "gallery/Deep Sky/M57_signed.jpg",
-  "gallery/Deep Sky/M78.jpg",
-  "gallery/Deep Sky/M81-final_new.jpg",
-  "gallery/Deep Sky/M101.jpg",
-  "gallery/Deep Sky/M104.jpg"
+  {
+   "src": "gallery/Deep Sky/M8-final.png",
+   "w": 1704,
+   "h": 1935,
+   "thumb": "gallery-cache/thumb/Deep Sky/M8-final.4a0cd140.jpg",
+   "large": "gallery-cache/large/Deep Sky/M8-final.4a0cd140.jpg"
+  },
+  {
+   "src": "gallery/Deep Sky/M16 - Eagle Nebula-signed.jpg",
+   "w": 2400,
+   "h": 1784,
+   "thumb": "gallery-cache/thumb/Deep Sky/M16 - Eagle Nebula-signed.2046e93b.jpg",
+   "large": "gallery-cache/large/Deep Sky/M16 - Eagle Nebula-signed.2046e93b.jpg"
+  },
+  {
+   "src": "gallery/Deep Sky/M27_final-signed.jpg",
+   "w": 1666,
+   "h": 2500,
+   "thumb": "gallery-cache/thumb/Deep Sky/M27_final-signed.9dd83d9f.jpg",
+   "large": "gallery-cache/large/Deep Sky/M27_final-signed.9dd83d9f.jpg"
+  },
+  {
+   "src": "gallery/Deep Sky/M31_signed.jpg",
+   "w": 3911,
+   "h": 2585,
+   "thumb": "gallery-cache/thumb/Deep Sky/M31_signed.538fb003.jpg",
+   "large": "gallery-cache/large/Deep Sky/M31_signed.538fb003.jpg"
+  },
+  {
+   "src": "gallery/Deep Sky/M33_signed.jpg",
+   "w": 1724,
+   "h": 3065,
+   "thumb": "gallery-cache/thumb/Deep Sky/M33_signed.342e4c93.jpg",
+   "large": "gallery-cache/large/Deep Sky/M33_signed.342e4c93.jpg"
+  },
+  {
+   "src": "gallery/Deep Sky/M42_final_signed.jpg",
+   "w": 1753,
+   "h": 2881,
+   "thumb": "gallery-cache/thumb/Deep Sky/M42_final_signed.458e8554.jpg",
+   "large": "gallery-cache/large/Deep Sky/M42_final_signed.458e8554.jpg"
+  },
+  {
+   "src": "gallery/Deep Sky/M44.jpg",
+   "w": 1724,
+   "h": 2722,
+   "thumb": "gallery-cache/thumb/Deep Sky/M44.16b0419a.jpg",
+   "large": "gallery-cache/large/Deep Sky/M44.16b0419a.jpg"
+  },
+  {
+   "src": "gallery/Deep Sky/M45 - Pleiades-iphone.jpg",
+   "w": 3024,
+   "h": 4032,
+   "thumb": "gallery-cache/thumb/Deep Sky/M45 - Pleiades-iphone.9f2ee073.jpg",
+   "large": "gallery-cache/large/Deep Sky/M45 - Pleiades-iphone.9f2ee073.jpg"
+  },
+  {
+   "src": "gallery/Deep Sky/M45_Pleiades_signed.jpg",
+   "w": 1757,
+   "h": 3123,
+   "thumb": "gallery-cache/thumb/Deep Sky/M45_Pleiades_signed.fb38507b.jpg",
+   "large": "gallery-cache/large/Deep Sky/M45_Pleiades_signed.fb38507b.jpg"
+  },
+  {
+   "src": "gallery/Deep Sky/M51_signed.jpg",
+   "w": 1322,
+   "h": 1556,
+   "thumb": "gallery-cache/thumb/Deep Sky/M51_signed.f2a028ce.jpg",
+   "large": "gallery-cache/large/Deep Sky/M51_signed.f2a028ce.jpg"
+  },
+  {
+   "src": "gallery/Deep Sky/M57_signed.jpg",
+   "w": 2164,
+   "h": 3740,
+   "thumb": "gallery-cache/thumb/Deep Sky/M57_signed.f8af5e4f.jpg",
+   "large": "gallery-cache/large/Deep Sky/M57_signed.f8af5e4f.jpg"
+  },
+  {
+   "src": "gallery/Deep Sky/M78.jpg",
+   "w": 808,
+   "h": 1436,
+   "thumb": "gallery-cache/thumb/Deep Sky/M78.f318c299.jpg",
+   "large": "gallery-cache/large/Deep Sky/M78.f318c299.jpg"
+  },
+  {
+   "src": "gallery/Deep Sky/M81-final_new.jpg",
+   "w": 1664,
+   "h": 2586,
+   "thumb": "gallery-cache/thumb/Deep Sky/M81-final_new.b72ff530.jpg",
+   "large": "gallery-cache/large/Deep Sky/M81-final_new.b72ff530.jpg"
+  },
+  {
+   "src": "gallery/Deep Sky/M101.jpg",
+   "w": 1397,
+   "h": 2199,
+   "thumb": "gallery-cache/thumb/Deep Sky/M101.e7cbd0bf.jpg",
+   "large": "gallery-cache/large/Deep Sky/M101.e7cbd0bf.jpg"
+  },
+  {
+   "src": "gallery/Deep Sky/M104.jpg",
+   "w": 2131,
+   "h": 2122,
+   "thumb": "gallery-cache/thumb/Deep Sky/M104.64590081.jpg",
+   "large": "gallery-cache/large/Deep Sky/M104.64590081.jpg"
+  }
  ],
  "Planets": [
-  "gallery/Planets/Jupiter 3-6-2026.jpg",
-  "gallery/Planets/Mars - 2021.jpg",
-  "gallery/Planets/Mercury-6-6-2026.jpg",
-  "gallery/Planets/mineral moon_.jpg",
-  "gallery/Planets/Moon 100%.jpg",
-  "gallery/Planets/Moon (2).jpg",
-  "gallery/Planets/Plato Crater(2).jpg",
-  "gallery/Planets/Plato Crater.jpg",
-  "gallery/Planets/Saturn 29-10-2026.jpg",
-  "gallery/Planets/Saturn-Final 29-10-2026_p1.jpg",
-  "gallery/Planets/Sun 4-6-2026 (2).jpg",
-  "gallery/Planets/Venus 3-6-2026.jpg"
+  {
+   "src": "gallery/Planets/Jupiter 3-6-2026.jpg",
+   "w": 672,
+   "h": 672,
+   "thumb": "gallery-cache/thumb/Planets/Jupiter 3-6-2026.d53af8cd.jpg",
+   "large": "gallery-cache/large/Planets/Jupiter 3-6-2026.d53af8cd.jpg"
+  },
+  {
+   "src": "gallery/Planets/Mars - 2021.jpg",
+   "w": 1080,
+   "h": 1080,
+   "thumb": "gallery-cache/thumb/Planets/Mars - 2021.0427bf14.jpg",
+   "large": "gallery-cache/large/Planets/Mars - 2021.0427bf14.jpg"
+  },
+  {
+   "src": "gallery/Planets/Mercury-6-6-2026.jpg",
+   "w": 2688,
+   "h": 2688,
+   "thumb": "gallery-cache/thumb/Planets/Mercury-6-6-2026.d8773f76.jpg",
+   "large": "gallery-cache/large/Planets/Mercury-6-6-2026.d8773f76.jpg"
+  },
+  {
+   "src": "gallery/Planets/mineral moon_.jpg",
+   "w": 2480,
+   "h": 3463,
+   "thumb": "gallery-cache/thumb/Planets/mineral moon_.6e625b2c.jpg",
+   "large": "gallery-cache/large/Planets/mineral moon_.6e625b2c.jpg"
+  },
+  {
+   "src": "gallery/Planets/Moon 100%.jpg",
+   "w": 2268,
+   "h": 3242,
+   "thumb": "gallery-cache/thumb/Planets/Moon 100%.54d2eae2.jpg",
+   "large": "gallery-cache/large/Planets/Moon 100%.54d2eae2.jpg"
+  },
+  {
+   "src": "gallery/Planets/Moon (2).jpg",
+   "w": 1080,
+   "h": 1332,
+   "thumb": "gallery-cache/thumb/Planets/Moon (2).fdbbde14.jpg",
+   "large": "gallery-cache/large/Planets/Moon (2).fdbbde14.jpg"
+  },
+  {
+   "src": "gallery/Planets/Plato Crater(2).jpg",
+   "w": 1873,
+   "h": 1873,
+   "thumb": "gallery-cache/thumb/Planets/Plato Crater(2).48cb32fb.jpg",
+   "large": "gallery-cache/large/Planets/Plato Crater(2).48cb32fb.jpg"
+  },
+  {
+   "src": "gallery/Planets/Plato Crater.jpg",
+   "w": 1364,
+   "h": 2425,
+   "thumb": "gallery-cache/thumb/Planets/Plato Crater.b0681ccf.jpg",
+   "large": "gallery-cache/large/Planets/Plato Crater.b0681ccf.jpg"
+  },
+  {
+   "src": "gallery/Planets/Saturn 29-10-2026.jpg",
+   "w": 2480,
+   "h": 3508,
+   "thumb": "gallery-cache/thumb/Planets/Saturn 29-10-2026.9551688a.jpg",
+   "large": "gallery-cache/large/Planets/Saturn 29-10-2026.9551688a.jpg"
+  },
+  {
+   "src": "gallery/Planets/Saturn-Final 29-10-2026_p1.jpg",
+   "w": 700,
+   "h": 700,
+   "thumb": "gallery-cache/thumb/Planets/Saturn-Final 29-10-2026_p1.aab10301.jpg",
+   "large": "gallery-cache/large/Planets/Saturn-Final 29-10-2026_p1.aab10301.jpg"
+  },
+  {
+   "src": "gallery/Planets/Sun 4-6-2026 (2).jpg",
+   "w": 1080,
+   "h": 1920,
+   "thumb": "gallery-cache/thumb/Planets/Sun 4-6-2026 (2).6d53ae0f.jpg",
+   "large": "gallery-cache/large/Planets/Sun 4-6-2026 (2).6d53ae0f.jpg"
+  },
+  {
+   "src": "gallery/Planets/Venus 3-6-2026.jpg",
+   "w": 672,
+   "h": 672,
+   "thumb": "gallery-cache/thumb/Planets/Venus 3-6-2026.d7991ca7.jpg",
+   "large": "gallery-cache/large/Planets/Venus 3-6-2026.d7991ca7.jpg"
+  }
  ],
  "Stars": [
-  "gallery/Stars/Brocchi's Cluster_Spikes-Original Colors.jpg",
-  "gallery/Stars/Lyra.jpg",
-  "gallery/Stars/Polaris-North Star.jpg",
-  "gallery/Stars/Sirius.jpg"
+  {
+   "src": "gallery/Stars/Brocchi's Cluster_Spikes-Original Colors.jpg",
+   "w": 2044,
+   "h": 2933,
+   "thumb": "gallery-cache/thumb/Stars/Brocchi's Cluster_Spikes-Original Colors.ddfbf885.jpg",
+   "large": "gallery-cache/large/Stars/Brocchi's Cluster_Spikes-Original Colors.ddfbf885.jpg"
+  },
+  {
+   "src": "gallery/Stars/Lyra.jpg",
+   "w": 1261,
+   "h": 837,
+   "thumb": "gallery-cache/thumb/Stars/Lyra.d08e3c38.jpg",
+   "large": "gallery-cache/large/Stars/Lyra.d08e3c38.jpg"
+  },
+  {
+   "src": "gallery/Stars/Polaris-North Star.jpg",
+   "w": 1930,
+   "h": 3438,
+   "thumb": "gallery-cache/thumb/Stars/Polaris-North Star.f2ce6f0c.jpg",
+   "large": "gallery-cache/large/Stars/Polaris-North Star.f2ce6f0c.jpg"
+  },
+  {
+   "src": "gallery/Stars/Sirius.jpg",
+   "w": 1888,
+   "h": 3357,
+   "thumb": "gallery-cache/thumb/Stars/Sirius.e772627b.jpg",
+   "large": "gallery-cache/large/Stars/Sirius.e772627b.jpg"
+  }
  ]
 }
