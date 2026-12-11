@@ -117,11 +117,19 @@ const CATALOG=[
  ["M109","m[ _-]?109",11.96,53.37,835e5,"Barred Spiral Galaxy M109","Ραβδωτός Σπειροειδής Γαλαξίας M109","Ursa Major","Μεγάλη Άρκτος"],
  ["M110","m[ _-]?110",0.673,41.68,269e4,"Dwarf Galaxy M110","Νάνος Γαλαξίας M110","Andromeda","Ανδρομέδα"],
  ["NGC 7000","ngc[ _-]?7000|north america",20.988,44.33,2600,"North America Nebula","Νεφέλωμα της Βόρειας Αμερικής","Cygnus","Κύκνος"],
- ["Sirius","sirius",6.752,-16.72,8.6,"Sirius","Σείριος","Canis Major","Μεγάλος Κύων"],
- ["Polaris","polaris|north star",2.53,89.26,433,"Polaris, the North Star","Πολικός Αστέρας","Ursa Minor","Μικρή Άρκτος"],
- ["Lyra","lyra|vega",18.85,36,null,"Constellation Lyra","Αστερισμός Λύρα","Lyra","Λύρα"],   // null distance: a constellation or asterism has no single distance
- ["Cr 399","brocchi|coathanger|collinder[ _-]?399",19.43,20.18,null,"Brocchi's Cluster (Coathanger)","Σμήνος του Brocchi (Κρεμάστρα)","Vulpecula","Αλώπηξ"]
-].map(c=>({code:c[0],cre:new RegExp("(^|[^a-z0-9])"+c[0].replace(" ","[ _-]?")+"(?![0-9])","i"),re:new RegExp("(^|[^a-z0-9])("+c[1]+")(?![0-9])","i"),ra:c[2],dec:c[3],ly:c[4],name:{en:c[5],el:c[6]},con:{en:c[7],el:c[8]}}));
+ ["Sirius","sirius",6.752,-16.72,8.6,"Sirius","Σείριος","Canis Major","Μεγάλος Κύων",
+  "Sirius is the brightest star in the night sky, almost twice as bright as the next one, Canopus. It is also called the Dog Star, and a tiny white dwarf, Sirius B, orbits it.",
+  "Ο Σείριος είναι το λαμπρότερο άστρο του νυχτερινού ουρανού, σχεδόν διπλάσια λαμπρό από το επόμενο, τον Κάνωπο. Λέγεται και Άστρο του Κυνός, και γύρω του περιφέρεται ένας μικροσκοπικός λευκός νάνος, ο Σείριος Β."],
+ ["Polaris","polaris|north star",2.53,89.26,433,"Polaris, the North Star","Πολικός Αστέρας","Ursa Minor","Μικρή Άρκτος",
+  "Polaris is our North Star. It sits almost exactly above Earth's North Pole, so as the Earth turns, the whole sky seems to spin around it while Polaris stays put. Find it and you have found north, and its height above the horizon is close to your latitude. It is not the brightest star, only the most useful one.",
+  "Ο Πολικός είναι το άστρο του Βορρά. Βρίσκεται σχεδόν ακριβώς πάνω από τον Βόρειο Πόλο της Γης, έτσι καθώς η Γη γυρίζει, όλος ο ουρανός μοιάζει να περιστρέφεται γύρω του ενώ εκείνος μένει ακίνητος. Αν τον βρεις, έχεις βρει τον βορρά, και το ύψος του πάνω από τον ορίζοντα είναι περίπου ίσο με το γεωγραφικό σου πλάτος. Δεν είναι το λαμπρότερο άστρο, αλλά το πιο χρήσιμο."],
+ ["Lyra","lyra|vega",18.85,36,null,"Constellation Lyra","Αστερισμός Λύρα","Lyra","Λύρα",
+  "Lyra is a small constellation that stands for the harp of Orpheus. Its star Vega is the fifth brightest in the night sky and one corner of the Summer Triangle. The Ring Nebula, M57, also lives here.",
+  "Η Λύρα είναι ένας μικρός αστερισμός που συμβολίζει τη λύρα του Ορφέα. Το άστρο της, ο Βέγας, είναι το πέμπτο λαμπρότερο του νυχτερινού ουρανού και μία από τις κορυφές του Θερινού Τριγώνου. Εδώ βρίσκεται και το Δακτυλιοειδές Νεφέλωμα, M57."],   // null distance: a constellation or asterism has no single distance
+ ["Cr 399","brocchi|coathanger|collinder[ _-]?399",19.43,20.18,null,"Brocchi's Cluster (Coathanger)","Σμήνος του Brocchi (Κρεμάστρα)","Vulpecula","Αλώπηξ",
+  "It looks like a coat hanger flipped upside down: a straight row of six stars for the bar and four more for the hook. It is not a real cluster, since its stars lie at very different distances and only line up from our point of view. Binoculars show it well.",
+  "Μοιάζει με αναποδογυρισμένη κρεμάστρα: έξι άστρα σε ευθεία γραμμή για τη βάση και άλλα τέσσερα για τον γάντζο. Δεν είναι πραγματικό σμήνος, γιατί τα άστρα του βρίσκονται σε πολύ διαφορετικές αποστάσεις και απλώς ευθυγραμμίζονται από τη δική μας οπτική. Φαίνεται όμορφα με κιάλια."]
+].map(c=>({code:c[0],cre:new RegExp("(^|[^a-z0-9])"+c[0].replace(" ","[ _-]?")+"(?![0-9])","i"),re:new RegExp("(^|[^a-z0-9])("+c[1]+")(?![0-9])","i"),ra:c[2],dec:c[3],ly:c[4],name:{en:c[5],el:c[6]},con:{en:c[7],el:c[8]},fact:c[9]&&{en:c[9],el:c[10]}}));
 
 /* The Sun, Moon, planets and comets move across the sky, so they get facts instead of a fixed position:
    [file name pattern, English name, Greek name, [[label from GT, English value, Greek value], ...], English fact, Greek fact] */
@@ -195,7 +203,7 @@ function exhibit(list){
    <p class="g-code">${o?o.code+", ":""}${esc(p.album)}</p>
    ${p.date?`<p class="g-note">${gt("g_shot",{d:p.date})}</p>`:""}
    ${o?`<dl><div><dt>${GT[lang].g_con}</dt><dd>${o.con[lang]}</dd></div>${o.ly?`<div><dt>${GT[lang].g_dist}</dt><dd>${far(o.ly)} ${GT[lang].g_ly}</dd></div>`:""}</dl>
-   ${o.ly?`<p class="g-light">${gt("g_light",{d:far(o.ly)})}</p>`:""}${nightChart(o)}`:""}
+   ${o.ly&&!o.fact?`<p class="g-light">${gt("g_light",{d:far(o.ly)})}</p>`:""}${o.fact?`<p class="g-light">${o.fact[lang]}</p>`:""}${nightChart(o)}`:""}
    ${p.sol?`<dl>${p.sol.rows.map(r=>`<div><dt>${GT[lang][r[0]]}</dt><dd>${r[lang==="el"?2:1]}</dd></div>`).join("")}</dl><p class="g-light">${p.sol.fact[lang]}</p>`:""}
    <button class="btn" data-open="${i}">${GT[lang].g_open}</button>
   </div>
