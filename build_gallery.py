@@ -3,10 +3,12 @@
 # Each folder becomes one album. Writes gallery.json next to index.html.
 # Before and after: a "raw" folder inside an album holds the unprocessed frames. A raw file with the same
 # name as a photo (any extension) is linked to it, e.g. gallery/Deep Sky/raw/M8-final.jpg for gallery/Deep Sky/M8-final.png
-import json, pathlib
+import json, pathlib, re
 root = pathlib.Path(__file__).parent
 EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
-pics = lambda folder: sorted((f for f in folder.iterdir() if f.is_file() and f.suffix.lower() in EXT), key=lambda f: f.name)
+# numbers compare as numbers, so M8 < M16 < M101 (plain text order would put M101 first)
+natural = lambda f: [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", f.name)]
+pics = lambda folder: sorted((f for f in folder.iterdir() if f.is_file() and f.suffix.lower() in EXT), key=natural)
 rel = lambda f: f.relative_to(root).as_posix()
 data = {}
 for folder in sorted((root / "gallery").iterdir()):
