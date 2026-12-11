@@ -13,7 +13,9 @@ const CATALOG=[
  ["M5","m[ _-]?5",15.31,2.08,24500,"Globular Cluster M5","Σφαιρωτό Σμήνος M5","Serpens","Όφις"],
  ["M6","m[ _-]?6|butterfly cluster",17.668,-32.25,1600,"Butterfly Cluster","Σμήνος της Πεταλούδας","Scorpius","Σκορπιός"],
  ["M7","m[ _-]?7|ptolemy",17.898,-34.8,980,"Ptolemy Cluster","Σμήνος του Πτολεμαίου","Scorpius","Σκορπιός"],
- ["M8","m[ _-]?8|lagoon",18.06,-24.38,4100,"Lagoon Nebula","Νεφέλωμα της Λιμνοθάλασσας","Sagittarius","Τοξότης"],
+ ["M8","m[ _-]?8|lagoon",18.06,-24.38,4100,"Lagoon Nebula","Νεφέλωμα της Λιμνοθάλασσας","Sagittarius","Τοξότης",
+  "A giant cloud of gas where new stars are being born. A dark lane of dust cuts across it, which gave it the name Lagoon, and a young star cluster, NGC 6530, shines inside. Under a dark sky it can be glimpsed with the naked eye.",
+  "Ένα γιγάντιο νέφος αερίου όπου γεννιούνται νέα άστρα. Μια σκοτεινή λωρίδα σκόνης το διασχίζει, εξ ου και το όνομα Λιμνοθάλασσα, και μέσα του λάμπει το νεαρό σμήνος NGC 6530. Σε σκοτεινό ουρανό διακρίνεται και με γυμνό μάτι."],
  ["M9","m[ _-]?9",17.32,-18.52,25800,"Globular Cluster M9","Σφαιρωτό Σμήνος M9","Ophiuchus","Οφιούχος"],
  ["M10","m[ _-]?10",16.952,-4.1,14300,"Globular Cluster M10","Σφαιρωτό Σμήνος M10","Ophiuchus","Οφιούχος"],
  ["M11","m[ _-]?11|wild duck",18.852,-6.27,6200,"Wild Duck Cluster","Σμήνος της Αγριόπαπιας","Scutum","Ασπίδα"],
@@ -21,7 +23,9 @@ const CATALOG=[
  ["M13","m[ _-]?13|hercules",16.695,36.47,22200,"Hercules Cluster","Σμήνος του Ηρακλή","Hercules","Ηρακλής"],
  ["M14","m[ _-]?14",17.627,-3.25,30300,"Globular Cluster M14","Σφαιρωτό Σμήνος M14","Ophiuchus","Οφιούχος"],
  ["M15","m[ _-]?15",21.5,12.17,33600,"Globular Cluster M15","Σφαιρωτό Σμήνος M15","Pegasus","Πήγασος"],
- ["M16","m[ _-]?16|eagle",18.313,-13.78,5700,"Eagle Nebula","Νεφέλωμα του Αετού","Serpens","Όφις"],
+ ["M16","m[ _-]?16|eagle",18.313,-13.78,5700,"Eagle Nebula","Νεφέλωμα του Αετού","Serpens","Όφις",
+  "Home of the famous Pillars of Creation, towers of gas and dust that the Hubble telescope made world known in 1995. New stars are forming inside them, while the strong light of young stars slowly wears them away.",
+  "Εδώ βρίσκονται οι διάσημοι Στύλοι της Δημιουργίας, πύργοι αερίου και σκόνης που το τηλεσκόπιο Hubble έκανε γνωστούς σε όλο τον κόσμο το 1995. Μέσα τους σχηματίζονται νέα άστρα, ενώ το έντονο φως των νεαρών άστρων τους διαβρώνει σιγά σιγά."],
  ["M17","m[ _-]?17|omega neb|swan neb",18.347,-16.18,5500,"Omega Nebula","Νεφέλωμα Ωμέγα","Sagittarius","Τοξότης"],
  ["M18","m[ _-]?18",18.332,-17.1,4900,"Open Cluster M18","Ανοιχτό Σμήνος M18","Sagittarius","Τοξότης"],
  ["M19","m[ _-]?19",17.043,-26.27,28700,"Globular Cluster M19","Σφαιρωτό Σμήνος M19","Ophiuchus","Οφιούχος"],
@@ -32,13 +36,19 @@ const CATALOG=[
  ["M24","m[ _-]?24|star cloud",18.282,-18.55,10000,"Sagittarius Star Cloud","Αστρικό Νέφος του Τοξότη","Sagittarius","Τοξότης"],
  ["M25","m[ _-]?25",18.527,-19.25,2000,"Open Cluster M25","Ανοιχτό Σμήνος M25","Sagittarius","Τοξότης"],
  ["M26","m[ _-]?26",18.753,-9.4,5000,"Open Cluster M26","Ανοιχτό Σμήνος M26","Scutum","Ασπίδα"],
- ["M27","m[ _-]?27|(?<!little[ _-])dumbbell",19.993,22.72,1360,"Dumbbell Nebula","Νεφέλωμα του Αλτήρα","Vulpecula","Αλώπηξ"],
+ ["M27","m[ _-]?27|(?<!little[ _-])dumbbell",19.993,22.72,1360,"Dumbbell Nebula","Νεφέλωμα του Αλτήρα","Vulpecula","Αλώπηξ",
+  "The glowing shell of gas thrown off by a dying star like our Sun. What is left of the star is a tiny, very hot white dwarf at the centre. Found by Charles Messier in 1764, it was the first planetary nebula ever discovered.",
+  "Το φωτεινό κέλυφος αερίου που εκτόξευσε ένα ετοιμοθάνατο άστρο σαν τον Ήλιο μας. Ό,τι απέμεινε από το άστρο είναι ένας μικροσκοπικός, πολύ θερμός λευκός νάνος στο κέντρο. Το βρήκε ο Charles Messier το 1764 και ήταν το πρώτο πλανητικό νεφέλωμα που ανακαλύφθηκε."],
  ["M28","m[ _-]?28",18.408,-24.87,17900,"Globular Cluster M28","Σφαιρωτό Σμήνος M28","Sagittarius","Τοξότης"],
  ["M29","m[ _-]?29",20.398,38.52,4000,"Open Cluster M29","Ανοιχτό Σμήνος M29","Cygnus","Κύκνος"],
  ["M30","m[ _-]?30",21.673,-23.18,27100,"Globular Cluster M30","Σφαιρωτό Σμήνος M30","Capricornus","Αιγόκερως"],
- ["M31","m[ _-]?31|andromeda",0.712,41.27,25e5,"Andromeda Galaxy","Γαλαξίας της Ανδρομέδας","Andromeda","Ανδρομέδα"],
+ ["M31","m[ _-]?31|andromeda",0.712,41.27,25e5,"Andromeda Galaxy","Γαλαξίας της Ανδρομέδας","Andromeda","Ανδρομέδα",
+  "The nearest large galaxy to ours, with around a trillion stars, and the farthest thing most people can see with the naked eye. It is moving towards the Milky Way and the two may merge billions of years from now.",
+  "Ο κοντινότερος μεγάλος γαλαξίας στον δικό μας, με περίπου ένα τρισεκατομμύριο άστρα, και το πιο μακρινό αντικείμενο που μπορούν να δουν οι περισσότεροι με γυμνό μάτι. Πλησιάζει τον Γαλαξία μας και οι δύο ίσως συγχωνευτούν σε δισεκατομμύρια χρόνια."],
  ["M32","m[ _-]?32",0.712,40.87,249e4,"Dwarf Galaxy M32","Νάνος Γαλαξίας M32","Andromeda","Ανδρομέδα"],
- ["M33","m[ _-]?33|triangulum",1.565,30.65,27e5,"Triangulum Galaxy","Γαλαξίας του Τριγώνου","Triangulum","Τρίγωνο"],
+ ["M33","m[ _-]?33|triangulum",1.565,30.65,27e5,"Triangulum Galaxy","Γαλαξίας του Τριγώνου","Triangulum","Τρίγωνο",
+  "The third largest galaxy of our Local Group, after Andromeda and the Milky Way. We see it almost face on. Its spiral arms hold NGC 604, one of the biggest star forming regions known.",
+  "Ο τρίτος μεγαλύτερος γαλαξίας της Τοπικής Ομάδας, μετά την Ανδρομέδα και τον δικό μας. Τον βλέπουμε σχεδόν κατά μέτωπο. Στις σπείρες του βρίσκεται το NGC 604, μία από τις μεγαλύτερες γνωστές περιοχές γέννησης άστρων."],
  ["M34","m[ _-]?34",2.702,42.77,1500,"Open Cluster M34","Ανοιχτό Σμήνος M34","Perseus","Περσέας"],
  ["M35","m[ _-]?35",6.148,24.33,2800,"Open Cluster M35","Ανοιχτό Σμήνος M35","Gemini","Δίδυμοι"],
  ["M36","m[ _-]?36",5.602,34.13,4100,"Open Cluster M36","Ανοιχτό Σμήνος M36","Auriga","Ηνίοχος"],
@@ -47,22 +57,32 @@ const CATALOG=[
  ["M39","m[ _-]?39",21.528,48.43,1000,"Open Cluster M39","Ανοιχτό Σμήνος M39","Cygnus","Κύκνος"],
  ["M40","m[ _-]?40|winnecke",12.37,58.08,510,"Double Star Winnecke 4","Διπλό Άστρο Winnecke 4","Ursa Major","Μεγάλη Άρκτος"],
  ["M41","m[ _-]?41",6.767,-20.77,2300,"Open Cluster M41","Ανοιχτό Σμήνος M41","Canis Major","Μεγάλος Κύων"],
- ["M42","m[ _-]?42|orion",5.588,-5.38,1344,"Orion Nebula","Νεφέλωμα του Ωρίωνα","Orion","Ωρίων"],
+ ["M42","m[ _-]?42|orion",5.588,-5.38,1344,"Orion Nebula","Νεφέλωμα του Ωρίωνα","Orion","Ωρίων",
+  "The closest large nursery of stars to Earth, visible to the naked eye in Orion's sword. A group of young, hot stars called the Trapezium lights up the cloud, and new planetary systems are forming inside it.",
+  "Το κοντινότερο στη Γη μεγάλο «μαιευτήριο» άστρων, ορατό με γυμνό μάτι στο ξίφος του Ωρίωνα. Μια ομάδα νεαρών, θερμών άστρων, το Τραπέζιο, φωτίζει το νέφος, και μέσα του σχηματίζονται νέα πλανητικά συστήματα."],
  ["M43","m[ _-]?43|mairan",5.593,-5.27,1600,"De Mairan's Nebula","Νεφέλωμα του De Mairan","Orion","Ωρίων"],
- ["M44","m[ _-]?44|beehive|praesepe",8.673,19.67,577,"Beehive Cluster","Φάτνη","Cancer","Καρκίνος"],
- ["M45","m[ _-]?45|pleiades",3.79,24.12,444,"Pleiades","Πλειάδες","Taurus","Ταύρος"],
+ ["M44","m[ _-]?44|beehive|praesepe",8.673,19.67,577,"Beehive Cluster","Φάτνη","Cancer","Καρκίνος",
+  "A swarm of about a thousand stars born together some 600 million years ago. To the naked eye it is a soft misty patch, and Galileo was one of the first to see it break into separate stars through a telescope.",
+  "Ένα σμήνος περίπου χιλίων άστρων που γεννήθηκαν μαζί πριν από περίπου 600 εκατομμύρια χρόνια. Με γυμνό μάτι μοιάζει με αχνή θολή κηλίδα, και ο Γαλιλαίος ήταν από τους πρώτους που το είδαν να αναλύεται σε ξεχωριστά άστρα με τηλεσκόπιο."],
+ ["M45","m[ _-]?45|pleiades",3.79,24.12,444,"Pleiades","Πλειάδες","Taurus","Ταύρος",
+  "The Seven Sisters: young, hot blue stars only about 100 million years old. The blue haze around them is a cloud of dust they happen to be passing through, reflecting their light. Most eyes can pick out six of them.",
+  "Οι Επτά Αδελφές: νεαρά, θερμά γαλάζια άστρα ηλικίας μόλις 100 εκατομμυρίων ετών περίπου. Η γαλάζια άχλη γύρω τους είναι ένα νέφος σκόνης από το οποίο τυχαίνει να περνούν και αντανακλά το φως τους. Τα περισσότερα μάτια διακρίνουν έξι από αυτά."],
  ["M46","m[ _-]?46",7.697,-14.82,5400,"Open Cluster M46","Ανοιχτό Σμήνος M46","Puppis","Πρύμνη"],
  ["M47","m[ _-]?47",7.61,-14.48,1600,"Open Cluster M47","Ανοιχτό Σμήνος M47","Puppis","Πρύμνη"],
  ["M48","m[ _-]?48",8.228,-5.75,1500,"Open Cluster M48","Ανοιχτό Σμήνος M48","Hydra","Ύδρα"],
  ["M49","m[ _-]?49",12.497,8,56e6,"Elliptical Galaxy M49","Ελλειπτικός Γαλαξίας M49","Virgo","Παρθένος"],
  ["M50","m[ _-]?50",7.047,-8.38,3200,"Open Cluster M50","Ανοιχτό Σμήνος M50","Monoceros","Μονόκερως"],
- ["M51","m[ _-]?51|whirlpool",13.498,47.2,23e6,"Whirlpool Galaxy","Γαλαξίας της Δίνης","Canes Venatici","Θηρευτικοί Κύνες"],
+ ["M51","m[ _-]?51|whirlpool",13.498,47.2,23e6,"Whirlpool Galaxy","Γαλαξίας της Δίνης","Canes Venatici","Θηρευτικοί Κύνες",
+  "Two galaxies interacting: a large spiral and its small companion, NGC 5195, whose gravity helps shape its arms. In 1845 it became the first galaxy in which spiral arms were seen.",
+  "Δύο γαλαξίες που αλληλεπιδρούν: μια μεγάλη σπείρα και ο μικρός συνοδός της, ο NGC 5195, του οποίου η βαρύτητα βοηθά να διαμορφωθούν οι βραχίονές της. Το 1845 έγινε ο πρώτος γαλαξίας στον οποίο παρατηρήθηκαν σπειροειδείς βραχίονες."],
  ["M52","m[ _-]?52",23.403,61.58,5000,"Open Cluster M52","Ανοιχτό Σμήνος M52","Cassiopeia","Κασσιόπη"],
  ["M53","m[ _-]?53",13.215,18.17,58000,"Globular Cluster M53","Σφαιρωτό Σμήνος M53","Coma Berenices","Κόμη της Βερενίκης"],
  ["M54","m[ _-]?54",18.918,-30.48,87400,"Globular Cluster M54","Σφαιρωτό Σμήνος M54","Sagittarius","Τοξότης"],
  ["M55","m[ _-]?55",19.667,-30.97,17600,"Globular Cluster M55","Σφαιρωτό Σμήνος M55","Sagittarius","Τοξότης"],
  ["M56","m[ _-]?56",19.277,30.18,32900,"Globular Cluster M56","Σφαιρωτό Σμήνος M56","Lyra","Λύρα"],
- ["M57","m[ _-]?57|ring neb",18.893,33.03,2300,"Ring Nebula","Δακτυλιοειδές Νεφέλωμα","Lyra","Λύρα"],
+ ["M57","m[ _-]?57|ring neb",18.893,33.03,2300,"Ring Nebula","Δακτυλιοειδές Νεφέλωμα","Lyra","Λύρα",
+  "A ring of gas about one light year across, blown off by a dying star. The white dwarf left in the middle makes the gas glow. It looks like a tiny smoke ring and shows what may happen to our Sun one day.",
+  "Ένας δακτύλιος αερίου με διάμετρο περίπου ένα έτος φωτός, που εκτόξευσε ένα ετοιμοθάνατο άστρο. Ο λευκός νάνος που απέμεινε στο κέντρο κάνει το αέριο να λάμπει. Μοιάζει με μικρό δαχτυλίδι καπνού και δείχνει τι ίσως συμβεί κάποτε στον Ήλιο μας."],
  ["M58","m[ _-]?58",12.628,11.82,62e6,"Barred Spiral Galaxy M58","Ραβδωτός Σπειροειδής Γαλαξίας M58","Virgo","Παρθένος"],
  ["M59","m[ _-]?59",12.7,11.65,60e6,"Elliptical Galaxy M59","Ελλειπτικός Γαλαξίας M59","Virgo","Παρθένος"],
  ["M60","m[ _-]?60",12.728,11.55,55e6,"Elliptical Galaxy M60","Ελλειπτικός Γαλαξίας M60","Virgo","Παρθένος"],
@@ -83,10 +103,14 @@ const CATALOG=[
  ["M75","m[ _-]?75",20.102,-21.92,67500,"Globular Cluster M75","Σφαιρωτό Σμήνος M75","Sagittarius","Τοξότης"],
  ["M76","m[ _-]?76|little dumbbell",1.705,51.58,2500,"Little Dumbbell Nebula","Μικρό Νεφέλωμα του Αλτήρα","Perseus","Περσέας"],
  ["M77","m[ _-]?77",2.712,-0.02,47e6,"Barred Spiral Galaxy M77","Ραβδωτός Σπειροειδής Γαλαξίας M77","Cetus","Κήτος"],
- ["M78","m[ _-]?78",5.78,0.02,1350,"Reflection Nebula M78","Ανακλαστικό Νεφέλωμα M78","Orion","Ωρίων"],
+ ["M78","m[ _-]?78",5.78,0.02,1350,"Reflection Nebula M78","Ανακλαστικό Νεφέλωμα M78","Orion","Ωρίων",
+  "The brightest reflection nebula of its kind in the sky: it makes no light of its own but reflects the light of young blue stars, like fog around a streetlamp. It belongs to the huge Orion cloud complex.",
+  "Το λαμπρότερο διάχυτο ανακλαστικό νεφέλωμα του ουρανού: δεν παράγει δικό του φως, αλλά αντανακλά το φως νεαρών γαλάζιων άστρων, όπως η ομίχλη γύρω από μια λάμπα του δρόμου. Ανήκει στο τεράστιο σύμπλεγμα νεφών του Ωρίωνα."],
  ["M79","m[ _-]?79",5.403,-24.52,41000,"Globular Cluster M79","Σφαιρωτό Σμήνος M79","Lepus","Λαγωός"],
  ["M80","m[ _-]?80",16.283,-22.98,32600,"Globular Cluster M80","Σφαιρωτό Σμήνος M80","Scorpius","Σκορπιός"],
- ["M81","m[ _-]?81|bode",9.927,69.07,118e5,"Bode's Galaxy","Γαλαξίας του Bode","Ursa Major","Μεγάλη Άρκτος"],
+ ["M81","m[ _-]?81|bode",9.927,69.07,118e5,"Bode's Galaxy","Γαλαξίας του Bode","Ursa Major","Μεγάλη Άρκτος",
+  "A bright spiral galaxy found by Johann Bode in 1774, with a black hole of about 70 million Suns at its centre. It has a close neighbour, the Cigar Galaxy M82, and their gravity has stirred up a burst of new stars there.",
+  "Ένας λαμπρός σπειροειδής γαλαξίας που βρήκε ο Johann Bode το 1774, με μια μαύρη τρύπα περίπου 70 εκατομμυρίων ηλιακών μαζών στο κέντρο του. Έχει κοντινό γείτονα τον Γαλαξία του Πούρου, M82, και η μεταξύ τους βαρύτητα προκάλεσε εκεί έκρηξη γέννησης άστρων."],
  ["M82","m[ _-]?82|cigar",9.932,69.68,12e6,"Cigar Galaxy","Γαλαξίας του Πούρου","Ursa Major","Μεγάλη Άρκτος"],
  ["M83","m[ _-]?83|southern pinwheel",13.617,-29.87,15e6,"Southern Pinwheel Galaxy","Νότιος Γαλαξίας του Ανεμόμυλου","Hydra","Ύδρα"],
  ["M84","m[ _-]?84",12.418,12.88,60e6,"Lenticular Galaxy M84","Φακοειδής Γαλαξίας M84","Virgo","Παρθένος"],
@@ -106,10 +130,14 @@ const CATALOG=[
  ["M98","m[ _-]?98",12.23,14.9,444e5,"Spiral Galaxy M98","Σπειροειδής Γαλαξίας M98","Coma Berenices","Κόμη της Βερενίκης"],
  ["M99","m[ _-]?99",12.313,14.42,50e6,"Spiral Galaxy M99","Σπειροειδής Γαλαξίας M99","Coma Berenices","Κόμη της Βερενίκης"],
  ["M100","m[ _-]?100",12.382,15.82,55e6,"Spiral Galaxy M100","Σπειροειδής Γαλαξίας M100","Coma Berenices","Κόμη της Βερενίκης"],
- ["M101","m[ _-]?101|pinwheel",14.053,54.35,21e6,"Pinwheel Galaxy","Γαλαξίας του Ανεμόμυλου","Ursa Major","Μεγάλη Άρκτος"],
+ ["M101","m[ _-]?101|pinwheel",14.053,54.35,21e6,"Pinwheel Galaxy","Γαλαξίας του Ανεμόμυλου","Ursa Major","Μεγάλη Άρκτος",
+  "A huge spiral galaxy seen face on, much wider than our Milky Way. Its arms are full of pink star forming regions. In 2023 a supernova, SN 2023ixf, exploded in it and could be seen with small telescopes.",
+  "Ένας τεράστιος σπειροειδής γαλαξίας που τον βλέπουμε κατά μέτωπο, πολύ πιο πλατύς από τον δικό μας. Οι βραχίονές του είναι γεμάτοι ροζ περιοχές γέννησης άστρων. Το 2023 εξερράγη μέσα του ένας υπερκαινοφανής, ο SN 2023ixf, ορατός με μικρά τηλεσκόπια."],
  ["M102","m[ _-]?102|spindle",15.108,55.77,50e6,"Spindle Galaxy","Γαλαξίας της Ατράκτου","Draco","Δράκων"],
  ["M103","m[ _-]?103",1.553,60.65,8500,"Open Cluster M103","Ανοιχτό Σμήνος M103","Cassiopeia","Κασσιόπη"],
- ["M104","m[ _-]?104|sombrero",12.667,-11.62,31e6,"Sombrero Galaxy","Γαλαξίας του Σομπρέρο","Virgo","Παρθένος"],
+ ["M104","m[ _-]?104|sombrero",12.667,-11.62,31e6,"Sombrero Galaxy","Γαλαξίας του Σομπρέρο","Virgo","Παρθένος",
+  "A galaxy seen almost edge on, with a bright bulging centre and a dark lane of dust that make it look like a Mexican hat. At its heart sits a black hole of about a billion Suns.",
+  "Ένας γαλαξίας που τον βλέπουμε σχεδόν από το πλάι, με φωτεινό φουσκωτό κέντρο και σκοτεινή λωρίδα σκόνης που τον κάνουν να μοιάζει με μεξικάνικο καπέλο. Στην καρδιά του βρίσκεται μια μαύρη τρύπα περίπου ενός δισεκατομμυρίου ηλιακών μαζών."],
  ["M105","m[ _-]?105",10.797,12.58,32e6,"Elliptical Galaxy M105","Ελλειπτικός Γαλαξίας M105","Leo","Λέων"],
  ["M106","m[ _-]?106",12.317,47.3,237e5,"Spiral Galaxy M106","Σπειροειδής Γαλαξίας M106","Canes Venatici","Θηρευτικοί Κύνες"],
  ["M107","m[ _-]?107",16.542,-13.05,20900,"Globular Cluster M107","Σφαιρωτό Σμήνος M107","Ophiuchus","Οφιούχος"],
@@ -143,8 +171,8 @@ const SOLAR=[
  ["mars","Mars","Άρης",[["g_size","6,779 km","6.779 km"],["g_sun","227.9 million km","227,9 εκατ. km"],["g_year","687 days","687 ημέρες"],["g_moons","2 (Phobos, Deimos)","2 (Φόβος, Δείμος)"]],"Home to Olympus Mons, the tallest volcano in the solar system, about 22 km high.","Εδώ βρίσκεται το Όλυμπος Μονς, το ψηλότερο ηφαίστειο του ηλιακού συστήματος, ύψους περίπου 22 km."],
  ["jupiter","Jupiter","Δίας",[["g_size","139,820 km","139.820 km"],["g_sun","778.5 million km","778,5 εκατ. km"],["g_year","11.9 years","11,9 έτη"],["g_moons","over 90","πάνω από 90"]],"The largest planet: more than 1,300 Earths would fit inside it. The Great Red Spot is a storm wider than Earth.","Ο μεγαλύτερος πλανήτης: χωρούν μέσα του πάνω από 1.300 Γαίες. Η Μεγάλη Ερυθρά Κηλίδα είναι μια καταιγίδα φαρδύτερη από τη Γη."],
  ["saturn","Saturn","Κρόνος",[["g_size","116,460 km","116.460 km"],["g_sun","1.43 billion km","1,43 δισ. km"],["g_year","29.4 years","29,4 έτη"],["g_moons","over 270","πάνω από 270"]],"Its rings are about 280,000 km across, yet mostly only tens of metres thick. Saturn is less dense than water.","Οι δακτύλιοί του έχουν διάμετρο περίπου 280.000 km, αλλά πάχος συνήθως μόλις μερικές δεκάδες μέτρα. Ο Κρόνος είναι λιγότερο πυκνός από το νερό."],
- ["10p|tempel","Comet 10P/Tempel","Κομήτης 10P/Tempel",[["g_orbit","5.4 years","5,4 έτη"],["g_found","1873, Wilhelm Tempel","1873, Wilhelm Tempel"]],"A periodic comet: it comes back to the inner solar system about every 5.4 years.","Περιοδικός κομήτης: επιστρέφει στο εσωτερικό ηλιακό σύστημα περίπου κάθε 5,4 χρόνια."],
- ["220p|mcnaught","Comet 220P/McNaught","Κομήτης 220P/McNaught",[["g_orbit","5.5 years","5,5 έτη"],["g_found","2004, Robert McNaught","2004, Robert McNaught"]],"A periodic comet: it comes back to the inner solar system about every 5.5 years.","Περιοδικός κομήτης: επιστρέφει στο εσωτερικό ηλιακό σύστημα περίπου κάθε 5,5 χρόνια."]
+ ["10p|tempel","Comet 10P/Tempel","Κομήτης 10P/Tempel",[["g_size","about 10 km","περίπου 10 km"],["g_orbit","5.4 years","5,4 έτη"],["g_peri","2 August 2026","2 Αυγούστου 2026"],["g_found","1873, Wilhelm Tempel","1873, Wilhelm Tempel"]],"Also called Tempel 2. A comet is a ball of ice and dust: near the Sun the ice turns to gas and forms a glowing halo and a tail. This one is a periodic visitor that travels between the Sun and Jupiter's region. In 2026 it passed unusually close, about 0.41 times the Earth to Sun distance, and had a small outburst in mid August.","Λέγεται και Tempel 2. Ο κομήτης είναι μια μπάλα από πάγο και σκόνη: κοντά στον Ήλιο ο πάγος γίνεται αέριο και σχηματίζει μια φωτεινή άλω και ουρά. Αυτός είναι περιοδικός επισκέπτης που ταξιδεύει από τον Ήλιο ως την περιοχή του Δία. Το 2026 πέρασε ασυνήθιστα κοντά, στο 0,41 της απόστασης Γης και Ήλιου, και είχε μια μικρή έκλαμψη στα μέσα Αυγούστου."],
+ ["220p|mcnaught","Comet 220P/McNaught","Κομήτης 220P/McNaught",[["g_orbit","5.5 years","5,5 έτη"],["g_peri","14 June 2026","14 Ιουνίου 2026"],["g_found","20 May 2004, Robert McNaught","20 Μαΐου 2004, Robert McNaught"]],"A small, normally faint comet discovered from Siding Spring Observatory in Australia. In 2026 it surprised everyone with two outbursts, sudden jumps in brightness as it threw out gas and dust. The second, in late July and August, made it more than a thousand times brighter, bright enough for binoculars.","Ένας μικρός, συνήθως αχνός κομήτης που ανακαλύφθηκε από το αστεροσκοπείο Siding Spring στην Αυστραλία. Το 2026 εξέπληξε τους πάντες με δύο εκλάμψεις, απότομες αυξήσεις της λαμπρότητας καθώς εκτόξευε αέριο και σκόνη. Η δεύτερη, από τα τέλη Ιουλίου ως τον Αύγουστο, τον έκανε πάνω από χίλιες φορές λαμπρότερο, ορατό με κιάλια."]
 ].map(c=>({re:new RegExp("(^|[^a-z0-9])("+c[0]+")(?![a-z0-9])","i"),name:{en:c[1],el:c[2]},rows:c[3],fact:{en:c[4],el:c[5]}}));
 
 /* the date in a file name, day first: "Jupiter 3-6-2026" or just a year, "Mars - 2021" (not the number in "NGC 2024") */
@@ -156,8 +184,8 @@ const shotDate=file=>{const m=file.match(DAY_RE);if(m&&+m[2]>=1&&+m[2]<=12&&+m[1
 const GUIDES=[[6.752,-16.72,"Sirius","Σείριος"],[5.919,7.41,"Betelgeuse","Μπετελγκέζ"],[5.278,46,"Capella","Αίγα"],[14.261,19.18,"Arcturus","Αρκτούρος"],[18.616,38.78,"Vega","Βέγας"],[19.846,8.87,"Altair","Αλτάιρ"],[20.69,45.28,"Deneb","Ντενέμπ"],[16.49,-26.43,"Antares","Αντάρης"],[10.139,11.97,"Regulus","Βασιλίσκος"],[13.42,-11.16,"Spica","Στάχυς"],[2.53,89.26,"Polaris","Πολικός"]];
 
 const GT={
- en:{v_show:"Exhibit",v_map:"Where in the sky",g_con:"Constellation",g_dist:"Distance",g_ly:"light years",g_million:"million",g_light:"The light in this photo travelled for about {d} years before reaching the camera.",g_tonight:"Its height tonight from {p}",g_peak:"Highest in the dark: {a}° at {t}",g_low:"Too low to photograph during tonight's darkness",g_best:"Best time of year: {m}",g_open:"Open full screen",g_hint:"Scroll or pinch to zoom, drag to move",g_map:"Each photo sits where its object is in the real sky. Press one to see it.",g_now:"Above your horizon now",g_mw:"Milky Way",g_dark:"Dark hours",g_cmp:"Before and after",g_raw:"Raw",g_fin:"Processed",g_drag:"Move the line to compare the raw frame with the processed photo",g_shot:"Photographed: {d}",g_size:"Diameter",g_sun:"Distance from the Sun",g_earth:"Distance from Earth",g_year:"A year lasts",g_moons:"Moons",g_orbit:"Orbit takes",g_found:"Discovered",g_where:"Where"},
- el:{v_show:"Έκθεση",v_map:"Πού στον ουρανό",g_con:"Αστερισμός",g_dist:"Απόσταση",g_ly:"έτη φωτός",g_million:"εκατ.",g_light:"Το φως αυτής της φωτογραφίας ταξίδεψε περίπου {d} χρόνια μέχρι να φτάσει στην κάμερα.",g_tonight:"Το ύψος του απόψε από: {p}",g_peak:"Μέγιστο ύψος στο σκοτάδι: {a}° στις {t}",g_low:"Πολύ χαμηλά για φωτογράφιση στο αποψινό σκοτάδι",g_best:"Καλύτερη εποχή: {m}",g_open:"Άνοιγμα σε πλήρη οθόνη",g_hint:"Κύλισε ή τσίμπησε για μεγέθυνση, σύρε για μετακίνηση",g_map:"Κάθε φωτογραφία βρίσκεται εκεί που είναι το αντικείμενο στον πραγματικό ουρανό. Πάτησε μία για να τη δεις.",g_now:"Πάνω από τον ορίζοντά σου τώρα",g_mw:"Γαλαξίας",g_dark:"Ώρες σκότους",g_cmp:"Πριν και μετά",g_raw:"Ακατέργαστη",g_fin:"Επεξεργασμένη",g_drag:"Μετακίνησε τη γραμμή για να συγκρίνεις την ακατέργαστη λήψη με την τελική φωτογραφία",g_shot:"Φωτογράφιση: {d}",g_size:"Διάμετρος",g_sun:"Απόσταση από τον Ήλιο",g_earth:"Απόσταση από τη Γη",g_year:"Διάρκεια έτους",g_moons:"Δορυφόροι",g_orbit:"Περίοδος περιφοράς",g_found:"Ανακάλυψη",g_where:"Θέση"}
+ en:{v_show:"Exhibit",v_map:"Where in the sky",g_con:"Constellation",g_dist:"Distance",g_ly:"light years",g_million:"million",g_tonight:"Its height tonight from {p}",g_peak:"Highest in the dark: {a}° at {t}",g_low:"Too low to photograph during tonight's darkness",g_best:"Best time of year: {m}",g_open:"Open full screen",g_hint:"Scroll or pinch to zoom, drag to move",g_map:"Each photo sits where its object is in the real sky. Press one to see it.",g_now:"Above your horizon now",g_mw:"Milky Way",g_dark:"Dark hours",g_cmp:"Before and after",g_raw:"Raw",g_fin:"Processed",g_drag:"Move the line to compare the raw frame with the processed photo",g_shot:"Photographed: {d}",g_size:"Diameter",g_sun:"Distance from the Sun",g_earth:"Distance from Earth",g_year:"A year lasts",g_moons:"Moons",g_orbit:"Orbit takes",g_found:"Discovered",g_peri:"Closest to the Sun",g_where:"Where"},
+ el:{v_show:"Έκθεση",v_map:"Πού στον ουρανό",g_con:"Αστερισμός",g_dist:"Απόσταση",g_ly:"έτη φωτός",g_million:"εκατ.",g_tonight:"Το ύψος του απόψε από: {p}",g_peak:"Μέγιστο ύψος στο σκοτάδι: {a}° στις {t}",g_low:"Πολύ χαμηλά για φωτογράφιση στο αποψινό σκοτάδι",g_best:"Καλύτερη εποχή: {m}",g_open:"Άνοιγμα σε πλήρη οθόνη",g_hint:"Κύλισε ή τσίμπησε για μεγέθυνση, σύρε για μετακίνηση",g_map:"Κάθε φωτογραφία βρίσκεται εκεί που είναι το αντικείμενο στον πραγματικό ουρανό. Πάτησε μία για να τη δεις.",g_now:"Πάνω από τον ορίζοντά σου τώρα",g_mw:"Γαλαξίας",g_dark:"Ώρες σκότους",g_cmp:"Πριν και μετά",g_raw:"Ακατέργαστη",g_fin:"Επεξεργασμένη",g_drag:"Μετακίνησε τη γραμμή για να συγκρίνεις την ακατέργαστη λήψη με την τελική φωτογραφία",g_shot:"Φωτογράφιση: {d}",g_size:"Διάμετρος",g_sun:"Απόσταση από τον Ήλιο",g_earth:"Απόσταση από τη Γη",g_year:"Διάρκεια έτους",g_moons:"Δορυφόροι",g_orbit:"Περίοδος περιφοράς",g_found:"Ανακάλυψη",g_peri:"Πλησιέστερα στον Ήλιο",g_where:"Θέση"}
 };
 const gt=(k,v={})=>GT[lang][k].replace(/\{(\w)\}/g,(_,x)=>v[x]);
 
@@ -203,7 +231,7 @@ function exhibit(list){
    <p class="g-code">${o?o.code+", ":""}${esc(p.album)}</p>
    ${p.date?`<p class="g-note">${gt("g_shot",{d:p.date})}</p>`:""}
    ${o?`<dl><div><dt>${GT[lang].g_con}</dt><dd>${o.con[lang]}</dd></div>${o.ly?`<div><dt>${GT[lang].g_dist}</dt><dd>${far(o.ly)} ${GT[lang].g_ly}</dd></div>`:""}</dl>
-   ${o.ly&&!o.fact?`<p class="g-light">${gt("g_light",{d:far(o.ly)})}</p>`:""}${o.fact?`<p class="g-light">${o.fact[lang]}</p>`:""}${nightChart(o)}`:""}
+   ${o.fact?`<p class="g-light">${o.fact[lang]}</p>`:""}${nightChart(o)}`:""}
    ${p.sol?`<dl>${p.sol.rows.map(r=>`<div><dt>${GT[lang][r[0]]}</dt><dd>${r[lang==="el"?2:1]}</dd></div>`).join("")}</dl><p class="g-light">${p.sol.fact[lang]}</p>`:""}
    <button class="btn" data-open="${i}">${GT[lang].g_open}</button>
   </div>
