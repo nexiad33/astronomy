@@ -193,11 +193,23 @@ h2{font-size:clamp(2rem,4.2vw,3rem);letter-spacing:-.015em}
 @media(max-width:560px){.g-wall{--rowh:120px;gap:6px}.g-tile{border-radius:10px}.g-cap b{font-size:.75rem}}
 .g-thumb span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.g-thumb.on span{color:var(--text)}
 .g-mapsub{margin:0 0 14px}
-.g-mapwrap{overflow-x:auto;border-radius:20px;border:1px solid var(--line)}
-.g-map{display:block;width:100%;min-width:760px;height:auto}
-.g-map .sky{fill:#050a1a}.g-map .up{fill:#4f7fd6;opacity:.14}.g-map .grid line{stroke:#fff;opacity:.08}.g-map .grid text{fill:#7f8db0;font-size:12px}
-.g-map .bgs{fill:#fff;opacity:.45}.g-map .mw{fill:#b9c9f5;opacity:.3}.g-map .guides{fill:#e9eefb;font-size:13px}
-.pin{cursor:pointer}.pin line{stroke:#e2bb6a}.pin .ring{fill:none;stroke:#e2bb6a;stroke-width:2.5}.pin:hover .ring,.pin:focus-visible .ring{stroke:#fff;stroke-width:5}.pin text{fill:#fff;font-size:15px;font-weight:600;text-anchor:middle;paint-order:stroke;stroke:#050a1a;stroke-width:4px}
+.g-mapwrap{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line)}
+.g-map{display:block;width:100%;height:auto;aspect-ratio:1200/550;min-height:440px;cursor:grab;user-select:none;-webkit-user-select:none}.g-map.drag{cursor:grabbing}
+.g-map .sky{fill:#050a1a}.g-map .up{fill:#4f7fd6;opacity:.14}
+.g-map path:not(.up),.g-map line{vector-effect:non-scaling-stroke}
+.g-map path.mw{fill:none;stroke:#b9c9f5;stroke-linecap:round;stroke-linejoin:round;vector-effect:none;opacity:.028}
+.g-map .art{opacity:.17;mix-blend-mode:screen;transition:opacity .3s}.g-map.close .art{opacity:.32}
+.g-mapctl button[aria-pressed=true]{border-color:#e2bb6a;color:#e2bb6a}.g-credit{margin-left:auto}.g-credit a{color:inherit;text-decoration:underline}
+.g-map .grid line{stroke:#fff;opacity:.08}.g-map .gridnames{fill:#7f8db0}
+.g-map .st{fill:none;stroke:#fff;stroke-linecap:round}.g-map .s0{stroke-width:4.5}.g-map .s1{stroke-width:3;opacity:.85}.g-map .s2{stroke-width:2;opacity:.6}.g-map .s3{stroke-width:1.4;opacity:.3}.g-map.close .s3{opacity:.65}
+.g-map .cons{fill:none;stroke:#93b8ff;stroke-width:1;opacity:.2;stroke-linecap:round}.g-map .cons.own{stroke-width:1.4;opacity:.55}
+.g-map .connames{fill:#93b8ff;text-anchor:middle;paint-order:stroke;stroke:#050a1a}.g-map .connames text{display:none}.g-map .connames .own,.g-map.close .connames text{display:inline}
+.g-map .guides{fill:#e9eefb;font-size:13px}
+.pin{cursor:pointer}.pin line{stroke:#e2bb6a}.pin .spot{fill:#e2bb6a;stroke:#050a1a}.pin .ring{fill:none;stroke:#e2bb6a;stroke-width:2.5}.pin:hover .ring,.pin:focus-visible .ring{stroke:#fff;stroke-width:5}.pin text{fill:#fff;font-size:14px;font-weight:600;text-anchor:middle;paint-order:stroke;stroke:#050a1a;stroke-width:4px}
+.g-mapctl{position:absolute;top:12px;right:12px;display:grid;gap:6px}.g-mapctl button{width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:1.15rem;line-height:1;color:#fff;background:rgba(10,16,32,.75);border:1px solid rgba(255,255,255,.22)}.g-mapctl button:hover{border-color:#e2bb6a}
+.g-mapwrap.full{position:fixed;inset:0;z-index:125;border:0;border-radius:0;background:#050a1a}.g-mapwrap.full .g-map{width:100%;height:100%;min-height:0;aspect-ratio:auto}
+html:has(.g-mapwrap.full){overflow:hidden}
+.g-coord{position:absolute;left:12px;top:12px;padding:4px 12px;border-radius:99px;background:rgba(10,16,32,.8);color:#fff;font-size:.8rem;font-variant-numeric:tabular-nums;pointer-events:none}.g-coord:empty{display:none}
 .g-key{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px;font-size:.85rem;color:var(--muted)}.g-key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px}.k-up{background:#4f7fd6;opacity:.45}.k-mw{background:#b9c9f5;opacity:.7}
 @media(max-width:900px){.g-show{grid-template-columns:minmax(0,1fr)}.g-stage{min-height:0;aspect-ratio:1}.g-main{inset:10px}}
 #lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:130}
@@ -273,7 +285,6 @@ footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:.8
 <nav>
   <a class="logo" href="#home" title="Home"><img src="logo.png" alt="Nexiad Astro"></a>
   <ul id="menu">
-    <li><a href="#home" data-i="nav_home"></a></li>
     <li><a href="#calendar" data-i="nav_cal"></a></li>
     <li><a href="#research" data-i="nav_research"></a></li>
     <li><a href="#stellarium" data-i="nav_stel"></a></li>
@@ -380,7 +391,9 @@ footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:.8
 <div id="mcur" aria-hidden="true"><i></i></div>
 <div id="lightbox"><button class="lbb lbp" id="lbPrev" aria-label="previous">&#8249;</button><img id="lbImg" alt=""><button class="lbb lbn" id="lbNext" aria-label="next">&#8250;</button><button class="lbb lbx" id="lbClose" aria-label="close">&#10005;</button><button class="lbb lbplay" id="lbPlay" aria-label="Slideshow">&#9654;</button><i id="lbBar"></i><div id="lbCount"></div></div>
 
+<script src="constellations.js"></script>
 <script src="gallery.js"></script>
+<script src="skymap.js"></script>
 <script>
 /* ===== TEXTS: edit English (en) and Greek (el) here ===== */
 const I18N={

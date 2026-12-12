@@ -255,36 +255,6 @@ function wall(list){
   <img loading="lazy" decoding="async" src="${p.thumb}" alt=""${p.r?"":` data-measure`}>
   <span class="g-cap"><b>${esc(p.title)}</b><small>${[p.obj&&p.obj.code,p.album,p.date].filter(Boolean).map(esc).join(" · ")}</small></span></button>`).join("")}<i class="g-fill"></i></div>`}
 
-/* All-sky chart. Right ascension runs right to left, as you see it looking up. */
-function skyChart(list){
- const W=1200,H=550,TOP=90,BOT=-60,LEFT=21;           // the left edge of the map is at 21h
- const X=ra=>((LEFT-ra+24)%24)/24*W,Y=dec=>(TOP-dec)/(TOP-BOT)*H;
- const NGPRA=192.85948*RAD,NGPD=27.12825*RAD,LN=122.93192*RAD;
- const gal2eq=(l,b)=>{const dl=LN-l*RAD,br=b*RAD,dec=Math.asin(Math.sin(NGPD)*Math.sin(br)+Math.cos(NGPD)*Math.cos(br)*Math.cos(dl)),ra=NGPRA+Math.atan2(Math.cos(br)*Math.sin(dl),Math.cos(NGPD)*Math.sin(br)-Math.sin(NGPD)*Math.cos(br)*Math.cos(dl));return[((ra/RAD/15)%24+24)%24,dec/RAD]};
- let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,gauss=()=>(rnd()+rnd()+rnd()-1.5)*2;
- let mw="",bg="";
- for(let i=0;i<2600;i++){const l=rnd()<.4?gauss()*35:rnd()*360,[ra,dec]=gal2eq(l,gauss()*(Math.cos(l*RAD)>.7?9:6));if(dec>BOT&&dec<TOP)mw+=`<circle cx="${X(ra).toFixed(1)}" cy="${Y(dec).toFixed(1)}" r="${(rnd()*1.5+.4).toFixed(1)}"/>`}
- for(let i=0;i<420;i++)bg+=`<circle cx="${(rnd()*W).toFixed(1)}" cy="${(rnd()*H).toFixed(1)}" r="${(rnd()*rnd()*1.6+.3).toFixed(1)}"/>`;
- /* the horizon right now: for each hour of right ascension, the declination that sits exactly on it */
- const lst=RAD*(280.16+360.9856235*jd(Date.now())+LNG),lat=RAD*(Math.abs(LAT)<.5?.5:LAT);
- let up=`M0 ${lat>0?0:H}`;
- for(let x=0;x<=W;x+=6){const ra=(LEFT-x/W*24)*15*RAD,dec=Math.atan(-Math.cos(lst-ra)/Math.tan(lat))/RAD;up+=`L${x} ${Math.min(H,Math.max(0,Y(dec))).toFixed(1)}`}
- up+=`L${W} ${lat>0?0:H}Z`;
- const placed=[];
- const pins=list.map((p,i)=>{if(!p.obj)return"";let x=Math.min(W-52,Math.max(52,X(p.obj.ra))),y=Math.min(H-66,Math.max(46,Y(p.obj.dec)));
-  const tx=x,ty=y;while(placed.some(q=>Math.hypot(q[0]-x,q[1]-y)<92))x=x+96<W-52?x+96:x-300;placed.push([x,y]);
-  return `<g class="pin" role="button" tabindex="0" data-pick="${p.src}" aria-label="${esc(p.title)}"><line x1="${tx}" y1="${ty}" x2="${x}" y2="${y}"/>
-   <clipPath id="clip${i}"><circle cx="${x}" cy="${y}" r="40"/></clipPath><image href="${p.thumb}" x="${x-40}" y="${y-40}" width="80" height="80" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip${i})"/>
-   <circle class="ring" cx="${x}" cy="${y}" r="41"/><text x="${x}" y="${y+60}">${p.obj.code}</text></g>`}).join("");
- return `<p class="sub g-mapsub">${GT[lang].g_map}</p>
- <div class="g-mapwrap"><svg class="g-map" viewBox="0 0 ${W} ${H}">
-  <rect class="sky" width="${W}" height="${H}"/><path class="up" d="${up}"/>
-  <g class="grid">${[...Array(12)].map((_,i)=>`<line x1="${X(i*2)}" x2="${X(i*2)}" y1="0" y2="${H}"/><text x="${X(i*2)+4}" y="${H-6}">${i*2}h</text>`).join("")}${[-30,0,30,60].map(d=>`<line x1="0" x2="${W}" y1="${Y(d)}" y2="${Y(d)}"/><text x="4" y="${Y(d)-4}">${d>0?"+":""}${d}°</text>`).join("")}</g>
-  <g class="bgs">${bg}</g><g class="mw">${mw}</g>
-  <g class="guides">${GUIDES.filter(g=>g[1]>BOT).map(g=>{const x=X(g[0]),y=Math.max(8,Y(g[1])),flip=x>W-110;return`<circle cx="${x}" cy="${y}" r="3.5"/><text x="${x+(flip?-8:8)}" y="${y+4}" ${flip?'text-anchor="end"':""}>${g[lang==="el"?3:2]}</text>`}).join("")}</g>
-  ${pins}</svg></div>
- <div class="g-key"><span><i class="k-up"></i>${GT[lang].g_now}</span><span><i class="k-mw"></i>${GT[lang].g_mw}</span></div>`}
-
 let swiped=false;
 function galStep(k){const i=gl.findIndex(p=>p.src===gsel);gsel=gl[(i+k+gl.length)%gl.length].src;renderGallery()}
 /* after picking a photo in the mosaic or the map, bring the big photo into view */
@@ -305,9 +275,7 @@ function renderGallery(){
  const list=(cur?[cur]:names).flatMap(n=>gal[n]).map(photoInfo);gl=list;
  P.innerHTML=gview==="map"?skyChart(list):gview==="wall"?wall(list):exhibit(list);
  P.querySelectorAll("img[data-measure]").forEach(im=>im.onload=()=>im.parentNode.style.setProperty("--r",(im.naturalWidth/im.naturalHeight).toFixed(3)));
- /* on narrow screens the map scrolls sideways: start at the photo you were looking at */
- const wrap=P.querySelector(".g-mapwrap"),pin=wrap&&([...wrap.querySelectorAll(".pin")].find(e=>e.dataset.pick===gsel)||wrap.querySelector(".pin"));
- if(pin){const r=pin.querySelector(".ring");wrap.scrollLeft=r.cx.baseVal.value/1200*wrap.scrollWidth-wrap.clientWidth/2}
+ const wrap=P.querySelector(".g-mapwrap");if(wrap)wireMap(wrap);
  A.querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.a;renderGallery()});
  V.querySelectorAll("button").forEach(b=>b.onclick=()=>{gview=b.dataset.v;renderGallery()});
  P.querySelectorAll("[data-pick]").forEach(b=>{const go=()=>{const jump=gview!=="show";gsel=b.dataset.pick;gview="show";renderGallery();if(jump)galTop()};b.onclick=go;b.onkeydown=e=>{if(b.tagName!=="BUTTON"&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go()}}});
