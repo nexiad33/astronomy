@@ -5,8 +5,8 @@ if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;   // computer
 const VOLUME=.5,FADE=2000;   // loudness (0 to 1) and fade in/out in milliseconds
 
 const css=document.createElement("style");
-css.textContent=`#amb{position:fixed;left:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);z-index:60;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(255,255,255,.06);color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:.75;transition:opacity .3s,background .3s,color .3s}
-#amb:hover{opacity:1;color:#fff;background:rgba(255,255,255,.14)}
+css.textContent=`#amb{position:fixed;left:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);z-index:60;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:var(--navbg);color:var(--muted);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:color .3s,border-color .3s}
+#amb:hover{color:var(--text);border-color:var(--accent)}
 #amb[aria-pressed=true] .off,#amb[aria-pressed=false] .on{display:none}`;   /* same look as the back to top button (#toTop) */
 document.head.append(css);
 

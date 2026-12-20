@@ -2,58 +2,77 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="logo-156.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nexiad Astro</title>
 <meta name="description" content="Observing the night sky from Rhodes, Greece.">
+<link rel="preload" as="image" type="image/webp" href="background-phone.webp" media="(max-aspect-ratio:2/3) and (max-width:820px)">
+<link rel="preload" as="image" type="image/webp" href="background-1920.webp" media="(max-width:1920px) and (min-width:820.1px), (max-width:1920px) and (min-aspect-ratio:2001/3000)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&family=Literata:opsz,wght@7..72,300;7..72,400;7..72,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap">
 <style>
 /* ===== THEME: change colours here (taken from the logo: night, Pleiades blue, gold) ===== */
 :root{color-scheme:dark;--bg:#050814;--veil:rgba(5,8,20,.66);--panel:#0d1427;--inset:#080e1e;--line:#212d4b;--text:#e9eefb;--muted:#9ba8c6;--accent:#e2bb6a;--onaccent:#1c1403;--blue:#93b8ff;--navbg:rgba(5,8,20,.78);--sel:#1b2036;--nav:68px;
  --glass:rgba(13,21,44,.56);--gline:rgba(160,190,255,.15);--ghi:rgba(255,255,255,.07);--gshadow:0 18px 40px -22px rgba(0,0,0,.8);
- --display:"Literata",Georgia,serif;--body:"Commissioner",system-ui,"Segoe UI",sans-serif;--wrap:1240px;--gut:clamp(16px,4vw,40px);--pad:max(var(--gut),calc((100% - var(--wrap))/2))}
-[data-theme=light]{color-scheme:light;--bg:#eef2fa;--veil:rgba(238,242,250,.92);--panel:#fff;--inset:#eef2fa;--line:#d3dbec;--text:#121a30;--muted:#4c5978;--accent:#80590c;--onaccent:#fff;--blue:#2952a8;--navbg:rgba(238,242,250,.9);--sel:#fbf1da;
- --glass:rgba(255,255,255,.74);--gline:rgba(41,82,168,.16);--ghi:rgba(255,255,255,.9);--gshadow:0 16px 36px -24px rgba(30,50,100,.45)}
+ /* data colours: good, fair, poor, then the calendar events. The light theme has darker ones, so the dots stay visible on white */
+ --good:#5fd38d;--fair:#ffb36b;--poor:#ff5470;--ev-meteor:#ff8a3d;--ev-eclipse:#ff5470;--ev-season:#4fd1c5;--ev-planet:#b794f6;--ev-moon:#e6b450;
+ --display:"Literata",Georgia,serif;--body:"Commissioner",system-ui,"Segoe UI",sans-serif;
+ /* the type sizes, one per job: chips and fine print, labels, buttons and menu, small headings, big times, block headings, page headings beside buttons */
+ --t-xs:.75rem;--t-s:.85rem;--t-m:.95rem;--t-l:1.1rem;--t-num:1.35rem;--t-h3:1.5rem;--t-h2:2rem;--wrap:1240px;--gut:clamp(16px,4vw,40px);--pad:max(var(--gut),calc((100% - var(--wrap))/2))}
+[data-theme=light]:not(.red){color-scheme:light;--bg:#eef2fa;--veil:rgba(238,242,250,.92);--panel:#fff;--inset:#eef2fa;--line:#d3dbec;--text:#121a30;--muted:#4c5978;--accent:#80590c;--onaccent:#fff;--blue:#2952a8;--navbg:rgba(238,242,250,.9);--sel:#fbf1da;
+ --glass:rgba(255,255,255,.74);--gline:rgba(41,82,168,.16);--ghi:rgba(255,255,255,.9);--gshadow:0 16px 36px -24px rgba(30,50,100,.45);
+ --good:#177a47;--fair:#a85800;--poor:#c8203f;--ev-meteor:#bf4a05;--ev-eclipse:#c8203f;--ev-season:#0c766e;--ev-planet:#7447c9;--ev-moon:#806000}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-padding-top:var(--nav)}
-body{background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--body)}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--body);overflow-wrap:break-word}
 a{color:var(--blue);text-decoration:none}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+/* places that receive the keyboard from the script (a section, a popup), not controls */
+[tabindex="-1"]:focus{outline:none}
+.skip{position:fixed;left:16px;max-width:calc(100% - 32px);top:calc(var(--nav) + 10px);z-index:60}.skip:not(:focus){transform:translateY(-200px)}
+.fail{grid-column:1/-1;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.15;text-wrap:balance}
+b,strong{font-weight:600}small{font-size:var(--t-s)}
 [hidden]{display:none!important}
 /* Night vision: only red light reaches your eyes. Covers the whole page, including the sky frames */
 #redveil{display:none;position:fixed;inset:0;background:#ec0000;mix-blend-mode:multiply;pointer-events:none;z-index:999}
 .red #redveil{display:block}
-.red iframe:fullscreen{filter:grayscale(1) brightness(.6) sepia(1) hue-rotate(-50deg) saturate(6)}
-/* Background photo: replace background.jpg to change it (also update the photo credit in the footer). Shooting stars are drawn on top by sky.js */
+/* night vision always uses the dark theme, so every light rule says :not(.red). The theme button rests meanwhile */
+#theme:disabled{opacity:.4;cursor:default;border-color:var(--line)}
+.red :fullscreen{filter:grayscale(1) brightness(.6) sepia(1) hue-rotate(-50deg) saturate(6)}
+/* Background photo, in three sizes: background.jpg (2560px, very wide screens), background-1920.webp (the same picture, smaller)
+   and background-phone.webp (1080 x 1620, the middle part). To change it replace all three (also update the photo credit in the footer). Shooting stars are drawn on top by sky.js */
 #neb{position:fixed;inset:0;z-index:-3;background:linear-gradient(90deg,rgba(5,8,20,.45),transparent 60%),url(background.jpg) center 35%/cover no-repeat}
+@media(max-width:1920px){#neb{background-image:linear-gradient(90deg,rgba(5,8,20,.45),transparent 60%),url(background-1920.webp)}}
+@media(max-aspect-ratio:2/3) and (max-width:820px){#neb{background-image:linear-gradient(90deg,rgba(5,8,20,.45),transparent 60%),url(background-phone.webp)}}
 #neb canvas{display:block;width:100%;height:100%}
-[data-theme=light] #neb{opacity:.14}
+[data-theme=light]:not(.red) #neb{opacity:.14}
+/* Screen widths are written in em (16px each), so a visitor with larger text gets the roomier layout sooner */
 /* ===== NAV ===== */
 nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);background:var(--navbg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .logo{display:block;line-height:0;flex:none}.logo img{height:52px;width:52px;border-radius:50%;background:#000}
-nav ul{display:flex;gap:4px;list-style:none;align-items:center}
-nav ul a{display:block;color:var(--muted);font-size:.95rem;padding:7px 13px;border-radius:99px;white-space:nowrap}
+nav ul{display:flex;min-height:38px;gap:4px;list-style:none;align-items:center}
+nav ul a{display:block;color:var(--muted);font-size:var(--t-m);padding:7px 13px;border-radius:99px;white-space:nowrap}
 nav ul a:hover{color:var(--text)}
 nav ul a.on{color:var(--text);background:var(--sel);box-shadow:inset 0 0 0 1px var(--line)}
 .tools{display:flex;gap:8px;margin-left:auto}
-.tools button,#burger{height:40px;min-width:40px;padding:0 10px;display:grid;place-items:center;background:none;border:1px solid var(--line);border-radius:99px;font-size:.9rem}
+.tools button,#burger{height:40px;min-width:40px;padding:0 10px;display:grid;place-items:center;background:none;border:1px solid var(--line);border-radius:99px;font-size:var(--t-m);line-height:1}
 .tools button:hover,#burger:hover{border-color:var(--accent)}
 #night i{width:14px;height:14px;border-radius:50%;background:#e5342b}
 #night[aria-pressed=true]{border-color:#e5342b;box-shadow:0 0 0 2px #e5342b}
 #burger{display:none;font-size:1.3rem}
-@media(max-width:1360px){nav ul a{font-size:.9rem;padding:7px 8px}}
-@media(max-width:1200px){#burger{display:grid}nav ul{display:none;position:absolute;top:var(--nav);left:0;right:0;flex-direction:column;align-items:stretch;background:var(--panel);border-bottom:1px solid var(--line);padding:10px var(--gut) 16px;max-height:calc(100vh - var(--nav));overflow:auto}nav ul.open{display:flex}nav ul a{font-size:1.05rem;padding:11px 14px}}
+@media(max-width:85em){nav ul a{font-size:var(--t-m);padding:7px 8px}}
+@media(max-width:75em){#burger{display:grid}nav ul{display:none;position:absolute;top:var(--nav);left:0;right:0;flex-direction:column;align-items:stretch;background:var(--panel);border-bottom:1px solid var(--line);padding:10px var(--gut) 16px;max-height:calc(100vh - var(--nav));overflow:auto}nav ul.open{display:flex;animation:drop .2s cubic-bezier(.2,.65,.2,1)}nav ul a{font-size:var(--t-l);padding:11px 14px}}
 /* ===== SECTIONS ===== */
 /* every section gets the same space above and below (--sp), so the gaps between all categories are even */
 section{--sp:48px;padding:var(--sp) var(--pad);position:relative;background:var(--veil)}
 h2{font-size:clamp(2rem,4.2vw,3rem);letter-spacing:-.015em}
-.sub{color:var(--muted);margin:10px 0 28px;max-width:65ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 20px;border-radius:99px;border:1px solid var(--accent);background:var(--accent);color:var(--onaccent);font-weight:600;font-size:.95rem}
+.sub{color:var(--muted);margin:10px 0 28px;max-width:50ch;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 20px;border-radius:99px;border:1px solid var(--accent);background:var(--accent);color:var(--onaccent);font-weight:600;font-size:var(--t-m)}
 .btn:hover{filter:brightness(1.1)}
+:is(.btn,.tools button,#burger,.mctl button,.g-arrow,#gviews button){transition:border-color .15s,color .15s,background-color .15s,scale .12s}:is(.btn,.tools button,#burger,.mctl button,.g-arrow,#gviews button):active{scale:.96}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--text)}
 .btn.ghost:hover{border-color:var(--accent);filter:none}
 .bar{display:flex;gap:10px;flex-wrap:wrap}
@@ -62,85 +81,108 @@ h2{font-size:clamp(2rem,4.2vw,3rem);letter-spacing:-.015em}
 .hero{margin-block:auto}
 #home .btn.ghost{background:var(--navbg);border-color:var(--muted)}#home .btn.ghost:hover{border-color:var(--accent)}
 #home h1{font-size:clamp(2.8rem,8.5vw,6.6rem);font-weight:400;letter-spacing:.02em;line-height:1;text-shadow:0 4px 40px rgba(0,0,0,.6)}
-#home .lead{font-size:clamp(1.1rem,1.8vw,1.4rem);margin:18px 0 28px;max-width:34ch;text-shadow:0 2px 12px #000}
-[data-theme=light] #home h1,[data-theme=light] #home .lead{text-shadow:none}
+#home .lead{font-size:clamp(1.1rem,1.8vw,1.35rem);margin:18px 0 28px;max-width:40ch;min-height:1.6em;text-shadow:0 2px 12px #000}
+[data-theme=light]:not(.red) #home h1,[data-theme=light]:not(.red) #home .lead{text-shadow:none}
 /* Tonight: the real night from sunset to sunrise */
-.tonight{background:var(--navbg);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:22px clamp(16px,2.5vw,30px);min-height:218px}
+.tonight{background:var(--navbg);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:22px clamp(16px,2.5vw,30px);min-height:268px}
+/* the card and the line above it keep their final height from the start, so the page does not jump when they fill */
+@media(max-width:56.25em){.tonight{min-height:336px}}@media(max-width:38.75em){.tonight{min-height:505px}}@media(max-width:25em){#home .lead{min-height:3.2em}}
 .tn-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.tn-head h2{font-size:1.5rem}.tn-where{color:var(--muted);font-size:.9rem}
-.tn-moon{margin-left:auto;display:flex;align-items:center;gap:12px;text-align:right;font-size:.9rem;line-height:1.35}.tn-moon span{display:block;color:var(--muted)}.tn-moon img{box-shadow:0 0 0 1px var(--line)}
+.tn-head h2{font-size:var(--t-h3)}.tn-where{color:var(--muted);font-size:var(--t-m)}
+.tn-moon{margin-left:auto;display:flex;align-items:center;gap:12px;text-align:right;font-size:var(--t-m);line-height:1.35}.tn-moon span{display:block;color:var(--muted)}.tn-moon img{box-shadow:0 0 0 1px var(--line)}
 .tn-sky{position:relative;margin:20px 0 14px}
-.tn-band{height:34px;border-radius:8px;border:1px solid var(--line)}.tonight.intro .tn-band{animation:dusk 1.4s ease-out both}
+.tn-band{height:34px;border-radius:8px;border:1px solid var(--line)}
+/* night falls once over the card: the band and the Moon line are drawn from sunset to sunrise and each time appears as the night reaches it.
+   --t is the time since the start, so when the card is drawn again (weather arrives) the night goes on from where it was */
+.tonight.intro :is(.tn-band,.tn-up){animation:dusk 1.1s cubic-bezier(.3,.1,.3,1) calc(.4s - var(--t,0ms)) both}
+.tonight.intro :is(.tn-times div,.tn-now){animation:lbin .35s ease-out calc(var(--at) - var(--t,0ms)) both}
+.tn-times div{--at:.4s}.tn-times div:nth-child(2){--at:.55s}.tn-times div:nth-child(3){--at:1s}.tn-times div:nth-child(4),.tn-now{--at:1.15s}
 .tn-up{position:relative;height:6px;margin-top:6px;border-radius:3px;background:var(--line)}.tn-up i{position:absolute;top:0;bottom:0;background:var(--text);border-radius:3px}
-.tn-ml{position:absolute;top:100%;margin-top:2px;font-size:.72rem;line-height:1;color:var(--muted);opacity:.65;font-variant-numeric:tabular-nums;white-space:nowrap;transform:translateX(-50%)}.tn-ml.l{transform:none}.tn-ml.r{transform:translateX(-100%)}
+.tn-ml{position:absolute;top:100%;margin-top:2px;font-size:var(--t-xs);line-height:1;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;transform:translateX(-50%)}.tn-ml.l{transform:none}.tn-ml.r{transform:translateX(-100%)}
 .tn-now{position:absolute;top:-6px;bottom:-4px;width:2px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
-@keyframes dusk{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes dusk{from{clip-path:inset(0 100% -20px -40px)}to{clip-path:inset(0 -40px -20px -40px)}}
 .tn-times{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .tn-times div:nth-child(2){text-align:center}.tn-times div:nth-child(3){text-align:center}.tn-times div:last-child{text-align:right}
-.tn-times small{display:block;color:var(--muted);font-size:.82rem}.tn-times b{font-size:1.35rem;font-weight:600;font-variant-numeric:tabular-nums}
-.tn-foot{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:.85rem;color:var(--muted)}
+.tn-times small{display:block;color:var(--muted)}/* Commissioner has no fixed width digits, so the times that move or line up use Literata, which has them */
+.tn-times b,.tn-cd b,.g-coord{font-family:var(--display);font-weight:500;font-variant-numeric:tabular-nums lining-nums}
+.tn-times b{font-size:var(--t-num)}
+.tn-foot{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:var(--t-s);color:var(--muted)}
 .tn-key{display:inline-block;width:18px;height:6px;border-radius:3px;background:var(--text);margin-right:6px;vertical-align:middle}
-@media(max-width:620px){.tn-times{grid-template-columns:1fr 1fr}.tn-times div:nth-child(odd){text-align:left}.tn-times div:nth-child(even){text-align:right}.tn-moon{margin-left:0;text-align:left;width:100%}}
+@media(max-width:38.75em){.tn-times{grid-template-columns:1fr 1fr}.tn-times div:nth-child(odd){text-align:left}.tn-times div:nth-child(even){text-align:right}.tn-moon{margin-left:0;text-align:left;width:100%}}
 /* ===== CALENDAR ===== */
 .loc{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
 .loc>span{display:flex;align-items:center;gap:7px;margin-right:6px}.loc svg{color:var(--accent)}
 .locbox{position:relative;flex:1;min-width:200px}
 .loc input{width:100%;min-height:42px;background:var(--inset);border:1px solid var(--line);border-radius:99px;padding:8px 18px}
+/* the city list is solid: glass inside glass does not blur, and the calendar would show through the names */
 .locdd{position:absolute;top:100%;left:0;right:0;margin-top:6px;background:var(--panel);border:1px solid var(--accent);border-radius:14px;box-shadow:0 12px 34px rgba(0,0,0,.5);z-index:40;max-height:270px;overflow:auto}
 .locdd button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 14px}.locdd button:last-child{border-bottom:0}
-.locdd button:hover,.locdd button.on{background:var(--sel)}.locdd button span{color:var(--muted);font-size:.85rem}.locnone{padding:11px 14px;color:var(--muted)}
+.locdd button:hover,.locdd button.on{background:var(--sel)}.locdd button span{color:var(--muted);font-size:var(--t-s)}.locnone{padding:11px 14px;color:var(--muted)}
 #locMsg{margin:8px 0 0}#locMsg:empty{display:none}
 .cal-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:32px 0 16px}
-.cal-head h3{font-size:1.8rem;text-transform:capitalize}.cal-head .bar{gap:8px;flex-wrap:nowrap}.cal-head .btn{min-width:42px;padding-inline:16px}
+.cal-head h3{font-size:var(--t-h3);text-transform:capitalize}.cal-head .bar{gap:8px;flex-wrap:nowrap}.cal-head .btn{min-width:42px;padding-inline:16px}
 .dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.dow span{text-align:center;color:var(--muted);font-size:.85rem;text-transform:capitalize;padding:6px 0;overflow:hidden}
+.dow span{text-align:center;color:var(--muted);font-size:var(--t-s);text-transform:capitalize;padding:6px 0;overflow:hidden}
 .day{min-width:0;min-height:158px;display:flex;flex-direction:column;gap:8px;text-align:left;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
 .day:hover{border-color:var(--accent)}.day.empty{visibility:hidden}
 .day.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.day.sel{background:var(--sel)}
-.dtop{display:flex;justify-content:space-between;align-items:center}.dtop b{font-family:var(--display);font-weight:500;font-size:1.25rem}
-.dtop em{font-style:normal;background:var(--accent);color:var(--onaccent);font-size:.7rem;font-weight:600;padding:1px 8px;border-radius:99px}
+.dtop{display:flex;justify-content:space-between;align-items:center}.dtop b{font-family:var(--display);font-weight:500;font-size:var(--t-num)}
+.dtop em{font-style:normal;background:var(--accent);color:var(--onaccent);font-size:var(--t-xs);font-weight:600;padding:1px 8px;border-radius:99px}
 .drow{display:flex;align-items:center;gap:10px}.drow img{flex:none;width:44px;height:44px}
-.ptxt strong{display:block;font-size:.88rem;font-weight:600;line-height:1.2}.ptxt span{display:block;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
-.ast{font-size:.75rem;color:var(--muted);line-height:1.35}
+.ptxt i{font-style:normal}.ptxt strong{display:block;font-size:var(--t-s);font-weight:600;line-height:1.2}.ptxt span{display:block;color:var(--muted);font-size:var(--t-s);font-variant-numeric:tabular-nums}
+.ast{font-size:var(--t-xs);color:var(--muted);line-height:1.35}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
-.chip{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:var(--t-xs);font-weight:600;border:1px solid var(--line);border-radius:99px;padding:1px 8px}
 .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
 .moon3d{display:block;border-radius:50%}
-@media(max-width:1000px){.drow{flex-direction:column;align-items:flex-start;gap:4px}.ptxt strong,.ast{display:none}.day{min-height:112px}.day .chip{font-size:0;padding:0;border:0}}
-@media(max-width:620px){.days,.dow{gap:3px}.dow span{font-size:.7rem}.day{min-height:88px;padding:5px 3px;gap:4px;align-items:center;border-radius:9px}.dtop b{font-size:.9rem}.dtop em{display:none}.drow{align-items:center;gap:1px}.drow img{width:30px;height:30px}.ptxt span{font-size:.65rem}}
+@media(max-width:62.5em){.drow{flex-direction:column;align-items:flex-start;gap:4px}.ptxt strong,.ast{display:none}.day{min-height:112px}.day .chip{padding:0;border:0;font-size:var(--t-xs)}}
+@media(max-width:56em){.dtop em{display:none}}
+/* narrow days keep only the dots: the list under the calendar (#cEvents) says what each one is */
+#cEvents{display:none}
+@media(max-width:47.5em){.day .chip{font-size:0}#cEvents{display:block;margin-top:14px;padding:6px 16px;border-radius:18px}}
+#cEvents button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 0;background:none;border:0;text-align:left}#cEvents button+button{border-top:1px solid var(--line)}
+#cEvents b{flex:0 0 4.2em;font-weight:600;font-variant-numeric:tabular-nums}#cEvents span{min-width:0;overflow-wrap:anywhere;display:flex;align-items:center;gap:8px;line-height:1.3}#cEvents span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+@media(max-width:38.75em){.days,.dow{gap:3px}.dow span{font-size:var(--t-xs)}.day{min-height:88px;padding:5px 3px;gap:4px;align-items:center;border-radius:9px}.dtop b{font-size:var(--t-m)}.dtop em{display:none}.drow{align-items:center;gap:1px}.drow img{width:30px;height:30px}.ptxt span{font-size:var(--t-xs)}.ptxt i{display:none}}
+/* fingers need larger buttons than a mouse */
+@media(pointer:coarse){.tools button,#burger,.mctl button,.g-mapctl button{min-width:44px;min-height:44px}}
 /* ===== DAY POPUP ===== */
-.modal{position:fixed;inset:0;z-index:120;display:none;pointer-events:none}.modal.on{display:block}
+.modal{position:fixed;inset:0;z-index:120;display:none;pointer-events:none;transition:display .14s allow-discrete,background-color .14s}.modal.on{display:block}
+/* it closes faster than it opens; older browsers close it at once */
+.mbox{transition:opacity .14s}.modal:not(.on) .mbox{opacity:0;pointer-events:none}.modal.dim:not(.on){align-items:center;justify-content:center;padding:12px}
 .modal.dim.on{display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(2,4,10,.72);backdrop-filter:blur(6px);pointer-events:auto}
-.mbox{pointer-events:auto;position:fixed;width:min(440px,calc(100vw - 20px));max-height:calc(100vh - 20px);overflow:auto;background:var(--panel);border:1px solid var(--accent);border-radius:20px;padding:18px;box-shadow:0 18px 60px rgba(0,0,0,.55);animation:mpop .22s ease}
+.mbox{pointer-events:auto;position:fixed;width:min(440px,calc(100vw - 20px));max-height:calc(100vh - 20px);overflow:auto;background:var(--panel);border:1px solid var(--accent);border-radius:20px;padding:18px;box-shadow:0 18px 60px rgba(0,0,0,.55);animation:mpop .24s cubic-bezier(.2,.65,.2,1)}
 .modal.dim .mbox{position:relative;left:auto!important;top:auto!important}
-@keyframes mpop{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes drop{from{transform:translateY(-8px);opacity:0}}
+@keyframes mpop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
 .mctl{display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px}.mctl button{background:none;border:1px solid var(--line);border-radius:50%;width:34px;height:34px;line-height:1}.mctl button:hover{border-color:var(--accent)}
-.mhead{display:flex;gap:14px;align-items:center}.mhead h3{font-size:1.1rem;text-transform:capitalize}.mph{font-size:.9rem;font-weight:600}.msub{color:var(--muted);font-size:.8rem}
-.pev{display:inline-block;background:var(--accent);color:var(--onaccent);font-weight:600;border-radius:99px;padding:5px 14px;margin-top:12px;font-size:.9rem}
+.mhead{display:flex;gap:14px;align-items:center}.mhead h3{font-size:var(--t-l);text-transform:capitalize}.mph{font-size:var(--t-m);font-weight:600}.msub{color:var(--muted);font-size:var(--t-s)}
+.pev{display:inline-block;background:var(--accent);color:var(--onaccent);font-weight:600;border-radius:99px;padding:5px 14px;margin-top:12px;font-size:var(--t-m)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
 .tile{display:flex;align-items:center;gap:10px;background:var(--inset);border-radius:10px;padding:8px 10px;min-width:0}
 .tile>i{font-style:normal;font-size:1.15rem;min-width:28px;text-align:center;color:var(--accent)}
-.tile small{display:block;color:var(--muted);font-size:.72rem}.tile b{font-size:.92rem;font-weight:600}.tile.wide{grid-column:1/-1}
+.tile small{display:block;color:var(--muted);font-size:var(--t-xs)}.tile b{font-size:var(--t-m);font-weight:600}.tile.wide{grid-column:1/-1}
 .evr{display:inline-block;margin:3px 0}
 /* ===== WEATHER ===== */
-.block-h{font-size:1.5rem;margin:56px 0 16px;max-width:36ch}
+.block-h{font-size:var(--t-h3);margin:56px 0 16px;max-width:36ch}
 .wxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 #cWx{min-height:260px;align-content:start}
 .wxc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
-.wxh{display:flex;justify-content:space-between;align-items:center}.wxh b{font-family:var(--display);font-weight:500;font-size:1.1rem;text-transform:capitalize}
+.wxh{display:flex;justify-content:space-between;align-items:center}.wxh b{font-family:var(--display);font-weight:500;font-size:var(--t-l);text-transform:capitalize}
 .bar2{height:5px;border-radius:3px;background:var(--line);margin:12px 0 8px;overflow:hidden}.bar2 i{display:block;height:100%}
-.wxc .row{display:flex;justify-content:space-between;gap:8px;font-size:.84rem;padding:4px 0}.wxc .row span{color:var(--muted)}.wxc .row b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wxc .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:var(--t-s);padding:4px 0}.wxc .row span{color:var(--muted)}.wxc .row b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tn-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1 1 200px;min-width:0}
 /* ===== WEBSITES: a directory ===== */
 #sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));column-gap:40px}
 #sites .card{display:block;padding:14px 0;border-top:1px solid var(--line);color:var(--text)}
-#sites h3{font-size:1.1rem}#sites small{color:var(--muted);font-size:.88rem}#sites .card:hover h3{color:var(--accent)}
+#sites h3{font-size:var(--t-l)}#sites small{color:var(--muted);font-size:var(--t-s)}#sites .card:hover h3{color:var(--accent)}
 /* ===== STELLARIUM and SKY MAP ===== */
-.stel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.stel-head h2{font-size:2rem}
+.stel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.stel-head h2{font-size:var(--t-h2)}
 /* the frame fills the screen under the menu: screen minus menu, the two section spaces and the title row */
 .frame{display:block;width:100%;border:1px solid var(--line);border-radius:18px;background:#000;height:calc(100vh - var(--nav) - 2*var(--sp) - 58px);min-height:360px}
-@media(max-width:620px){.frame{height:calc(100vh - var(--nav) - 2*var(--sp) - 110px)}}
-.pdfbox{overflow:auto;background:#222}.pdfbox canvas{display:block;width:100%;height:auto;margin-bottom:6px}
+@media(max-width:38.75em){.frame{height:calc(100vh - var(--nav) - 2*var(--sp) - 110px)}}
+.pdfwrap{position:relative;overflow:hidden}.pdfbox{height:100%;overflow:auto;background:#222}.pdfbox canvas{display:block;width:calc(100%*var(--z,1));height:auto;margin-bottom:6px}.pdfbox p{padding:24px 64px 24px 24px;color:#fff}
+.pdfwrap .g-mapctl{right:28px}.pdfwrap:not(:has(canvas)) .g-mapctl{display:none}
+.pfull .g-mapctl{top:auto;bottom:max(12px,env(safe-area-inset-bottom))}
 .frame.pfull{position:fixed;inset:0;z-index:300;width:100%;height:100%;min-height:0;border:0;border-radius:0}
 html.pfull-on{overflow:hidden}
 #pfClose{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;z-index:301;box-shadow:0 4px 18px rgba(0,0,0,.6)}
@@ -148,55 +190,58 @@ html.pfull-on{overflow:hidden}
 #newsGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px;min-height:240px;align-content:start}
 #newsGrid .card{color:var(--text);display:block}
 .nthumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--inset);border-radius:14px;margin-bottom:10px;border:1px solid var(--line)}
-#newsGrid small{color:var(--muted)}#newsGrid h3{font-size:1.08rem;margin-top:2px}#newsGrid .card:hover h3{color:var(--accent)}
-#newsGrid .card:first-child{grid-column:span 2;grid-row:span 2}#newsGrid .card:first-child h3{font-size:1.9rem}
-@media(max-width:1000px){#newsGrid{grid-template-columns:1fr 1fr}#newsGrid .card:first-child{grid-row:auto}}
-@media(max-width:620px){#newsGrid{grid-template-columns:1fr}#newsGrid .card:first-child{grid-column:auto}#newsGrid .card:first-child h3{font-size:1.4rem}}
+#newsGrid small{color:var(--muted)}#newsGrid h3{font-size:var(--t-l);margin-top:2px}#newsGrid .card:hover h3{color:var(--accent)}
+#newsGrid .card:first-child{grid-column:span 2;grid-row:span 2}#newsGrid .card:first-child h3{font-size:var(--t-h2)}
+@media(max-width:62.5em){#newsGrid{grid-template-columns:1fr 1fr}#newsGrid .card:first-child{grid-row:auto}}
+@media(max-width:38.75em){#newsGrid{grid-template-columns:1fr}#newsGrid .card:first-child{grid-column:auto}#newsGrid .card:first-child h3{font-size:var(--t-h3)}}
 /* ===== GALLERY ===== */
 .g-bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:20px 0}
-#gviews{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px}
+#gviews{display:flex;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:3px}
 #gviews button{background:none;border:0;border-radius:99px;padding:7px 18px;color:var(--muted)}
+@media(max-width:27em){#gviews button{padding-inline:10px}}
 #gviews button[aria-pressed=true]{background:var(--sel);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
 .g-show{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:stretch}
 .g-stage{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:#000;min-height:min(72vh,680px)}
 .g-stage::before{content:"";position:absolute;inset:-60px;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.55)),var(--img) center/cover;filter:blur(42px) brightness(.85) saturate(1.6);transform:scale(1.15)}
-.g-count{position:absolute;top:12px;right:12px;z-index:2;padding:4px 12px;border-radius:99px;background:rgba(10,16,32,.7);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:.8rem;font-variant-numeric:tabular-nums;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.g-count{position:absolute;top:12px;right:12px;z-index:2;padding:4px 12px;border-radius:99px;background:rgba(10,16,32,.7);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:var(--t-s);font-variant-numeric:tabular-nums;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .g-main{position:absolute;inset:18px;background:none;border:0;cursor:zoom-in}
-.g-main img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 40px rgba(0,0,0,.65));animation:appear .6s ease}
+.g-main img{width:100%;height:100%;object-fit:contain;background:var(--img) center/contain no-repeat;filter:drop-shadow(0 18px 40px rgba(0,0,0,.65));animation:appear .4s ease}
+/* the photo on its way from the mosaic to the exhibit (flyPhoto in gallery.js) */
+.g-fly{position:fixed;z-index:40;object-fit:cover;border-radius:4px;transform-origin:0 0;pointer-events:none}
 @keyframes appear{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 .g-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(10,16,32,.75);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:1.6rem;line-height:1}
 .g-arrow.p{left:12px}.g-arrow.n{right:12px}.g-arrow:hover{border-color:var(--accent)}
 .g-info{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
-.g-info h3{font-size:1.7rem}.g-info h4{font-size:.9rem;font-weight:600;margin-top:4px}
+.g-info h3{font-size:var(--t-h3)}.g-info h4{font-size:var(--t-m);font-weight:600;margin-top:4px}
 .g-code{color:var(--accent);margin-top:-8px}
-.g-info dl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g-info dt{color:var(--muted);font-size:.8rem}.g-info dd{font-weight:600}
-.g-light{font-family:var(--display);font-weight:300;font-size:1.05rem;line-height:1.6;border-block:1px solid var(--line);padding:12px 0}
-.g-chart{width:100%;height:auto;display:block}.g-chart text{fill:var(--muted);font-size:10px}.g-chart .dk{fill:var(--blue);opacity:.13}.g-chart .gr{stroke:var(--line)}.g-chart .hz{stroke:var(--muted)}.g-chart .cv{fill:none;stroke:var(--accent);stroke-width:2.5}.g-chart .pk{fill:var(--text)}
-.g-axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem;margin-top:-8px}.g-axis i{display:inline-block;width:10px;height:10px;background:var(--blue);opacity:.3;margin-right:5px}
-.g-note{font-size:.88rem;color:var(--muted)}.g-note b{color:var(--text);font-weight:600}
+.g-info dl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g-info dt{color:var(--muted);font-size:var(--t-s)}.g-info dd{font-weight:600}
+.g-light{font-family:var(--display);font-size:var(--t-l);line-height:1.6;border-block:1px solid var(--line);padding:12px 0}
+.g-chart{width:100%;height:auto;display:block}.g-chart text{fill:var(--muted);font-size:12px}.g-chart .dk{fill:var(--blue);opacity:.13}.g-chart .gr{stroke:var(--line)}.g-chart .hz{stroke:var(--muted)}.g-chart .cv{fill:none;stroke:var(--accent);stroke-width:2.5}.g-chart .pk{fill:var(--text)}
+.g-axis{display:flex;justify-content:space-between;color:var(--muted);font-size:var(--t-xs);margin-top:-8px}.g-axis i{display:inline-block;width:10px;height:10px;background:var(--blue);opacity:.3;margin-right:5px}
+.g-note{font-size:var(--t-s);color:var(--muted)}.g-note b{color:var(--text);font-weight:600}
 .g-info .btn{margin-top:auto}
 .g-strip{position:relative;display:flex;gap:12px;overflow-x:auto;padding:16px 3px 10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);padding-inline:40px}
 .g-strip::-webkit-scrollbar{height:6px}.g-strip::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
 .g-thumb{flex:0 0 168px;background:none;border:0;text-align:left}
 .g-thumb img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;border:2px solid transparent;opacity:.6;transition:opacity .2s,border-color .2s}
 .g-thumb:hover img{opacity:1}.g-thumb.on img{opacity:1;border-color:var(--accent);box-shadow:0 0 18px -4px var(--accent)}
-.g-n{margin-left:8px;font-size:.75rem;font-weight:600;opacity:.6;font-variant-numeric:tabular-nums}
+.g-n{margin-left:8px;font-size:var(--t-xs);font-weight:600;opacity:.85;font-variant-numeric:tabular-nums}
 /* Mosaic: rows of equal height; --r is each photo's width divided by its height */
 .g-wall{--rowh:250px;display:flex;flex-wrap:wrap;gap:10px}
-.g-tile{position:relative;flex:var(--r) 1 calc(var(--rowh)*var(--r));aspect-ratio:var(--r);max-height:calc(var(--rowh)*1.8);overflow:hidden;border-radius:14px;border:1px solid var(--gline);background:var(--inset);padding:0;animation:tileIn .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
+.g-tile{position:relative;flex:var(--r) 1 calc(var(--rowh)*var(--r));aspect-ratio:var(--r);max-height:calc(var(--rowh)*1.8);overflow:hidden;border-radius:14px;border:1px solid var(--gline);background:var(--inset);padding:0;animation:tileIn .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
 .g-tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
 .g-tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 0 var(--accent);transition:box-shadow .3s;pointer-events:none}
 .g-cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 11px;text-align:left;color:#fff;background:linear-gradient(transparent,rgba(3,6,16,.88));transform:translateY(6px);opacity:.0;transition:opacity .35s,transform .35s}
-.g-cap b{display:block;font-family:var(--display);font-weight:500;font-size:1.05rem;line-height:1.25}.g-cap small{display:block;font-size:.75rem;color:#c9d3ea;margin-top:2px}
+.g-cap b{display:block;font-family:var(--display);font-weight:500;font-size:var(--t-l);line-height:1.25}.g-cap small{display:block;font-size:var(--t-xs);color:#c9d3ea;margin-top:2px}
 .g-tile:hover img,.g-tile:focus-visible img{transform:scale(1.06);filter:brightness(1.12)}
 .g-tile:hover .g-cap,.g-tile:focus-visible .g-cap{opacity:1;transform:none}
 .g-tile:hover::after,.g-tile:focus-visible::after{box-shadow:inset 0 0 0 2px var(--accent)}
 .g-fill{flex:1e9 1 0;height:0}
 @keyframes tileIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
-@media(hover:none){.g-cap{opacity:1;transform:none;padding:24px 10px 8px}.g-cap small{display:none}.g-cap b{font-size:.85rem}}
-@media(max-width:900px){.g-wall{--rowh:170px;gap:7px}}
-@media(max-width:560px){.g-wall{--rowh:120px;gap:6px}.g-tile{border-radius:10px}.g-cap b{font-size:.75rem}}
-.g-thumb span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.g-thumb.on span{color:var(--text)}
+@media(hover:none){.g-cap{opacity:1;transform:none;padding:24px 10px 8px}.g-cap small{display:none}.g-cap b{font-size:var(--t-s)}}
+@media(max-width:56.25em){.g-wall{--rowh:170px;gap:7px}}
+@media(max-width:35em){.g-wall{--rowh:120px;gap:6px}.g-tile{border-radius:10px}.g-cap b{font-size:var(--t-xs)}}
+.g-thumb span{display:block;font-size:var(--t-s);color:var(--muted);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.g-thumb.on span{color:var(--text)}
 .g-mapsub{margin:0 0 14px}
 .g-mapwrap{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line)}
 .g-map{display:block;width:100%;height:auto;aspect-ratio:1200/550;min-height:440px;cursor:grab;user-select:none;-webkit-user-select:none}.g-map.drag{cursor:grabbing}
@@ -214,11 +259,11 @@ html.pfull-on{overflow:hidden}
 .g-mapctl{position:absolute;top:12px;right:12px;display:grid;gap:6px}.g-mapctl button{width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:1.15rem;line-height:1;color:#fff;background:rgba(10,16,32,.75);border:1px solid rgba(255,255,255,.22)}.g-mapctl button:hover{border-color:#e2bb6a}
 .g-mapwrap.full{position:fixed;inset:0;z-index:125;border:0;border-radius:0;background:#050a1a}.g-mapwrap.full .g-map{width:100%;height:100%;min-height:0;aspect-ratio:auto}
 html:has(.g-mapwrap.full){overflow:hidden}
-.g-coord{position:absolute;left:12px;top:12px;padding:4px 12px;border-radius:99px;background:rgba(10,16,32,.8);color:#fff;font-size:.8rem;font-variant-numeric:tabular-nums;pointer-events:none}.g-coord:empty{display:none}
-.g-key{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px;font-size:.85rem;color:var(--muted)}.g-key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px}.k-up{background:#4f7fd6;opacity:.45}.k-mw{background:#b9c9f5;opacity:.7}
-@media(max-width:900px){.g-show{grid-template-columns:minmax(0,1fr)}.g-stage{min-height:0;aspect-ratio:1}.g-main{inset:10px}}
+.g-coord{position:absolute;left:12px;top:12px;padding:4px 12px;border-radius:99px;background:rgba(10,16,32,.8);color:#fff;font-size:var(--t-s);pointer-events:none}.g-coord:empty{display:none}
+.g-key{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px;font-size:var(--t-s);color:var(--muted)}.g-key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px}.k-up{background:#4f7fd6;opacity:.45}.k-mw{background:#b9c9f5;opacity:.7}
+@media(max-width:56.25em){.g-show{grid-template-columns:minmax(0,1fr)}.g-stage{min-height:0;aspect-ratio:1}.g-main{inset:10px}}
 #lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:130}
-#lightbox.on{display:flex;overflow:hidden}#lightbox img{max-width:88vw;max-height:86vh;touch-action:none;user-select:none;cursor:zoom-in}
+#lightbox.on{display:flex;overflow:hidden;animation:lbin .2s ease-out}#lightbox img{max-width:88vw;max-height:86vh;touch-action:none;user-select:none;cursor:zoom-in}
 #lightbox .lbb{z-index:2}
 .lbb{position:absolute;background:rgba(20,28,50,.8);border:1px solid rgba(255,255,255,.25);color:#fff;width:48px;height:48px;border-radius:50%;font-size:1.8rem;line-height:1}.lbb:hover{border-color:var(--accent)}
 .lbp{left:14px;top:50%;transform:translateY(-50%)}.lbn{right:14px;top:50%;transform:translateY(-50%)}.lbx{right:14px;top:14px;font-size:1.2rem}
@@ -228,41 +273,44 @@ html:has(.g-mapwrap.full){overflow:hidden}
 @keyframes lbbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 #lbImg.in{animation:lbin .5s ease}#lightbox.play #lbImg.in{animation:lbin .9s ease,kb 7s ease-out forwards}
 @keyframes lbin{from{opacity:0}to{opacity:1}}@keyframes kb{from{scale:1}to{scale:1.07}}
-#lbCount{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;text-align:center;color:#fff;font-size:.85rem;background:rgba(0,0,0,.65);padding:4px 14px;border-radius:14px;z-index:2}
+#lbCount{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;text-align:center;color:#fff;font-size:var(--t-s);background:rgba(0,0,0,.65);padding:4px 14px;border-radius:14px;z-index:2}
 /* ===== ABOUT ===== */
 /* the menu link must show the whole section at once: it fills the screen under the menu, centred top to bottom */
 #about{min-height:calc(100vh - var(--nav));min-height:calc(100svh - var(--nav));padding-block:12px;display:flex;flex-direction:column;justify-content:center}
 .about-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center;margin-top:14px}
 .about-grid.panel{padding-block:22px}
-.about-grid img{width:100%;aspect-ratio:1;border-radius:50%;background:#000;border:1px solid var(--line)}
-.about{white-space:pre-line;font-family:var(--display);font-weight:300;font-size:clamp(1.1rem,1.7vw,1.35rem);line-height:1.8;max-width:62ch}
-@media(max-width:760px){.about-grid{grid-template-columns:1fr}.about-grid img{max-width:200px}}
+.about-grid img{width:100%;height:auto;aspect-ratio:1;border-radius:50%;background:#000;border:1px solid var(--line)}
+.about{white-space:pre-line;font-family:var(--display);font-size:clamp(1.1rem,1.7vw,1.35rem);line-height:1.8;max-width:56ch;text-wrap:pretty}
+@media(max-width:47.5em){.about-grid{grid-template-columns:1fr}.about-grid img{max-width:200px}}
 /* on computers the text shrinks on short screens so it still fits */
-@media(min-width:761px){#about .about{font-size:clamp(.9rem,min(1.7vw,2.5vh),1.35rem);line-height:1.6}}
-footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:.85rem;background:var(--bg);border-top:1px solid var(--line);display:grid;gap:6px}
-.f-by{color:var(--text);font-size:.95rem}.f-rights{font-size:.8rem}
+@media(min-width:47.5625em){#about .about{font-size:clamp(1rem,min(1.7vw,2.5vh),1.35rem);line-height:1.6}}
+footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:var(--t-s);background:var(--bg);border-top:1px solid var(--line);display:grid;gap:6px}
+/* room for the round buttons in the corners */
+@media(max-width:38.75em){footer{padding-bottom:84px}}
+#newsDate{white-space:nowrap}
+.f-by{color:var(--text);font-size:var(--t-m)}
 /* ===== GLASS: every panel is frosted glass over the night sky (colours in --glass, --gline, --ghi at the top) ===== */
-.tonight,.loc,.day,.wxc,.g-info,.mbox,.locdd,.panel,#newsGrid .card,#gviews{background:linear-gradient(155deg,var(--ghi),transparent 42%),var(--glass);border:1px solid var(--gline);box-shadow:inset 0 1px 0 var(--ghi),var(--gshadow)}
-.tonight,.loc,.wxc,.g-info,.mbox,.locdd,.panel,#newsGrid .card{-webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35)}
+.tonight,.loc,.day,.wxc,.g-info,.mbox,.panel,#newsGrid .card,#gviews{background:linear-gradient(155deg,var(--ghi),transparent 42%),var(--glass);border:1px solid var(--gline);box-shadow:inset 0 1px 0 var(--ghi),var(--gshadow)}
+.tonight,.loc,.wxc,.g-info,.mbox,.panel,#newsGrid .card{-webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35)}
 .mbox,.locdd{border-color:var(--accent)}
 .panel{border-radius:24px;padding:clamp(18px,3vw,36px)}
 #sites.panel{padding-block:8px 20px}
 #newsGrid .card{padding:10px 10px 16px;border-radius:18px}#newsGrid .nthumb{border-radius:11px}#newsGrid .b{padding:0 6px}
 #newsGrid .card:hover{border-color:var(--accent)}
 /* ===== SCROLL REVEAL: blocks rise softly into place the first time they reach the screen (script near the end) ===== */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.65,.2,1),transform .9s cubic-bezier(.2,.65,.2,1)}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s cubic-bezier(.2,.65,.2,1),transform .5s cubic-bezier(.2,.65,.2,1)}
 .rv.in{opacity:1;transform:none}
 /* on page load the title, text, buttons and the Tonight card arrive one after another */
-.hero>*,.tonight{animation:rise 1.1s cubic-bezier(.2,.65,.2,1) both}
-.hero>:nth-child(2){animation-delay:.15s}.hero>:nth-child(3){animation-delay:.3s}.tonight{animation-delay:.45s}
+.hero>*,.tonight{animation:rise .8s cubic-bezier(.2,.65,.2,1) both}
+.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.tonight{animation-delay:.24s}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 /* ===== COUNTDOWN to astronomical darkness, inside the Tonight card ===== */
 .tn-cd{display:flex;flex-direction:column;gap:1px;padding-left:16px;border-left:1px solid var(--gline);line-height:1.25}
-.tn-cd small{color:var(--muted);font-size:.8rem}
-.tn-cd b{font-size:1.55rem;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.03em;color:var(--accent);text-shadow:0 0 22px rgba(226,187,106,.45)}
+.tn-cd small{color:var(--muted);font-size:var(--t-s)}
+.tn-cd b{font-size:var(--t-h3);color:var(--accent);text-shadow:0 0 22px rgba(226,187,106,.45)}
 .tn-cd[data-s=dark] b{color:var(--blue);text-shadow:0 0 22px rgba(147,184,255,.45)}
-[data-theme=light] .tn-cd b{text-shadow:none}
-@media(max-width:620px){.tn-cd{padding-left:0;border-left:0;width:100%}}
+[data-theme=light]:not(.red) .tn-cd b{text-shadow:none}
+@media(max-width:38.75em){.tn-cd{padding-left:0;border-left:0;width:100%}}
 /* ===== BEFORE AND AFTER: the raw frame left of the line, the processed photo right of it. Drag the line or use the arrow keys ===== */
 .g-cmp{position:absolute;inset:18px;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 .g-cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
@@ -270,30 +318,33 @@ footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:.8
 .g-cmp .line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 14px rgba(0,0,0,.7)}
 .g-cmp .knob{position:absolute;top:50%;left:var(--x);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;display:grid;place-items:center;background:rgba(10,16,32,.72);border:2px solid #fff;color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .g-cmp .knob:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.g-lab{position:absolute;bottom:8px;padding:3px 12px;border-radius:99px;background:rgba(5,8,20,.72);color:#fff;font-size:.8rem;pointer-events:none}
+.g-lab{position:absolute;bottom:8px;padding:3px 12px;border-radius:99px;background:rgba(5,8,20,.72);color:#fff;font-size:var(--t-s);pointer-events:none}
 .g-lab.l{left:8px}.g-lab.r{right:8px}
-.g-tog{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:rgba(10,16,32,.75);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:.85rem;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.g-tog{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:rgba(10,16,32,.75);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:var(--t-s);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .g-tog:hover{border-color:var(--accent)}.g-tog[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
-@media(max-width:900px){.g-cmp{inset:10px}}
+@media(max-width:56.25em){.g-cmp{inset:10px}}
 /* ===== BACK TO TOP: round button at the bottom right, appears once you scroll down ===== */
-#toTop{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);z-index:60;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s,transform .3s,visibility .3s}
-#toTop.show{opacity:.75;visibility:visible;transform:none}
-#toTop.show:hover{opacity:1;color:#fff;background:rgba(255,255,255,.14)}
+#toTop{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);z-index:60;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--navbg);color:var(--muted);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s,transform .3s,visibility .3s}
+#toTop.show{opacity:1;visibility:visible;transform:none}
+#toTop.show:hover{color:var(--text);border-color:var(--accent)}
 /* ===== CURSOR: a white dot that trails the mouse and inverts the colours under it, bigger over links and buttons (script near the end). Phones and tablets keep their normal touch ===== */
 #mcur{position:fixed;left:0;top:0;z-index:998;pointer-events:none;mix-blend-mode:difference;opacity:0;transition:opacity .25s}
 #mcur.on{opacity:1}
 #mcur i{display:block;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.2,.65,.2,1)}
 #mcur.big i{transform:scale(2.25)}
 @media(hover:none),(pointer:coarse){#mcur{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+::view-transition-group(root){animation-duration:.22s}
+/* reduced motion: nothing travels or grows, only short fades of opacity and colour stay */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-property:opacity,color,background-color,border-color,visibility,display!important;scale:none!important}.g-tile img{transform:none!important}}
 </style>
 </head>
 <body>
+<a class="btn skip" href="#home" data-i="skip"></a>
 <div id="neb"></div>
 
 <!-- ===== MENU: edit labels in the I18N block below ===== -->
 <nav>
-  <a class="logo" href="#home" title="Home"><img src="logo.png" alt="Nexiad Astro"></a>
+  <a class="logo" href="#home" title="Home"><img src="logo-156.png" width="52" height="52" alt="Nexiad Astro"></a>
   <ul id="menu">
     <li><a href="#calendar" data-i="nav_cal"></a></li>
     <li><a href="#research" data-i="nav_research"></a></li>
@@ -307,11 +358,12 @@ footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:.8
   <div class="tools">
     <button id="lang">EL</button>
     <button id="night" aria-pressed="false"><i></i></button>
-    <button id="theme" aria-label="theme">☀</button>
-    <button id="burger" aria-label="menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <button id="theme" data-l="theme">☀</button>
+    <button id="burger" data-l="menu" aria-expanded="false" aria-controls="menu">☰</button>
   </div>
 </nav>
 
+<main>
 <!-- ===== HOME ===== -->
 <section id="home">
   <div class="hero">
@@ -326,9 +378,9 @@ footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:.8
 <section id="calendar">
   <h2 data-i="nav_cal"></h2>
   <p class="sub" data-i="cal_sub"></p>
-  <div class="loc"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><b id="locName"></b></span><div class="locbox"><input id="locIn" type="search" autocomplete="off"><div class="locdd" id="locDd" hidden></div></div><button class="btn ghost" id="locGeo" data-i="loc_geo"></button><button class="btn ghost" id="locReset" data-i="loc_reset"></button></div><div class="sub" id="locMsg" role="status"></div>
-  <div class="cal-head"><h3 id="cTitle"></h3><div class="bar"><button class="btn ghost" id="cPrev" aria-label="previous month">&#8249;</button><button class="btn ghost" id="cToday" data-i="cal_today"></button><button class="btn ghost" id="cNext" aria-label="next month">&#8250;</button></div></div>
-  <div class="dow" id="cDow"></div><div class="days" id="cDays"></div>
+  <div class="loc"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><b id="locName"></b></span><div class="locbox"><input id="locIn" data-l="loc_ph" type="search" autocomplete="off"><div class="locdd" id="locDd" hidden></div></div><button class="btn ghost" id="locGeo" data-i="loc_geo"></button><button class="btn ghost" id="locReset" data-i="loc_reset"></button></div><div class="sub" id="locMsg" role="status"></div>
+  <div class="cal-head"><h3 id="cTitle"></h3><div class="bar"><button class="btn ghost" id="cPrev" data-l="prev_m">&#8249;</button><button class="btn ghost" id="cToday" data-i="cal_today"></button><button class="btn ghost" id="cNext" data-l="next_m">&#8250;</button></div></div>
+  <div class="dow" id="cDow"></div><div class="days" id="cDays"></div><div class="panel" id="cEvents"></div>
   <h3 class="block-h" data-i="wx_title"></h3><div class="wxg" id="cWx"></div>
   <p class="sub" style="margin-top:14px" data-i="wx_note"></p>
 </section>
@@ -349,7 +401,7 @@ footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:.8
       <a class="btn ghost" id="stelOpen" target="_blank" rel="noopener" href="https://stellarium.com/sky/" data-i="open_src"></a>
     </div>
   </div>
-  <iframe id="stelFrame" class="frame" loading="lazy" allowfullscreen allow="geolocation; fullscreen"></iframe>
+  <iframe id="stelFrame" data-l="nav_stel" class="frame" loading="lazy" allowfullscreen allow="geolocation; fullscreen"></iframe>
 </section>
 
 <!-- ===== SKY MAP: shows skymap.pdf (replace that file in GitHub with your own PDF, keep the same name) ===== -->
@@ -362,21 +414,10 @@ footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:.8
     </div>
   </div>
   <!-- the PDF is drawn with pdf.js through fetch(), so download managers (IDM) and phones do not treat it as a download -->
-  <div id="skyFrame" class="frame pdfbox"></div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script>
-  (()=>{const box=document.getElementById("skyFrame");let doc,run=0,t;
-   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-   async function draw(){
-    const me=++run,w=box.clientWidth,r=devicePixelRatio||1;if(!w)return;
-    doc=doc||await pdfjsLib.getDocument({data:new Uint8Array(await(await fetch("skymap.pdf")).arrayBuffer())}).promise;
-    if(me!==run)return;box.replaceChildren();
-    for(let i=1;i<=doc.numPages;i++){const p=await doc.getPage(i),v=p.getViewport({scale:w/p.getViewport({scale:1}).width*r}),c=document.createElement("canvas");
-     c.width=v.width;c.height=v.height;if(me!==run)return;box.append(c);await p.render({canvasContext:c.getContext("2d"),viewport:v}).promise}
-   }
-   new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>draw().catch(()=>{box.innerHTML='<a href="skymap.pdf" target="_blank">skymap.pdf</a>'}),200)}).observe(box);
-  })();
-  </script>
+  <div id="skyFrame" class="frame pdfwrap">
+   <div class="pdfbox" id="skyBox" tabindex="0" role="region" data-l="pdf_desc"><p data-i="pdf_load"></p></div>
+   <div class="g-mapctl"><button type="button" data-pz="1.5" data-l="zoom_in">+</button><button type="button" data-pz="0.6667" data-l="zoom_out">&#8722;</button></div>
+  </div>
 </section>
 
 <!-- ===== SPACE NEWS: filled from news.json (updated daily by GitHub Action) ===== -->
@@ -405,16 +446,18 @@ footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:.8
 <!-- ===== ABOUT: write your own text here (both languages) in I18N: about_text ===== -->
 <section id="about">
   <h2 data-i="nav_about"></h2>
-  <div class="about-grid panel"><img src="logo.png" alt="" loading="lazy"><p class="about" data-i="about_text"></p></div>
+  <div class="about-grid panel"><img src="logo-600.webp" width="600" height="600" alt="" loading="lazy"><p class="about" data-i="about_text"></p></div>
 </section>
+
+</main>
 
 <!-- The photo licence (CC BY 4.0) requires this credit: keep it while background.jpg is this observatory photo -->
 <footer><div class="f-by" data-i="footer"></div><div>Background photo: <a href="https://commons.wikimedia.org/wiki/File:Milky_Way_Front_and_Center_(iotw2334a).jpg" target="_blank" rel="noopener">CTIO/NOIRLab/NSF/AURA/T. Slovinský</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, resized</div><div class="f-rights">&copy; <span id="fYear"></span> Nexiad Astro &middot; <span data-i="rights"></span></div></footer>
-<div id="dayModal" class="modal"><div class="mbox" id="mBox" role="dialog"><div class="mctl"><button id="mPrev" aria-label="previous">&#8249;</button><button id="mNext" aria-label="next">&#8250;</button><button id="mClose" aria-label="close">&#10005;</button></div><div id="mBody"></div></div></div>
+<div id="dayModal" class="modal"><div class="mbox" id="mBox" role="dialog" aria-labelledby="mTitle" tabindex="-1"><div class="mctl"><button id="mPrev" data-l="prev">&#8249;</button><button id="mNext" data-l="next">&#8250;</button><button id="mClose" data-l="close_fs">&#10005;</button></div><div id="mBody"></div></div></div>
 <div id="redveil"></div>
 <a href="#home" id="toTop"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></a>
 <div id="mcur" aria-hidden="true"><i></i></div>
-<div id="lightbox"><button class="lbb lbp" id="lbPrev" aria-label="previous">&#8249;</button><img id="lbImg" alt=""><button class="lbb lbn" id="lbNext" aria-label="next">&#8250;</button><button class="lbb lbx" id="lbClose" aria-label="close">&#10005;</button><button class="lbb lbplay" id="lbPlay" aria-label="Slideshow">&#9654;</button><i id="lbBar"></i><div id="lbCount"></div></div>
+<div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbCount" tabindex="-1"><button class="lbb lbp" id="lbPrev" data-l="prev">&#8249;</button><img id="lbImg" alt=""><button class="lbb lbn" id="lbNext" data-l="next">&#8250;</button><button class="lbb lbx" id="lbClose" data-l="close_fs">&#10005;</button><button class="lbb lbplay" id="lbPlay" aria-label="Slideshow">&#9654;</button><i id="lbBar"></i><div id="lbCount" aria-live="polite"></div></div>
 
 <script src="constellations.js"></script>
 <script src="gallery.js"></script>
@@ -422,31 +465,44 @@ footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:.8
 <script>
 /* ===== TEXTS: edit English (en) and Greek (el) here ===== */
 const I18N={
- en:{tonight:"Tonight",moon_up:"Moon above the horizon",night_vision:"Night vision (red screen)",nav_home:"Home",nav_cal:"Calendar",nav_research:"Research",nav_stel:"Stellarium",nav_news:"Space News",nav_sky:"Sky Map",open_pdf:"Open in new tab",dl_pdf:"Download PDF",footer:"⭐ Created by Giorgos Kontos",rights:"All rights reserved",to_top:"Back to top",nav_gal:"Gallery",nav_don:"Donations",don_btn:"☕ Support me on Ko-fi",don_text:"Dear astrofriend, everything here is free and always will be. This site was born from long nights under the sky of Rhodes and the wish to share that wonder with you. A donation is never necessary, but it is deeply appreciated: even one coffee helps me keep the site alive and bring more to my astrofriends. And if all you can give is a visit and a look up at the stars tonight, that already means a lot. Clear skies!",nav_about:"About me",
+ en:{skip:"Skip to content",menu:"Menu",theme:"Light or dark theme",prev:"Previous",next:"Next",prev_m:"Previous month",next_m:"Next month",zoom_in:"Zoom in",zoom_out:"Zoom out",zoom_reset:"Reset",retry:"Try again",wx_err:"The forecast could not be loaded. Check your connection.",gal_err:"The photos could not be loaded. Check your connection.",loc_err:"The search did not work. Check your connection.",pdf_load:"Loading the sky map...",pdf_err:"The sky map could not be shown here. You can still download the PDF.",pdf_desc:"Sky map of the month. Download the PDF to read its text with a screen reader.",tonight:"Tonight",moon_up:"Moon above the horizon",night_vision:"Night vision (red screen)",nav_home:"Home",nav_cal:"Calendar",nav_research:"Research",nav_stel:"Stellarium",nav_news:"Space News",nav_sky:"Sky Map",open_pdf:"Open in new tab",dl_pdf:"Download PDF",footer:"⭐ Created by Giorgos Kontos",rights:"All rights reserved",to_top:"Back to top",nav_gal:"Gallery",nav_don:"Donations",don_btn:"☕ Support me on Ko-fi",don_text:"Dear astrofriend, everything here is free and always will be. This site was born from long nights under the sky of Rhodes and the wish to share that wonder with you. A donation is never necessary, but it is deeply appreciated: even one coffee helps me keep the site alive and bring more to my astrofriends. And if all you can give is a visit and a look up at the stars tonight, that already means a lot. Clear skies!",nav_about:"About me",
   hero_text:"Observing the night sky from Rhodes, Greece.",hero_btn:"Explore the sky",
   cal_sub:"Night sky calendar: Moon phases, meteor showers, eclipses and darkness times.",stel_sub:"Live night sky over Rhodes, Greece.",
   fullscreen:"Fullscreen",close_fs:"Close",open_src:"Open original site",news_sub:"Latest astronomy news from timeanddate.com. Updated daily.",
   news_empty:"Open the latest astronomy news on timeanddate.com",gal_empty:"No albums yet.",all:"All",
-  about_text:"Hello and welcome to my personal website! I'm Giorgos, an amateur astronomer living in Rhodes. The night sky has fascinated me since I was a child. What started as simple curiosity grew into a real passion for the universe.\n\nWith my telescope, I explore the craters of the Moon, the planets of our solar system and distant deep sky objects. My favourite observing spot is Monolithos in Rhodes. Far from the city lights, it has a Bortle 3 sky, which is very good for observing at night.\n\nI also look forward to meteor showers such as the Perseids and the Geminids. Every summer, I can clearly see the Milky Way, the band of our own galaxy. Yet light pollution hides it from more than a third of humanity.\n\nClear skies!",cal_today:"Today",cd_until:"Darkness begins in",cd_left:"Dark sky now, it ends in",cd_none:"No full darkness tonight",wx_title:"Observing conditions for the next 7 nights (from darkness starts to darkness ends)",sunrise:"Sunrise",sunset:"Sunset",moonrise:"Moonrise",moonset:"Moonset",dark_from:"Darkness starts",dark_to:"Darkness ends",illum:"illuminated",events:"Events",no_events:"No listed events",cloud:"Cloud",r_good:"Good",zodiac:"Moon zodiac",age:"Moon age",days:"days",merid:"Meridian transit (Moon at its highest)",ast:"Astro night",no_event:"No listed event",loc_ph:"Search a city, e.g. Athens",loc_go:"Search",loc_geo:"Use my location",loc_reset:"Rhodes, Greece",loc_none:"No results",geo_wait:"Waiting for your browser permission...",geo_denied:"Location is blocked. Click the lock icon next to the address, allow Location, then try again.",geo_timeout:"Finding your location took too long. Please try again.",geo_fail:"Could not get your location.",geo_unsupported:"This browser does not support location.",geo_secure:"Location works only on a secure page (https), such as your GitHub Pages address.",loc_mine:"My location",sites_h:"ASTRONOMY WEBSITES",dark_win:"Darkness",r_fair:"Fair",r_poor:"Poor",c_layers:"Cloud L / M / H",see_est:"Seeing (estimate)",est:"est.",wind:"Wind (avg)",gusts:"Gusts (max)",seeing:"Seeing",transp:"Transparency",temp:"Temp, humidity",at:"at",link_mb:"Meteoblue seeing charts",link_wind:"Windy map",wx_note:"All values are averages over the dark hours of each night, from Open-Meteo. Seeing is an estimate from 1 to 5 (5 is best), based on the jet stream and the wind."},
- el:{tonight:"Απόψε",moon_up:"Σελήνη πάνω από τον ορίζοντα",night_vision:"Νυχτερινή όραση (κόκκινη οθόνη)",nav_home:"Αρχική",nav_cal:"Ημερολόγιο",nav_research:"Έρευνα",nav_stel:"Stellarium",nav_news:"Νέα Διαστήματος",nav_sky:"Χάρτης Ουρανού",open_pdf:"Άνοιγμα σε νέα καρτέλα",dl_pdf:"Λήψη PDF",footer:"⭐ Δημιουργήθηκε από τον Giorgos Kontos",rights:"Με επιφύλαξη παντός δικαιώματος",to_top:"Επιστροφή στην κορυφή",nav_gal:"Γκαλερί",nav_don:"Δωρεές",don_btn:"☕ Κέρασέ με έναν καφέ στο Ko-fi",don_text:"Αγαπητέ αστρόφιλε, όλα εδώ είναι δωρεάν και θα παραμείνουν δωρεάν. Αυτή η σελίδα γεννήθηκε από μεγάλες νύχτες κάτω από τον ουρανό της Ρόδου και από την επιθυμία να μοιραστώ αυτό το δέος μαζί σου. Η δωρεά δεν είναι ποτέ απαραίτητη, αλλά την εκτιμώ βαθιά: ακόμη κι ένας καφές με βοηθά να κρατώ τη σελίδα ζωντανή και να φέρνω περισσότερα στους αστρόφιλους φίλους μου. Κι αν το μόνο που μπορείς να δώσεις είναι μια επίσκεψη και μια ματιά στα αστέρια απόψε, και αυτό σημαίνει πολλά. Καλούς ουρανούς!",nav_about:"Σχετικά με εμένα",
+  about_text:"Hello and welcome to my personal website! I'm Giorgos, an amateur astronomer living in Rhodes. The night sky has fascinated me since I was a child. What started as simple curiosity grew into a real passion for the universe.\n\nWith my telescope, I explore the craters of the Moon, the planets of our solar system and distant deep sky objects. My favourite observing spot is Monolithos in Rhodes. Far from the city lights, it has a Bortle 3 sky, which is very good for observing at night.\n\nI also look forward to meteor showers such as the Perseids and the Geminids. Every summer, I can clearly see the Milky Way, the band of our own galaxy. Yet light pollution hides it from more than a third of humanity.\n\nClear skies!",cal_today:"Today",cd_until:"Darkness begins in",cd_left:"Dark sky now, it ends in",cd_none:"No full darkness tonight",wx_title:"Observing conditions for the next 7 nights (from darkness starts to darkness ends)",sunrise:"Sunrise",sunset:"Sunset",moonrise:"Moonrise",moonset:"Moonset",dark_from:"Darkness starts",dark_to:"Darkness ends",illum:"illuminated",events:"Events",no_events:"No listed events",cloud:"Cloud",r_good:"Good",zodiac:"Moon zodiac",age:"Moon age",days:"days",merid:"Meridian transit (Moon at its highest)",ast:"Astro night",no_event:"No listed event",loc_ph:"Search a city, e.g. Athens",loc_go:"Search",loc_geo:"Use my location",loc_reset:"Rhodes, Greece",loc_none:"No results",geo_wait:"Waiting for your browser permission...",geo_denied:"Location is blocked. Click the lock icon next to the address, allow Location, then try again.",geo_timeout:"Finding your location took too long. Please try again.",geo_fail:"Could not get your location.",geo_unsupported:"This browser does not support location.",geo_secure:"Location works only on a secure page (https), such as your GitHub Pages address.",loc_mine:"My location",sites_h:"Astronomy websites",dark_win:"Darkness",r_fair:"Fair",r_poor:"Poor",c_layers:"Cloud L / M / H",see_est:"Seeing (estimate)",est:"est.",wind:"Wind (avg)",gusts:"Gusts (max)",seeing:"Seeing",transp:"Transparency",temp:"Temp, humidity",at:"at",link_mb:"Meteoblue seeing charts",link_wind:"Windy map",wx_note:"All values are averages over the dark hours of each night, from Open-Meteo. Seeing is an estimate from 1 to 5 (5 is best), based on the jet stream and the wind."},
+ el:{skip:"Μετάβαση στο περιεχόμενο",menu:"Μενού",theme:"Φωτεινό ή σκούρο θέμα",prev:"Προηγούμενο",next:"Επόμενο",prev_m:"Προηγούμενος μήνας",next_m:"Επόμενος μήνας",zoom_in:"Μεγέθυνση",zoom_out:"Σμίκρυνση",zoom_reset:"Επαναφορά",retry:"Δοκίμασε ξανά",wx_err:"Δεν ήταν δυνατή η φόρτωση της πρόγνωσης. Έλεγξε τη σύνδεσή σου.",gal_err:"Δεν ήταν δυνατή η φόρτωση των φωτογραφιών. Έλεγξε τη σύνδεσή σου.",loc_err:"Η αναζήτηση απέτυχε. Έλεγξε τη σύνδεσή σου.",pdf_load:"Φόρτωση του χάρτη...",pdf_err:"Ο χάρτης δεν μπορεί να εμφανιστεί εδώ. Μπορείς ακόμα να κατεβάσεις το PDF.",pdf_desc:"Χάρτης ουρανού του μήνα. Κατέβασε το PDF για να διαβάσεις το κείμενό του με αναγνώστη οθόνης.",tonight:"Απόψε",moon_up:"Σελήνη πάνω από τον ορίζοντα",night_vision:"Νυχτερινή όραση (κόκκινη οθόνη)",nav_home:"Αρχική",nav_cal:"Ημερολόγιο",nav_research:"Έρευνα",nav_stel:"Stellarium",nav_news:"Νέα Διαστήματος",nav_sky:"Χάρτης Ουρανού",open_pdf:"Άνοιγμα σε νέα καρτέλα",dl_pdf:"Λήψη PDF",footer:"⭐ Δημιουργήθηκε από τον Giorgos Kontos",rights:"Με επιφύλαξη παντός δικαιώματος",to_top:"Επιστροφή στην κορυφή",nav_gal:"Γκαλερί",nav_don:"Δωρεές",don_btn:"☕ Κέρασέ με έναν καφέ στο Ko-fi",don_text:"Αγαπητέ αστρόφιλε, όλα εδώ είναι δωρεάν και θα παραμείνουν δωρεάν. Αυτή η σελίδα γεννήθηκε από μεγάλες νύχτες κάτω από τον ουρανό της Ρόδου και από την επιθυμία να μοιραστώ αυτό το δέος μαζί σου. Η δωρεά δεν είναι ποτέ απαραίτητη, αλλά την εκτιμώ βαθιά: ακόμη κι ένας καφές με βοηθά να κρατώ τη σελίδα ζωντανή και να φέρνω περισσότερα στους αστρόφιλους φίλους μου. Κι αν το μόνο που μπορείς να δώσεις είναι μια επίσκεψη και μια ματιά στα αστέρια απόψε, και αυτό σημαίνει πολλά. Καλούς ουρανούς!",nav_about:"Σχετικά με εμένα",
   hero_text:"Παρατηρώντας τον νυχτερινό ουρανό από τη Ρόδο.",hero_btn:"Εξερεύνησε τον ουρανό",
   cal_sub:"Ημερολόγιο νυχτερινού ουρανού: φάσεις Σελήνης, βροχές μετεωριτών, εκλείψεις και ώρες σκότους.",stel_sub:"Ζωντανός νυχτερινός ουρανός πάνω από τη Ρόδο.",
   fullscreen:"Πλήρης οθόνη",close_fs:"Κλείσιμο",open_src:"Άνοιγμα αρχικής σελίδας",news_sub:"Τελευταία νέα αστρονομίας από το timeanddate.com. Ενημερώνεται καθημερινά.",
   news_empty:"Άνοιξε τα τελευταία νέα αστρονομίας στο timeanddate.com",gal_empty:"Δεν υπάρχουν άλμπουμ ακόμα.",all:"Όλα",
-  about_text:"Γεια σας! Είμαι ο Γιώργος, ζω στη Ρόδο και είμαι ερασιτέχνης αστρονόμος. Ο νυχτερινός ουρανός με μαγεύει από παιδί. Όλα ξεκίνησαν από μια απλή περιέργεια, που με τον καιρό έγινε πραγματικό πάθος για το σύμπαν.\n\nΜε το τηλεσκόπιό μου εξερευνώ τους κρατήρες της Σελήνης, τους πλανήτες του ηλιακού μας συστήματος και μακρινά αντικείμενα του βαθέος ουρανού. Η αγαπημένη μου τοποθεσία για παρατήρηση είναι ο Μονόλιθος της Ρόδου. Μακριά από τα φώτα της πόλης, ο ουρανός εκεί είναι Bortle 3, πολύ καλός για νυχτερινή παρατήρηση.\n\nΠεριμένω με ανυπομονησία και τις βροχές διαττόντων, όπως τις Περσείδες (Perseids) και τις Διδυμίδες (Geminids). Κάθε καλοκαίρι φαίνεται ξεκάθαρα και η λωρίδα του Γαλαξία μας (Milky Way). Κι όμως, πάνω από το ένα τρίτο της ανθρωπότητας δεν μπορεί να τη δει από τον τόπο όπου ζει, λόγω της φωτορύπανσης.",cal_today:"Σήμερα",cd_until:"Το σκοτάδι αρχίζει σε",cd_left:"Σκοτεινός ουρανός τώρα, λήγει σε",cd_none:"Χωρίς πλήρες σκοτάδι απόψε",wx_title:"Συνθήκες παρατήρησης για τις επόμενες 7 νύχτες (από την έναρξη έως τη λήξη του σκότους)",sunrise:"Ανατολή Ηλίου",sunset:"Δύση Ηλίου",moonrise:"Ανατολή Σελήνης",moonset:"Δύση Σελήνης",dark_from:"Έναρξη σκότους",dark_to:"Λήξη σκότους",illum:"φωτισμένη",events:"Γεγονότα",no_events:"Κανένα γεγονός",cloud:"Νέφωση",r_good:"Καλό",zodiac:"Ζώδιο Σελήνης",age:"Ηλικία Σελήνης",days:"ημέρες",merid:"Μεσουράνημα (η Σελήνη στο υψηλότερο σημείο)",ast:"Αστρονομική νύχτα",no_event:"Κανένα γεγονός",loc_ph:"Αναζήτηση πόλης, π.χ. Αθήνα",loc_go:"Αναζήτηση",loc_geo:"Η τοποθεσία μου",loc_reset:"Ρόδος, Ελλάδα",loc_none:"Κανένα αποτέλεσμα",geo_wait:"Αναμονή για την άδεια του προγράμματος περιήγησης...",geo_denied:"Η τοποθεσία είναι αποκλεισμένη. Πάτα το εικονίδιο του λουκέτου δίπλα στη διεύθυνση, επίτρεψε την Τοποθεσία και ξαναδοκίμασε.",geo_timeout:"Ο εντοπισμός πήρε πολύ ώρα. Δοκίμασε ξανά.",geo_fail:"Δεν ήταν δυνατός ο εντοπισμός της τοποθεσίας σου.",geo_unsupported:"Αυτό το πρόγραμμα περιήγησης δεν υποστηρίζει τοποθεσία.",geo_secure:"Η τοποθεσία λειτουργεί μόνο σε ασφαλή σελίδα (https), όπως η διεύθυνση του GitHub Pages.",loc_mine:"Η τοποθεσία μου",sites_h:"ΑΣΤΡΟΝΟΜΙΚΟΙ ΙΣΤΟΤΟΠΟΙ",dark_win:"Σκοτάδι",r_fair:"Μέτριο",r_poor:"Κακό",c_layers:"Νέφωση Χ / Μ / Υ",see_est:"Seeing (εκτίμηση)",est:"εκτ.",wind:"Άνεμος (μέσος)",gusts:"Ριπές (μέγ.)",seeing:"Seeing",transp:"Διαφάνεια",temp:"Θερμοκρασία, υγρασία",at:"στις",link_mb:"Γραφήματα seeing Meteoblue",link_wind:"Χάρτης Windy",wx_note:"Όλες οι τιμές είναι μέσοι όροι των ωρών σκότους κάθε νύχτας, από το Open-Meteo. Το seeing είναι εκτίμηση από 1 έως 5 (το 5 είναι το καλύτερο), με βάση το jet stream και τον άνεμο."}
+  about_text:"Γεια σας! Είμαι ο Γιώργος, ζω στη Ρόδο και είμαι ερασιτέχνης αστρονόμος. Ο νυχτερινός ουρανός με μαγεύει από παιδί. Όλα ξεκίνησαν από μια απλή περιέργεια, που με τον καιρό έγινε πραγματικό πάθος για το σύμπαν.\n\nΜε το τηλεσκόπιό μου εξερευνώ τους κρατήρες της Σελήνης, τους πλανήτες του ηλιακού μας συστήματος και μακρινά αντικείμενα του βαθέος ουρανού. Η αγαπημένη μου τοποθεσία για παρατήρηση είναι ο Μονόλιθος της Ρόδου. Μακριά από τα φώτα της πόλης, ο ουρανός εκεί είναι Bortle 3, πολύ καλός για νυχτερινή παρατήρηση.\n\nΠεριμένω με ανυπομονησία και τις βροχές διαττόντων, όπως τις Περσείδες (Perseids) και τις Διδυμίδες (Geminids). Κάθε καλοκαίρι φαίνεται ξεκάθαρα και η λωρίδα του Γαλαξία μας (Milky Way). Κι όμως, πάνω από το ένα τρίτο της ανθρωπότητας δεν μπορεί να τη δει από τον τόπο όπου ζει, λόγω της φωτορύπανσης.",cal_today:"Σήμερα",cd_until:"Το σκοτάδι αρχίζει σε",cd_left:"Σκοτεινός ουρανός τώρα, λήγει σε",cd_none:"Χωρίς πλήρες σκοτάδι απόψε",wx_title:"Συνθήκες παρατήρησης για τις επόμενες 7 νύχτες (από την έναρξη έως τη λήξη του σκότους)",sunrise:"Ανατολή Ηλίου",sunset:"Δύση Ηλίου",moonrise:"Ανατολή Σελήνης",moonset:"Δύση Σελήνης",dark_from:"Έναρξη σκότους",dark_to:"Λήξη σκότους",illum:"φωτισμένη",events:"Γεγονότα",no_events:"Κανένα γεγονός",cloud:"Νέφωση",r_good:"Καλό",zodiac:"Ζώδιο Σελήνης",age:"Ηλικία Σελήνης",days:"ημέρες",merid:"Μεσουράνημα (η Σελήνη στο υψηλότερο σημείο)",ast:"Αστρονομική νύχτα",no_event:"Κανένα γεγονός",loc_ph:"Αναζήτηση πόλης, π.χ. Αθήνα",loc_go:"Αναζήτηση",loc_geo:"Η τοποθεσία μου",loc_reset:"Ρόδος, Ελλάδα",loc_none:"Κανένα αποτέλεσμα",geo_wait:"Αναμονή για την άδεια του προγράμματος περιήγησης...",geo_denied:"Η τοποθεσία είναι αποκλεισμένη. Πάτα το εικονίδιο του λουκέτου δίπλα στη διεύθυνση, επίτρεψε την Τοποθεσία και ξαναδοκίμασε.",geo_timeout:"Ο εντοπισμός πήρε πολύ ώρα. Δοκίμασε ξανά.",geo_fail:"Δεν ήταν δυνατός ο εντοπισμός της τοποθεσίας σου.",geo_unsupported:"Αυτό το πρόγραμμα περιήγησης δεν υποστηρίζει τοποθεσία.",geo_secure:"Η τοποθεσία λειτουργεί μόνο σε ασφαλή σελίδα (https), όπως η διεύθυνση του GitHub Pages.",loc_mine:"Η τοποθεσία μου",sites_h:"Αστρονομικοί ιστότοποι",dark_win:"Σκοτάδι",r_fair:"Μέτριο",r_poor:"Κακό",c_layers:"Νέφωση Χ / Μ / Υ",see_est:"Seeing (εκτίμηση)",est:"εκτ.",wind:"Άνεμος (μέσος)",gusts:"Ριπές (μέγ.)",seeing:"Seeing",transp:"Διαφάνεια",temp:"Θερμοκρασία, υγρασία",at:"στις",link_mb:"Γραφήματα seeing Meteoblue",link_wind:"Χάρτης Windy",wx_note:"Όλες οι τιμές είναι μέσοι όροι των ωρών σκότους κάθε νύχτας, από το Open-Meteo. Το seeing είναι εκτίμηση από 1 έως 5 (το 5 είναι το καλύτερο), με βάση το jet stream και τον άνεμο."}
 };
-let lang=localStorage.getItem("lang")||"en";
+/* some browsers refuse storage: then the site simply starts in English */
+let lang=(()=>{try{return localStorage.getItem("lang")}catch(e){}})()==="el"?"el":"en";
 function t(k){return I18N[lang][k]||k}
 function applyLang(){
  document.documentElement.lang=lang;
  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+ document.querySelectorAll("[data-l]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.l)));
  document.getElementById("lang").textContent=lang==="en"?"EL":"EN";
- night.title=t("night_vision");toTop.setAttribute("aria-label",t("to_top"));toTop.title=t("to_top");night.setAttribute("aria-label",t("night_vision"));renderTonight();renderNews();renderGallery();renderCal();renderWx();renderLinks();locIn.placeholder=t("loc_ph");if(dayModal.classList.contains("on"))openDay(cDays.querySelector(`[data-d="${csel}"]`));
+ night.title=t("night_vision");toTop.setAttribute("aria-label",t("to_top"));toTop.title=t("to_top");night.setAttribute("aria-label",t("night_vision"));renderTonight();renderNews();renderGallery();renderCal();renderWx();renderLinks();locIn.placeholder=t("loc_ph");locName.textContent=place();if(dayModal.classList.contains("on"))openDay(cDays.querySelector(`[data-d="${csel}"]`));
 }
-document.getElementById("lang").onclick=()=>{lang=lang==="en"?"el":"en";localStorage.setItem("lang",lang);applyLang()};
+document.getElementById("lang").onclick=()=>{lang=lang==="en"?"el":"en";try{localStorage.setItem("lang",lang)}catch(e){}applyLang()};
 const setMenu=o=>{menu.classList.toggle("open",o);burger.setAttribute("aria-expanded",o)};
 burger.onclick=()=>setMenu(!menu.classList.contains("open"));
 menu.onclick=()=>setMenu(false);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.classList.contains("open")){setMenu(false);burger.focus()}});
+/* moves the keyboard to a section or popup, so the next Tab continues from there */
+/* MOTION: an element slides in from x, y pixels away, fading in if asked (from .4, so the place never looks empty). With reduced motion only the fade stays */
+const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+function glide(e,x,y,ms,fade){const o=fade?[{opacity:.4},{opacity:1}]:[{},{}];if(calm()&&!fade)return;
+ e.animate([{transform:calm()?"none":`translate(${x}px,${y}px)`,...o[0]},{transform:"none",...o[1]}],{duration:ms,easing:"cubic-bezier(.2,.65,.2,1)"})}
+function focusOn(e){if(e.tabIndex<0)e.tabIndex=-1;e.focus({preventScroll:true})}
+/* while a popup covers the page, the page behind it cannot be reached */
+const cover=on=>document.querySelectorAll(".skip,nav,main,footer,#toTop,#amb").forEach(e=>e.inert=on);
+/* message with a Try again button. retry: name of the function to run */
+const failBox=(k,retry)=>`<p class="fail" role="status">${t(k)} <button class="btn ghost" onclick="focusOn(this.closest('section'));${retry}()">${t("retry")}</button></p>`;
 
 /* ===== FULLSCREEN BUTTON ===== */
 /* Phones (iPhone especially) cannot full-screen a frame, so there it simply covers the window, with a close button */
@@ -456,6 +512,33 @@ function pfull(e,on){e.classList.toggle("pfull",on);document.documentElement.cla
  let b=document.getElementById("pfClose");if(on&&!b){b=document.createElement("button");b.id="pfClose";b.className="btn";b.textContent="✕ "+t("close_fs");b.onclick=()=>pfull(e,0);document.body.appendChild(b)}
  if(b)b.hidden=!on}
 addEventListener("keydown",e=>{if(e.key==="Escape"){const f=document.querySelector(".frame.pfull");if(f)pfull(f,0)}});
+
+/* ===== SKY MAP: skymap.pdf drawn with pdf.js through fetch(), so download managers (IDM) and phones do not treat it as a download.
+   Loaded only when the visitor gets near it ===== */
+const PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+let pdfDoc,pdfZoom=1,pdfRun=0,pdfTimer;
+async function loadPdf(){
+ if(!window.pdfjsLib)await new Promise((ok,no)=>{const s=document.createElement("script");s.src=PDFJS+"pdf.min.js";s.onload=ok;s.onerror=no;document.head.append(s)});
+ pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js";
+ const r=await fetch("skymap.pdf");if(!r.ok)throw r.status;
+ return pdfjsLib.getDocument({data:new Uint8Array(await r.arrayBuffer())}).promise}
+async function drawPdf(){
+ const me=++pdfRun,w=skyBox.clientWidth;if(!w)return;
+ try{
+  const d=await(pdfDoc=pdfDoc||loadPdf());
+  for(let i=1;i<=d.numPages;i++){
+   const p=await d.getPage(i),u=p.getViewport({scale:1}),c=document.createElement("canvas");
+   const v=p.getViewport({scale:Math.min(w*pdfZoom/u.width*(devicePixelRatio||1),Math.sqrt(16e6/u.width/u.height))});   /* phones refuse a canvas above about 16 million pixels */
+   c.width=v.width;c.height=v.height;c.setAttribute("role","img");c.setAttribute("aria-label",`${t("nav_sky")} ${i} / ${d.numPages}`);
+   await p.render({canvasContext:c.getContext("2d"),viewport:v}).promise;if(me!==pdfRun)return;
+   const old=skyBox.children[i-1];if(old)old.replaceWith(c);else skyBox.append(c)}
+ }catch(e){pdfDoc=null;if(me===pdfRun&&!skyBox.querySelector("canvas"))skyBox.innerHTML=failBox("pdf_err","drawPdf")}}
+const pdfSoon=()=>{clearTimeout(pdfTimer);pdfTimer=setTimeout(drawPdf,200)};
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();new ResizeObserver(pdfSoon).observe(skyBox)}},{rootMargin:"800px"}).observe(skyFrame);
+/* zoom from 1 to 5 times, keeping the middle of the view (at the top: of the first page) in place; the pages are then redrawn sharp */
+skyFrame.querySelectorAll("[data-pz]").forEach(b=>b.onclick=()=>{
+ const z=Math.min(5,Math.max(1,pdfZoom*b.dataset.pz)),k=z/pdfZoom,x=skyBox.scrollLeft+skyBox.clientWidth/2,y=skyBox.scrollTop+(skyBox.scrollTop?skyBox.clientHeight:Math.min(skyBox.clientHeight,skyBox.firstChild.offsetHeight))/2;
+ pdfZoom=z;skyBox.style.setProperty("--z",z);skyBox.scrollTo(x*k-skyBox.clientWidth/2,y*k-skyBox.clientHeight/2);pdfSoon()});
 
 /* ===== NEWS ===== */
 const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -467,8 +550,9 @@ function renderNews(){
  g.innerHTML=news.items.length?news.items.map(n=>`<a class="card" target="_blank" rel="noopener" href="${esc(n.url)}">${n.image?`<img class="nthumb" loading="lazy" referrerpolicy="no-referrer" src="${esc(n.image)}" alt="">`:""}<div class="b"><small>${esc(n.date||"")}</small><h3>${esc(n.title)}</h3></div></a>`).join(""):`<a class="card" target="_blank" rel="noopener" href="https://www.timeanddate.com/news/astronomy/"><div class="b"><h3>${t("news_empty")}</h3></div></a>`}
 
 /* ===== GALLERY ===== */
-let gal={},cur="";
-fetch("gallery.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{gal=d;renderGallery()}).catch(()=>{});
+let gal={},cur="",galState="";   // "" while loading, then "ok" or "fail"
+function loadGal(){fetch("gallery.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{gal=d;galState="ok"},()=>{galState="fail"}).then(()=>renderGallery())}
+loadGal();
 /* ===== CALENDAR: our own calculations for Rhodes (no outside data except the weather strip) ===== */
 let LAT=36.43,LNG=28.22,TZ="Europe/Athens",LOCNAME="Rhodes, Greece";const RAD=Math.PI/180,DAY=864e5,OBL=RAD*23.4397;
 const jd=ts=>ts/DAY+2440587.5-2451545;
@@ -492,18 +576,18 @@ const hsh=(x,y)=>{const v=Math.sin(x*127.1+y*311.7)*43758.5453;return v-Math.flo
 function vn(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);return hsh(xi,yi)*(1-u)*(1-v)+hsh(xi+1,yi)*u*(1-v)+hsh(xi,yi+1)*(1-u)*v+hsh(xi+1,yi+1)*u*v}
 function albedo(u,v){let a=.92;for(const m of MARIA){const d=Math.hypot(u-m[0],v-m[1])/m[2];if(d<1.3)a-=m[3]*Math.max(0,1-d*d*.7)*(.6+.4*vn(u*6,v*6))}
  a*=.8+.22*vn(u*14+3,v*14)+.12*vn(u*32,v*32);a+=.25*Math.max(0,1-Math.hypot(u+.2,v-.7)/.07);return Math.max(.12,Math.min(1,a))}
-const _mc={};
+const _mc={},_alb={};   // finished Moons, and the Moon surface for each size (the same for every phase)
 function moonSVG(p,s){const key=s+":"+Math.round(p*500);if(_mc[key])return _mc[key];
- const R=2,N=s*R,c=document.createElement("canvas");c.width=c.height=N;const x=c.getContext("2d"),im=x.createImageData(N,N),e=2*Math.PI*p,Lx=Math.sin(e),Lz=-Math.cos(e);
+ const R=2,N=s*R,c=document.createElement("canvas");c.width=c.height=N;const x=c.getContext("2d"),im=x.createImageData(N,N),e=2*Math.PI*p,Lx=Math.sin(e),Lz=-Math.cos(e),al=_alb[N]=_alb[N]||new Float32Array(N*N);
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u=(i+.5)/N*2-1,v=(j+.5)/N*2-1,r2=u*u+v*v;if(r2>1)continue;
-  const z=Math.sqrt(1-r2),lit=Math.max(0,u*Lx+z*Lz),a=albedo(u,v),sh=Math.pow(lit,.75)*a+.05*a,k=(j*N+i)*4;
+  const z=Math.sqrt(1-r2),lit=Math.max(0,u*Lx+z*Lz),q=j*N+i,a=al[q]=al[q]||albedo(u,v),sh=Math.pow(lit,.75)*a+.05*a,k=q*4;
   im.data[k]=Math.min(255,sh*252+4);im.data[k+1]=Math.min(255,sh*242+6);im.data[k+2]=Math.min(255,sh*226+12);im.data[k+3]=255*Math.min(1,(1-Math.sqrt(r2))*N/1.6)}
  x.putImageData(im,0,0);return _mc[key]=`<img class="moon3d" width="${s}" height="${s}" src="${c.toDataURL()}" alt="">`}
 const PH={en:["New Moon","Waxing Crescent","First Quarter","Waxing Gibbous","Full Moon","Waning Gibbous","Last Quarter","Waning Crescent"],
  el:["Νέα Σελήνη","Αύξων Μηνίσκος","Πρώτο Τέταρτο","Αύξον Κυρτόν","Πανσέληνος","Φθίνον Κυρτόν","Τελευταίο Τέταρτο","Φθίνων Μηνίσκος"]};
 
 /* ===== EVENTS: edit or add your own. Types: m meteor shower, e eclipse, s season, p planet/other ===== */
-const COL={m:"#ff8a3d",e:"#ff5470",s:"#4fd1c5",p:"#b794f6",k:"#e6b450"};
+const COL={m:"var(--ev-meteor)",e:"var(--ev-eclipse)",s:"var(--ev-season)",p:"var(--ev-planet)",k:"var(--ev-moon)"};
 const RECUR=[ // [month, day, English, Greek, type] repeats every year
  [1,3,"Quadrantids peak","Κορύφωση Κβαδραντιδών","m"],[4,22,"Lyrids peak","Κορύφωση Λυρίδων","m"],[5,6,"Eta Aquariids peak","Κορύφωση Η Υδροχοϊδών","m"],
  [7,30,"Southern Delta Aquariids peak","Κορύφωση Νότιων Δ Υδροχοϊδών","m"],[8,12,"Perseids peak","Κορύφωση Περσείδων","m"],[10,8,"Draconids peak","Κορύφωση Δρακοντιδών","m"],
@@ -530,14 +614,16 @@ function phaseEvent(t0){const q=t=>Math.floor(elong(t)/(Math.PI/2)),a=q(t0),b=q(
 function renderCal(){
  cTitle.textContent=new Date(cy,cm,1).toLocaleDateString(locale(),{month:"long",year:"numeric"});
  cDow.innerHTML=[0,1,2,3,4,5,6].map(i=>`<span>${new Date(2024,0,1+i).toLocaleDateString(locale(),{weekday:"short"})}</span>`).join("");
- const first=(new Date(cy,cm,1).getDay()+6)%7,n=new Date(cy,cm+1,0).getDate();let h="";
+ const first=(new Date(cy,cm,1).getDay()+6)%7,n=new Date(cy,cm+1,0).getDate();let h="",list="";
  for(let i=0;i<first;i++)h+='<span class="day empty"></span>';
  for(let d=1;d<=n;d++){
   const t0=dayStart(cy,cm,d),e=elong(t0+12*36e5),p=e/(2*Math.PI),k=(1-Math.cos(e))/2,pe=phaseEvent(t0),ev=evsOn(cy,cm,d);
   const dkc=cross(sunAlt,-18,t0+12*36e5,t0+36*36e5),name=pe?PH[lang][pe.q*2]:PH[lang][Math.round(p*8)%8],types=[...new Set([...(pe?["k"]:[]),...ev.map(v=>v.t)])];
+  for(const v of[...(pe?[{n:name,t:"k"}]:[]),...ev])list+=`<button data-d="${d}"><b>${new Date(cy,cm,d).toLocaleDateString(locale(),{weekday:"short",day:"numeric"})}</b><span style="--c:${COL[v.t]}">${v.n}</span></button>`;
   const isToday=cy===now0.getFullYear()&&cm===now0.getMonth()&&d===now0.getDate();
-  h+=`<button class="day${isToday?" today":""}${d===csel?" sel":""}" style="--ev:${types.length?COL[types[0]]:"#2a334d"}" data-d="${d}"><div class="dtop"><b>${d}</b>${isToday?`<em>${t("cal_today")}</em>`:""}</div><div class="drow">${moonSVG(p,48)}<div class="ptxt"><strong>${name}</strong><span>${(k*100).toFixed(1)}%</span></div></div><div class="ast">${t("ast")}: ${hm(dkc.down)} ${lang==="el"?"έως":"to"} ${hm(dkc.up)}</div><div class="chips">${types.map(chip).join("")}</div></button>`}
- cDays.innerHTML=h;
+  h+=`<button class="day${isToday?" today":""}${d===csel?" sel":""}" data-d="${d}"><div class="dtop"><b>${d}</b>${isToday?`<em>${t("cal_today")}</em>`:""}</div><div class="drow">${moonSVG(p,48)}<div class="ptxt"><strong>${name}</strong><span>${(k*100).toFixed(1).replace(/\..*/,"<i>$&</i>")}%</span></div></div><div class="ast">${t("ast")}: ${hm(dkc.down)} ${lang==="el"?"έως":"to"} ${hm(dkc.up)}</div><div class="chips">${types.map(chip).join("")}</div></button>`}
+ cDays.innerHTML=h;cEvents.innerHTML=list;
+ cEvents.querySelectorAll("button").forEach(b=>b.onclick=e=>{e.stopPropagation();cDays.querySelector(`[data-d="${b.dataset.d}"]`).click()});
  cDays.querySelectorAll(".day[data-d]").forEach(b=>b.onclick=()=>{csel=+b.dataset.d;cDays.querySelectorAll(".day").forEach(x=>x.classList.toggle("sel",x===b));openDay(b)});
 }
 /* ===== DAY POPUP: a compact card next to the day you pressed (centered on small screens) ===== */
@@ -550,7 +636,7 @@ function openDay(a){
  const lon=((moonPos(jd(t0+12*36e5)).l/RAD)%360+360)%360,zi=Math.floor(lon/30),zd=Math.floor(lon%30);
  const to=lang==="el"?"έως":"to",mer=cross(moonSinH,0,t0,t0+DAY).up;
  const tile=(ic,lab,val,cls="")=>`<div class="tile ${cls}"><i>${ic}</i><div><small>${lab}</small><b>${val}</b></div></div>`;
- mBody.innerHTML=`<div class="mhead">${moonSVG(p,60)}<div><h3>${new Date(cy,cm,d).toLocaleDateString(locale(),{weekday:"short",day:"numeric",month:"long",year:"numeric"})}</h3>
+ mBody.innerHTML=`<div class="mhead">${moonSVG(p,60)}<div><h3 id="mTitle">${new Date(cy,cm,d).toLocaleDateString(locale(),{weekday:"short",day:"numeric",month:"long",year:"numeric"})}</h3>
  <div class="mph">${PH[lang][Math.round(p*8)%8]}, ${(k*100).toFixed(1)}% ${t("illum")}</div><div class="msub">${t("ast")}: ${hm(dk.down)} ${to} ${hm(dk.up)}</div></div></div>
  ${pe?`<div class="pev">${PH[lang][pe.q*2]} ${t("at")} ${hm(pe.t)}</div>`:""}
  <div class="tiles">${tile(ZG[zi],t("zodiac"),ZOD[lang][zi]+" "+zd+"°")}${tile("◐",t("age"),(p*29.53).toFixed(1)+" "+t("days"))}
@@ -559,13 +645,18 @@ function openDay(a){
  ${tile("↥",t("merid"),hm(mer),"wide")}
  ${tile("★",t("dark_from"),hm(dk.down))}${tile("☼",t("dark_to"),hm(dk.up))}
  ${tile("✦",t("events"),ev.length?ev.map(v=>`<span class="evr">${chip(v.t)} ${v.n}</span>`).join("<br>"):t("no_event"),"wide")}</div>`;
- dayModal.classList.add("on");placeBox(a)}
+ const fresh=!dayModal.classList.contains("on");dayModal.classList.add("on");placeBox(a);if(fresh)focusOn(mBox);cover(dayModal.classList.contains("dim"))}
 function placeBox(a){const dim=innerWidth<820||!a;dayModal.classList.toggle("dim",dim);
- if(dim){mBox.style.left=mBox.style.top="";return}
+ if(dim){mBox.style.left=mBox.style.top=mBox.style.transformOrigin="";return}
  const r=a.getBoundingClientRect(),w=mBox.offsetWidth,h=mBox.offsetHeight;let x=r.right+12;if(x+w>innerWidth-10)x=r.left-w-12;if(x<10)x=Math.max(10,(innerWidth-w)/2);
- mBox.style.left=x+"px";mBox.style.top=Math.max(10,Math.min(r.top-6,innerHeight-h-10))+"px"}
-function stepDay(n){const x=new Date(cy,cm,csel+n);cy=x.getFullYear();cm=x.getMonth();csel=x.getDate();renderCal();openDay(cDays.querySelector(`[data-d="${csel}"]`))}
-const closeDay=()=>dayModal.classList.remove("on");
+ const y=Math.max(10,Math.min(r.top-6,innerHeight-h-10));
+ mBox.style.left=x+"px";mBox.style.top=y+"px";mBox.style.transformOrigin=`${x>r.left?0:w}px ${r.top+r.height/2-y}px`} /* it grows out of its day */
+/* to another day: the card travels there and its content comes from the side of that day */
+function stepDay(n){const old=mBox.getBoundingClientRect(),x=new Date(cy,cm,csel+n);cy=x.getFullYear();cm=x.getMonth();csel=x.getDate();renderCal();openDay(cDays.querySelector(`[data-d="${csel}"]`));
+ mBox.getAnimations().forEach(a=>a.cancel());const r=mBox.getBoundingClientRect();if(!dayModal.classList.contains("dim"))glide(mBox,old.left-r.left,old.top-r.top,260);glide(mBody,n*16,0,220,true)}
+/* closing gives the keyboard back to the day it belongs to */
+function closeDay(){if(!dayModal.classList.contains("on"))return;const back=mBox.contains(document.activeElement);dayModal.classList.remove("on");cover(false);
+ if(back)cDays.querySelector(`[data-d="${csel}"]`)?.focus({preventScroll:true})}
 mClose.onclick=closeDay;mPrev.onclick=()=>stepDay(-1);mNext.onclick=()=>stepDay(1);
 document.addEventListener("click",e=>{if(dayModal.classList.contains("on")&&!mBox.contains(e.target)&&!e.target.closest(".day"))closeDay()});
 addEventListener("scroll",()=>{if(dayModal.classList.contains("on")&&!dayModal.classList.contains("dim"))closeDay()},{passive:true});
@@ -592,7 +683,7 @@ sites.addEventListener("click",e=>{const a=e.target.closest("[data-skylive]");if
  for(const[k,v]of[["latitude",LAT.toFixed(3)],["longitude",LNG.toFixed(3)],["location",LOCNAME],["goto","/"]]){const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;f.appendChild(i)}
  document.body.appendChild(f);f.submit();f.remove()});
 function renderWx(){
- cWx.innerHTML=wx.map((w,i)=>{const good=w.c<25,fair=w.c<60,col=good?"#5fd38d":fair?"#ffb36b":"#ff5470";
+ cWx.innerHTML=wxErr?failBox("wx_err","loadWx"):wx.map((w,i)=>{const good=w.c<25,fair=w.c<60,col=good?"var(--good)":fair?"var(--fair)":"var(--poor)";
   return `<div class="wxc"><div class="wxh"><b>${new Date(w.k+"T12:00").toLocaleDateString(locale(),{weekday:"short",day:"numeric",month:"short"})}</b><span class="chip" style="--c:${col}">${t(good?"r_good":fair?"r_fair":"r_poor")}</span></div>
   <div class="bar2"><i style="width:${w.c}%;background:${col}"></i></div>
   <div class="row"><span>${t("dark_win")}</span><b>${hm(w.ds)} ${lang==="el"?"έως":"to"} ${hm(w.de)}</b></div>
@@ -600,20 +691,24 @@ function renderWx(){
   <div class="row"><span>${t("see_est")}</span><b>${w.e?`${w.e}/5`:"–"}</b></div>
   <div class="row"><span>${t("wind")}</span><b>${w.w} km/h</b></div><div class="row"><span>${t("gusts")}</span><b>${w.g} km/h</b></div>
   <div class="row"><span>${t("temp")}</span><b>${w.t}°C, ${w.r}%</b></div></div>`}).join("")}
-cPrev.onclick=()=>{cm--;if(cm<0){cm=11;cy--}csel=1;renderCal()};
-cNext.onclick=()=>{cm++;if(cm>11){cm=0;cy++}csel=1;renderCal()};
-cToday.onclick=()=>{cy=now0.getFullYear();cm=now0.getMonth();csel=now0.getDate();renderCal()};
+/* the months lie side by side in time: the next one comes from the right, the previous one from the left */
+const monthIn=k=>[cDays,cEvents,cTitle].forEach(e=>glide(e,k*28,0,280,true));
+cPrev.onclick=()=>{cm--;if(cm<0){cm=11;cy--}csel=1;renderCal();monthIn(-1)};
+cNext.onclick=()=>{cm++;if(cm>11){cm=0;cy++}csel=1;renderCal();monthIn(1)};
+cToday.onclick=()=>{const k=Math.sign((now0.getFullYear()-cy)*12+now0.getMonth()-cm);cy=now0.getFullYear();cm=now0.getMonth();csel=now0.getDate();renderCal();if(k)monthIn(k)};
 
 /* ===== TONIGHT (home page): sky colour follows the real Sun height from sunset to sunrise ===== */
+let introT=0;
 function renderTonight(){
  const now=Date.now(),key=ts=>new Date(ts).toLocaleDateString("sv-SE",{timeZone:TZ});
  const at=back=>{const [y,m,d]=key(now).split("-").map(Number),t0=dayStart(y,m-1,d-back);return{t0,sun:cross(sunAlt,-.833,t0+12*36e5,t0+36*36e5)}};
+ introT+=+tonight.querySelector(".tn-band")?.getAnimations()[0]?.currentTime||0;tonight.style.setProperty("--t",Math.round(introT)+"ms");
  let n=at(1);if(!n.sun.up||now>n.sun.up)n=at(0); /* before sunrise we are still in last night */
  const {t0,sun}=n,noon=t0+12*36e5,e=elong(t0+DAY),p=e/(2*Math.PI),w=wx.find(x=>x.k===key(noon));
- const dot=v=>v>=4?"#5fd38d":v===3?"#ffb36b":"#ff5470";calcCd();
- const head=`<div class="tn-head"><div><h2>${t("tonight")}</h2><div class="tn-where">${esc(LOCNAME)}, ${new Date(noon).toLocaleDateString(locale(),{timeZone:TZ,weekday:"long",day:"numeric",month:"long"})}</div></div>
+ const dot=v=>v>=4?"var(--good)":v===3?"var(--fair)":"var(--poor)";calcCd();
+ const head=`<div class="tn-head"><div><h2>${t("tonight")}</h2><div class="tn-where">${esc(place())}, ${new Date(noon).toLocaleDateString(locale(),{timeZone:TZ,weekday:"long",day:"numeric",month:"long"})}</div></div>
   <div class="tn-cd" id="tnCd"><small></small><b></b></div>
-  <div class="tn-chips">${w?`<span class="chip" style="--c:${w.c<25?"#5fd38d":w.c<60?"#ffb36b":"#ff5470"}">${t(w.c<25?"r_good":w.c<60?"r_fair":"r_poor")}, ${t("cloud")} ${w.c}%</span>`:""}
+  <div class="tn-chips">${w?`<span class="chip" style="--c:${w.c<25?"var(--good)":w.c<60?"var(--fair)":"var(--poor)"}">${t(w.c<25?"r_good":w.c<60?"r_fair":"r_poor")}, ${t("cloud")} ${w.c}%</span>`:""}
   ${w&&w.e?`<span class="chip" style="--c:${dot(w.e)}">${t("seeing")} (${t("est")}): ${w.e}/5</span>`:""}</div>
   <div class="tn-moon">${moonSVG(p,52)}<div><b>${PH[lang][Math.round(p*8)%8]}</b><span>${((1-Math.cos(e))*50).toFixed(1)}% ${t("illum")}</span></div></div></div>`;
  if(!sun.down||!sun.up){tonight.innerHTML=head;tickCd();return}
@@ -629,7 +724,7 @@ function renderTonight(){
  tonight.innerHTML=head+`<div class="tn-sky" aria-hidden="true"><div class="tn-band" style="background:linear-gradient(90deg,${grad})"></div><div class="tn-up">${up.map(u=>`<i style="left:${pc(u[0])}%;width:${pc(u[1])-pc(u[0])}%"></i>`).join("")}${ml}</div>${now>a&&now<b?`<div class="tn-now" style="left:${pc(now)}%"></div>`:""}</div>
   <div class="tn-times">${cell("sunset",sun.down)}${cell("dark_from",dk.down)}${cell("dark_to",dk.up)}${cell("sunrise",sun.up)}</div>
   <div class="tn-foot"><span><i class="tn-key"></i>${t("moon_up")}</span></div>`;tickCd()}
-setInterval(renderTonight,6e4);setTimeout(()=>tonight.classList.remove("intro"),3000);
+setInterval(renderTonight,6e4);setTimeout(()=>tonight.classList.remove("intro"),5000);
 
 /* ===== COUNTDOWN: live time until astronomical darkness starts (the Sun 18° below the horizon), or until it ends ===== */
 let cd={s:"none",at:0};
@@ -643,7 +738,7 @@ function tickCd(){
 setInterval(tickCd,1000);
 
 /* ===== OBSERVING WEATHER (Open-Meteo): only the hours between "darkness starts" and "darkness ends" of each night ===== */
-let wxToken=0;
+let wxToken=0,wxErr=false;
 /* Seeing estimate for one hour, 1 to 5 (5 is best), for any place: a fast jet stream, wind shear between the low, middle and high
    atmosphere (850, 500 and 250 hPa) and strong ground wind all make the stars twinkle more. Used for every place, Rhodes too */
 function seeHr(H,j){
@@ -653,31 +748,33 @@ function seeHr(H,j){
  const jet=Math.max(v[2][0],x[0],x[1]),sh=d(a,b)+d(b,c),sf=x[2];
  return 5-(jet<100?0:jet<150?.5:jet<200?1:jet<250?1.5:2)-(sh<100?0:sh<150?.5:1)-(sf<15?0:sf<25?.5:1)}
 function loadWx(){
- const tok=++wxToken;
+ const tok=++wxToken;if(wxErr){wxErr=false;renderWx()}
  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LNG}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,wind_speed_850hPa,wind_direction_850hPa,wind_speed_500hPa,wind_direction_500hPa,wind_speed_300hPa,wind_speed_250hPa,wind_direction_250hPa,wind_speed_200hPa&wind_speed_unit=kmh&timeformat=unixtime&timezone=GMT&forecast_days=8`).then(r=>r.json()).then(om=>{
-  if(tok!==wxToken||!om.hourly)return;
+  if(tok!==wxToken)return;if(!om.hourly)throw om;
   const H=om.hourly,td=new Date().toLocaleDateString("sv-SE",{timeZone:TZ}).split("-").map(Number);wx=[];
   for(let i=0;i<7;i++){
    const D=new Date(Date.UTC(td[0],td[1]-1,td[2]+i)),Y=D.getUTCFullYear(),M=D.getUTCMonth(),Dd=D.getUTCDate(),t0=dayStart(Y,M,Dd),dk=cross(sunAlt,-18,t0+12*36e5,t0+36*36e5);
    const a=dk.down||t0+21*36e5,b=dk.up||t0+27*36e5,o={n:0,c:0,l:0,m:0,h:0,t:0,r:0,w:0,g:0,s:0,sn:0};
    H.time.forEach((u,j)=>{const ts=u*1000;if(ts>=a-18e5&&ts<=b+18e5){o.n++;o.c+=H.cloud_cover[j];o.l+=H.cloud_cover_low[j];o.m+=H.cloud_cover_mid[j];o.h+=H.cloud_cover_high[j];o.t+=H.temperature_2m[j];o.r+=H.relative_humidity_2m[j];o.w+=H.wind_speed_10m[j];o.g=Math.max(o.g,H.wind_gusts_10m[j]);const e=seeHr(H,j);if(e!=null){o.s+=e;o.sn++}}});
    if(o.n){const r=v=>Math.round(v/o.n);wx.push({k:`${Y}-${String(M+1).padStart(2,"0")}-${String(Dd).padStart(2,"0")}`,ds:a,de:b,c:r(o.c),l:r(o.l),m:r(o.m),h:r(o.h),t:r(o.t),r:r(o.r),w:r(o.w),g:Math.round(o.g),e:o.sn?Math.round(o.s/o.sn):null})}}
-  renderWx();renderTonight()}).catch(()=>{})}
+  renderWx();renderTonight()}).catch(()=>{if(tok===wxToken){wxErr=true;renderWx()}})}
 
 /* ===== LOCATION: default Rhodes, change with search or GPS (saved in the browser) ===== */
 const DEF={name:"Rhodes, Greece",lat:36.43,lng:28.22,tz:"Europe/Athens"};
 function setLoc(o){LAT=o.lat;LNG=o.lng;TZ=o.tz;LOCNAME=o.name;try{localStorage.setItem("loc",JSON.stringify(o))}catch(e){}
- locName.textContent=LOCNAME;refreshStellarium();wx=[];renderWx();renderCal();renderTonight();loadWx();renderLinks();renderGallery()}
+ locName.textContent=place();refreshStellarium();wx=[];renderWx();renderCal();renderTonight();loadWx();renderLinks();renderGallery()}
+/* the home place is written in the language of the page; other places keep the name the search gave */
+function place(){return LOCNAME===DEF.name?t("loc_reset"):LOCNAME}
 /* Live city search: results appear while you type, press one to choose it */
 let locTimer=0,locItems=[],locSel=-1,locReq=0;
 const locClose=()=>{locDd.hidden=true;locSel=-1};
-function locShow(L){locItems=L;locSel=-1;
- if(!L.length){locDd.innerHTML=`<div class="locnone">${t("loc_none")}</div>`;locDd.hidden=false;return}
- locDd.innerHTML=L.map((x,i)=>`<button type="button" data-r="${i}"><b>${x.name}</b> <span>${[x.admin1,x.country].filter(Boolean).join(", ")}</span></button>`).join("");locDd.hidden=false;
- locDd.querySelectorAll("button").forEach(b=>b.onmousedown=e=>{e.preventDefault();locPick(+b.dataset.r)})}
+function locShow(L,none="loc_none"){locItems=L;locSel=-1;
+ if(!L.length){locDd.innerHTML=`<div class="locnone">${t(none)}</div>`;locDd.hidden=false;return}
+ locDd.innerHTML=L.map((x,i)=>`<button type="button" data-r="${i}"><b>${esc(x.name)}</b> <span>${esc([x.admin1,x.country].filter(Boolean).join(", "))}</span></button>`).join("");locDd.hidden=false;
+ locDd.querySelectorAll("button").forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>locPick(+b.dataset.r)})}
 function locPick(i){const x=locItems[i];if(!x)return;locClose();locIn.value="";locMsg.textContent="";setLoc({name:x.name+(x.country?", "+x.country:""),lat:x.latitude,lng:x.longitude,tz:x.timezone})}
 function locQuery(){const q=locIn.value.trim(),my=++locReq;if(q.length<2){locClose();return}
- fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=${lang}`).then(r=>r.json()).then(r=>{if(my===locReq)locShow(r.results||[])}).catch(()=>{if(my===locReq)locShow([])})}
+ fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=${lang}`).then(r=>r.json()).then(r=>{if(my===locReq)locShow(r.results||[])}).catch(()=>{if(my===locReq)locShow([],"loc_err")})}
 locIn.oninput=()=>{clearTimeout(locTimer);locTimer=setTimeout(locQuery,250)};
 locIn.onfocus=()=>{if(locIn.value.trim().length>=2&&locItems.length)locDd.hidden=false};
 locIn.onkeydown=e=>{const b=[...locDd.querySelectorAll("button")];
@@ -694,16 +791,18 @@ locGeo.onclick=()=>{locMsg.textContent="";
   err=>{locMsg.textContent=t(err.code===1?"geo_denied":err.code===3?"geo_timeout":"geo_fail")},{enableHighAccuracy:false,timeout:15000,maximumAge:300000})};
 locReset.onclick=()=>{locMsg.textContent="";setLoc(DEF)};
 try{const o=JSON.parse(localStorage.getItem("loc"));if(o&&o.lat){LAT=o.lat;LNG=o.lng;TZ=o.tz;LOCNAME=o.name;}}catch(e){}
-locName.textContent=LOCNAME;loadWx();
+locName.textContent=place();loadWx();
 
 /* ===== THEME (dark default) ===== */
 function setTheme(m){document.documentElement.dataset.theme=m;theme.textContent=m==="light"?"☾":"☀";try{localStorage.setItem("theme",m)}catch(e){}}
-theme.onclick=()=>setTheme(document.documentElement.dataset.theme==="light"?"dark":"light");
+/* both screens change with a short cross fade, easier on eyes that are used to the dark. Without browser support they change at once */
+const soft=f=>{if(!document.startViewTransition)return f();const v=document.startViewTransition(f);v.ready.catch(()=>{});v.finished.catch(()=>{})};
+theme.onclick=()=>soft(()=>setTheme(document.documentElement.dataset.theme==="light"?"dark":"light"));
 setTheme((()=>{try{return localStorage.getItem("theme")}catch(e){}})()||"dark");
 
 /* ===== NIGHT VISION (saved in the browser) ===== */
-function setNight(on){document.documentElement.classList.toggle("red",on);night.setAttribute("aria-pressed",on);try{localStorage.setItem("night",on?"1":"")}catch(e){}}
-night.onclick=()=>setNight(!document.documentElement.classList.contains("red"));
+function setNight(on){document.documentElement.classList.toggle("red",on);night.setAttribute("aria-pressed",on);theme.disabled=on;try{localStorage.setItem("night",on?"1":"")}catch(e){}}
+night.onclick=()=>soft(()=>setNight(!document.documentElement.classList.contains("red")));
 setNight((()=>{try{return !!localStorage.getItem("night")}catch(e){return false}})());
 
 /* ===== The menu highlights the current section ===== */
@@ -725,7 +824,7 @@ new ResizeObserver(()=>{if(lock&&Math.abs(topOf(lock)-scrollY)>1)scrollTo({top:t
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
  const id=a.getAttribute("href").slice(1);if(!document.getElementById(id))return;e.preventDefault();
  if(id==="stellarium")refreshStellarium();
- goTo(id);history.replaceState(null,"","#"+id)}));
+ goTo(id);focusOn(document.getElementById(id));history.replaceState(null,"","#"+id)}));
 /* Stellarium always opens with the current date and time (live) for the chosen location */
 function stelUrl(){return `https://stellarium.com/sky/?lat=${LAT}&lng=${LNG}&elev=20&date=${new Date().toISOString().slice(0,19)}Z`}
 function refreshStellarium(){stelFrame.src=stelUrl();stelOpen.href=stelUrl()}
@@ -734,7 +833,7 @@ refreshStellarium();
 /* ===== SCROLL REVEAL: each block of a section rises into place the first time it reaches the screen.
    Blocks that arrive together follow each other by a short delay. Nothing moves with reduced motion. ===== */
 if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
- const rv=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{e.target.style.transitionDelay=Math.min(i,6)*90+"ms";e.target.classList.add("in");rv.unobserve(e.target)}),{rootMargin:"0px 0px -6% 0px"});
+ const rv=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{e.target.style.transitionDelay=Math.min(i,3)*60+"ms";e.target.classList.add("in");rv.unobserve(e.target)}),{rootMargin:"0px 0px -6% 0px"});
  document.querySelectorAll("section:not(#home)>*").forEach(el=>{el.classList.add("rv");rv.observe(el)});
 }
 

@@ -46,7 +46,7 @@ function size(){
  return true}
 
 function drawStars(T){
- const sc=still?0:scrollY;
+ const sc=still?0:sy;
  for(const st of stars){
   const k=DEPTH[st.l];
   let x=st.x*W-px*SHIFT*k+T*k*.8,y=st.y*H-py*SHIFT*k-sc*.05*k;   // mouse, a slow westward drift, and the scroll
@@ -56,9 +56,12 @@ function drawStars(T){
   if(st.big){c.globalAlpha=a*.45;c.drawImage(spike,x-st.s*1.6,y-st.s*1.6,st.s*3.2,st.s*3.2)}}
  c.globalAlpha=1}
 
+/* measuring the page is slow, so it happens only after the size really changed */
+let resized=true,sy=scrollY;
+addEventListener("scroll",()=>sy=scrollY,{passive:true});
 function frame(now){
  requestAnimationFrame(frame);
- const dt=Math.min(.05,(now-last)/1000);last=now;size();
+ const dt=Math.min(.05,(now-last)/1000);last=now;if(resized){resized=false;size()}
  px+=(mx-px)*.05;py+=(my-py)*.05;        // the stars follow the mouse softly, never jump
  c.clearRect(0,0,W,H);drawStars(now/1000);
  if((wait-=dt)<=0){spawn();wait=GAP[0]+Math.random()*(GAP[1]-GAP[0])}
@@ -74,5 +77,6 @@ function frame(now){
 if(still){const paint=()=>{if(size()){c.clearRect(0,0,W,H);drawStars(0)}};paint();addEventListener("resize",paint);return}
 addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
 document.documentElement.addEventListener("mouseleave",()=>{mx=my=0});
+new ResizeObserver(()=>resized=true).observe(cv);
 requestAnimationFrame(frame);
 })();

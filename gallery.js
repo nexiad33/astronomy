@@ -194,6 +194,8 @@ const GT={
  en:{v_wall:"Mosaic",v_show:"Exhibit",g_play:"Slideshow (space)",g_pause:"Pause (space)",v_map:"Where in the sky",g_con:"Constellation",g_dist:"Distance",g_ly:"light years",g_million:"million",g_tonight:"Its height tonight from {p}",g_peak:"Highest in the dark: {a}° at {t}",g_low:"Too low to photograph during tonight's darkness",g_best:"Best time of year: {m}",g_open:"Open full screen",g_hint:"Scroll or pinch to zoom, drag to move",g_map:"Each photo sits where its object is in the real sky. Press one to see it.",g_now:"Above your horizon now",g_mw:"Milky Way",g_dark:"Dark hours",g_cmp:"Before and after",g_raw:"Raw",g_fin:"Processed",g_drag:"Move the line to compare the raw frame with the processed photo",g_shot:"Photographed: {d}",g_size:"Diameter",g_sun:"Distance from the Sun",g_earth:"Distance from Earth",g_year:"A year lasts",g_moons:"Moons",g_temp:"Temperature",g_orbit:"Orbit takes",g_found:"Discovered",g_peri:"Closest to the Sun",g_where:"Where"},
  el:{v_wall:"Ψηφιδωτό",v_show:"Έκθεση",g_play:"Αυτόματη προβολή (space)",g_pause:"Παύση (space)",v_map:"Πού στον ουρανό",g_con:"Αστερισμός",g_dist:"Απόσταση",g_ly:"έτη φωτός",g_million:"εκατ.",g_tonight:"Το ύψος του απόψε από: {p}",g_peak:"Μέγιστο ύψος στο σκοτάδι: {a}° στις {t}",g_low:"Πολύ χαμηλά για φωτογράφιση στο αποψινό σκοτάδι",g_best:"Καλύτερη εποχή: {m}",g_open:"Άνοιγμα σε πλήρη οθόνη",g_hint:"Κύλισε ή τσίμπησε για μεγέθυνση, σύρε για μετακίνηση",g_map:"Κάθε φωτογραφία βρίσκεται εκεί που είναι το αντικείμενο στον πραγματικό ουρανό. Πάτησε μία για να τη δεις.",g_now:"Πάνω από τον ορίζοντά σου τώρα",g_mw:"Γαλαξίας",g_dark:"Ώρες σκότους",g_cmp:"Πριν και μετά",g_raw:"Ακατέργαστη",g_fin:"Επεξεργασμένη",g_drag:"Μετακίνησε τη γραμμή για να συγκρίνεις την ακατέργαστη λήψη με την τελική φωτογραφία",g_shot:"Φωτογράφιση: {d}",g_size:"Διάμετρος",g_sun:"Απόσταση από τον Ήλιο",g_earth:"Απόσταση από τη Γη",g_year:"Διάρκεια έτους",g_moons:"Δορυφόροι",g_temp:"Θερμοκρασία",g_orbit:"Περίοδος περιφοράς",g_found:"Ανακάλυψη",g_peri:"Πλησιέστερα στον Ήλιο",g_where:"Θέση"}
 };
+/* Greek names for the album folders; an album that is not here keeps its folder name */
+const ALBUMS={Comets:"Κομήτες","Deep Sky":"Βαθύς Ουρανός",Planets:"Πλανήτες",Stars:"Αστέρια"},albumName=n=>lang==="el"&&ALBUMS[n]||n;
 const gt=(k,v={})=>GT[lang][k].replace(/\{(\w)\}/g,(_,x)=>v[x]);
 
 let gview="wall",gsel="",gl=[],gcmp=false,gsweep=false;   // gcmp: the before and after view is on
@@ -214,8 +216,8 @@ function nightChart(o){
  const a=sun.down,b=sun.up,W=320,H=110,X=ts=>(ts-a)/(b-a)*W,Y=h=>H-Math.max(0,h)/90*H;
  let pts=[],peak=null;
  for(let i=0;i<=96;i++){const ts=a+(b-a)*i/96,h=altAt(o,ts);pts.push(X(ts).toFixed(1)+","+Y(h).toFixed(1));if(dk.down&&dk.up&&ts>=dk.down&&ts<=dk.up&&(!peak||h>peak.h))peak={h,ts}}
- return `<h4>${gt("g_tonight",{p:esc(LOCNAME)})}</h4>
- <svg class="g-chart" viewBox="0 -4 ${W} ${H+8}" role="img" aria-label="${gt("g_tonight",{p:esc(LOCNAME)})}">
+ return `<h4>${gt("g_tonight",{p:esc(place())})}</h4>
+ <svg class="g-chart" viewBox="0 -4 ${W} ${H+8}" role="img" aria-label="${gt("g_tonight",{p:esc(place())})}">
   ${dk.down&&dk.up?`<rect x="${X(dk.down)}" y="0" width="${X(dk.up)-X(dk.down)}" height="${H}" class="dk"/>`:""}
   ${[30,60,90].map(h=>`<line x1="0" x2="${W}" y1="${Y(h)}" y2="${Y(h)}" class="gr"/><text x="3" y="${Y(h)+11}">${h}°</text>`).join("")}
   <line x1="0" x2="${W}" y1="${H}" y2="${H}" class="hz"/><polyline points="${pts.join(" ")}" class="cv"/>
@@ -233,11 +235,11 @@ function exhibit(list){
    :`<button class="g-main" data-open="${i}" aria-label="${GT[lang].g_open}"><img src="${p.large}" alt="${esc(p.title)}"></button>`}
    ${list.length>1?`<span class="g-count">${i+1} / ${list.length}</span>`:""}
    ${p.raw?`<button class="g-tog" data-cmp aria-pressed="${!!cmp}">◐ ${GT[lang].g_cmp}</button>`:""}
-   ${list.length>1?`<button class="g-arrow p" data-step="-1" aria-label="previous">&#8249;</button><button class="g-arrow n" data-step="1" aria-label="next">&#8250;</button>`:""}
+   ${list.length>1?`<button class="g-arrow p" data-step="-1" aria-label="${t("prev")}">&#8249;</button><button class="g-arrow n" data-step="1" aria-label="${t("next")}">&#8250;</button>`:""}
   </div>
   <div class="g-info">
    <h3>${esc(p.title)}</h3>
-   <p class="g-code">${o?o.code+", ":""}${esc(p.album)}</p>
+   <p class="g-code">${o?o.code+", ":""}${esc(albumName(p.album))}</p>
    ${p.note?`<p class="g-light">${p.note[lang]}</p>`:""}
    ${p.date?`<p class="g-note">${gt("g_shot",{d:p.date})}</p>`:""}
    ${o?`<dl><div><dt>${GT[lang].g_con}</dt><dd>${o.con[lang]}</dd></div>${o.ly?`<div><dt>${GT[lang].g_dist}</dt><dd>${far(o.ly)} ${GT[lang].g_ly}</dd></div>`:""}</dl>
@@ -251,45 +253,55 @@ function exhibit(list){
 /* Mosaic: every photo at its own shape, in rows of equal height that fill the width (like a photo wall).
    Each tile grows in proportion to its width/height, so a row always ends exactly at the edge */
 function wall(list){
- return `<div class="g-wall">${list.map((p,i)=>`<button class="g-tile" data-pick="${p.src}" style="--r:${(p.r||1.5).toFixed(3)};--d:${Math.min(i,18)*45}ms" aria-label="${esc(p.title)}">
+ return `<div class="g-wall">${list.map((p,i)=>`<button class="g-tile" data-pick="${p.src}" style="--r:${(p.r||1.5).toFixed(3)};--d:${Math.min(i,10)*30}ms" aria-label="${esc(p.title)}">
   <img loading="lazy" decoding="async" src="${p.thumb}" alt=""${p.r?"":` data-measure`}>
-  <span class="g-cap"><b>${esc(p.title)}</b><small>${[p.obj&&p.obj.code,p.album,p.date].filter(Boolean).map(esc).join(" · ")}</small></span></button>`).join("")}<i class="g-fill"></i></div>`}
+  <span class="g-cap"><b>${esc(p.title)}</b><small>${[p.obj&&p.obj.code,albumName(p.album),p.date].filter(Boolean).map(esc).join(" · ")}</small></span></button>`).join("")}<i class="g-fill"></i></div>`}
 
 let swiped=false;
-function galStep(k){const i=gl.findIndex(p=>p.src===gsel);gsel=gl[(i+k+gl.length)%gl.length].src;renderGallery()}
+function galStep(k){const i=gl.findIndex(p=>p.src===gsel);gsel=gl[(i+k+gl.length)%gl.length].src;renderGallery();const im=document.querySelector(".g-main img");if(im)glide(im,k*36,0,320,true)}
+/* from the mosaic to the exhibit: a copy of the pressed photo flies from its tile to its place on the stage */
+function flyPhoto(src,a){
+ const im=document.querySelector(".g-main img");if(!im||calm())return;
+ const b=im.getBoundingClientRect(),q=a.width/a.height,w=Math.min(b.width,b.height*q),h=w/q,x=b.left+(b.width-w)/2,y=b.top+(b.height-h)/2,c=new Image();
+ c.src=src;c.alt="";c.className="g-fly";c.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;document.body.append(c);im.style.visibility="hidden";im.style.animation="none";
+ c.animate([{transform:`translate(${a.left-x}px,${a.top-y}px) scale(${a.width/w})`},{transform:"none"}],{duration:420,easing:"cubic-bezier(.16,1,.3,1)"}).finished.catch(()=>{}).then(()=>{im.style.visibility="";c.remove()})}
 /* after picking a photo in the mosaic or the map, bring the big photo into view */
-function galTop(){const r=document.getElementById("albums").getBoundingClientRect(),nav=parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav"))||68;
- if(r.top<nav||r.top>innerHeight*.4)scrollTo({top:scrollY+r.top-nav-14,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+function galTop(now){const r=document.getElementById("albums").getBoundingClientRect(),nav=parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav"))||68;
+ if(r.top<nav||r.top>innerHeight*.4)scrollTo({top:scrollY+r.top-nav-14,behavior:now||calm()?"instant":"smooth"})}
 /* arrow keys change the photo while the Exhibit is on screen (and full screen is closed) */
-addEventListener("keydown",e=>{if(gview!=="show"||lightbox.classList.contains("on")||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||document.querySelector(".modal.on"))return;
+addEventListener("keydown",e=>{if(e.defaultPrevented||gview!=="show"||lightbox.classList.contains("on")||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||document.querySelector(".modal.on"))return;
  const k={ArrowLeft:-1,ArrowRight:1}[e.key],r=document.getElementById("photos").getBoundingClientRect();
  if(k&&gl.length>1&&r.top<innerHeight*.6&&r.bottom>innerHeight*.4){e.preventDefault();galStep(k)}});
 
 function renderGallery(){
  const names=Object.keys(gal),A=document.getElementById("albums"),V=document.getElementById("gviews"),P=document.getElementById("photos");
- if(!names.length){A.innerHTML=V.innerHTML="";P.innerHTML=`<p class="sub">${t("gal_empty")}</p>`;return}
+ /* everything below is rebuilt: remember which button has the keyboard and give it back at the end */
+ const had=document.activeElement,key=[A,V,P].some(x=>x.contains(had))&&["data-a","data-v","data-pick","data-step","data-open","data-cmp"].find(k=>had.hasAttribute(k)),val=key&&had.getAttribute(key);
+ if(!names.length){A.innerHTML=V.innerHTML="";P.innerHTML=galState==="fail"?failBox("gal_err","loadGal"):galState?`<p class="sub">${t("gal_empty")}</p>`:"";return}
  if(cur&&!gal[cur])cur="";
  const total=names.reduce((a,n)=>a+gal[n].length,0);
- A.innerHTML=[""].concat(names).map(n=>`<button class="btn ${n===cur?"":"ghost"}" data-a="${esc(n)}" aria-pressed="${n===cur}">${esc(n||t("all"))}<span class="g-n">${n?gal[n].length:total}</span></button>`).join("");
+ A.innerHTML=[""].concat(names).map(n=>`<button class="btn ${n===cur?"":"ghost"}" data-a="${esc(n)}" aria-pressed="${n===cur}">${esc(n?albumName(n):t("all"))}<span class="g-n">${n?gal[n].length:total}</span></button>`).join("");
  V.innerHTML=["wall","show","map"].map(v=>`<button data-v="${v}" aria-pressed="${v===gview}">${GT[lang]["v_"+v]}</button>`).join("");
  const list=(cur?[cur]:names).flatMap(n=>gal[n]).map(photoInfo);gl=list;
+ const was=P.querySelector(".g-strip")?.scrollLeft;
  P.innerHTML=gview==="map"?skyChart(list):gview==="wall"?wall(list):exhibit(list);
  P.querySelectorAll("img[data-measure]").forEach(im=>im.onload=()=>im.parentNode.style.setProperty("--r",(im.naturalWidth/im.naturalHeight).toFixed(3)));
  const wrap=P.querySelector(".g-mapwrap");if(wrap)wireMap(wrap);
  A.querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.a;renderGallery()});
  V.querySelectorAll("button").forEach(b=>b.onclick=()=>{gview=b.dataset.v;renderGallery()});
- P.querySelectorAll("[data-pick]").forEach(b=>{const go=()=>{const jump=gview!=="show";gsel=b.dataset.pick;gview="show";renderGallery();if(jump)galTop()};b.onclick=go;b.onkeydown=e=>{if(b.tagName!=="BUTTON"&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go()}}});
+ P.querySelectorAll("[data-pick]").forEach(b=>{const go=()=>{const jump=gview!=="show",tile=gview==="wall"&&b.querySelector("img"),from=tile&&b.getBoundingClientRect();gsel=b.dataset.pick;gview="show";renderGallery();if(jump){P.querySelector("[data-open]").focus({preventScroll:true});galTop(tile);if(tile)flyPhoto(tile.src,from)}};b.onclick=go;b.onkeydown=e=>{if(b.tagName!=="BUTTON"&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go()}}});
  P.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>galStep(+b.dataset.step));
  P.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{if(swiped){swiped=false;return}openLb(+b.dataset.open)});
  /* the active thumbnail sits in the middle of the strip; the photos next to it load in the background */
  const strip=P.querySelector(".g-strip"),on=strip&&strip.querySelector(".on");
- if(on)strip.scrollLeft=on.offsetLeft-(strip.clientWidth-on.offsetWidth)/2;
+ if(on){if(was!=null)strip.scrollLeft=was;strip.scrollTo({left:on.offsetLeft-(strip.clientWidth-on.offsetWidth)/2,behavior:was==null||calm()?"instant":"smooth"})}
  if(gview==="show"&&list.length>1){const i=list.findIndex(p=>p.src===gsel);[1,-1].forEach(k=>{new Image().src=list[(i+k+list.length)%list.length].large})}
  /* swipe the big photo on a phone to change it */
  const st=P.querySelector(".g-main");
  if(st){let x0=null;st.onpointerdown=e=>{x0=e.pointerType==="mouse"?null:e.clientX};st.onpointerup=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50){swiped=true;setTimeout(()=>swiped=false,400);galStep(dx<0?1:-1)}}}
  P.querySelectorAll("[data-cmp]").forEach(b=>b.onclick=()=>{gcmp=!gcmp;gsweep=gcmp;renderGallery()});
  const cmp=P.querySelector(".g-cmp");if(cmp)wireCompare(cmp,gsweep);gsweep=false;
+ if(key)([...document.querySelectorAll(`#gallery [${key}]`)].find(b=>b.getAttribute(key)===val)||P.querySelector("[data-open]"))?.focus({preventScroll:true});
 }
 
 /* ===== BEFORE AND AFTER slider: drag anywhere on the photo, or focus the round knob and use the arrow keys.
@@ -319,8 +331,9 @@ function zoomAt(nz,cx,cy){nz=Math.min(8,Math.max(1,nz));if(nz>1){if(play)setPlay
 function openLb(n,auto){if(!gl.length)return;gi=(n+gl.length)%gl.length;z=1;applyZoom();const p=gl[gi];lbFull=p.large===p.src;
  lbImg.dataset.fresh=1;lbImg.src=p.large;lbImg.alt=p.title;new Image().src=gl[(gi+1)%gl.length].large;
  if(play){if(!auto)setPlay(true);else lbBarGo()}else setPlay(false);
- lbCount.textContent=p.title+"  "+(gi+1)+" / "+gl.length+". "+GT[lang].g_hint;lightbox.classList.add("on")}
-const closeLb=()=>{setPlay(false);lightbox.classList.remove("on")};
+ lbCount.textContent=p.title+"  "+(gi+1)+" / "+gl.length+". "+GT[lang].g_hint;if(!lightbox.classList.contains("on")){lbFrom=document.activeElement;lightbox.classList.add("on");focusOn(lightbox);cover(true)}}
+let lbFrom;   // the button that opened the viewer gets the keyboard back
+const closeLb=()=>{setPlay(false);lightbox.classList.remove("on");cover(false);lbFrom?.focus({preventScroll:true})};
 lbPrev.onclick=e=>{e.stopPropagation();openLb(gi-1)};lbNext.onclick=e=>{e.stopPropagation();openLb(gi+1)};lbClose.onclick=closeLb;
 lightbox.onclick=e=>{if(e.target===lightbox)closeLb()};
 lightbox.addEventListener("wheel",e=>{e.preventDefault();zoomAt(z*(e.deltaY<0?1.2:1/1.2),e.clientX,e.clientY)},{passive:false});
@@ -331,4 +344,4 @@ lbImg.ondblclick=e=>zoomAt(z>1?1:3,e.clientX,e.clientY);lbImg.draggable=false;
   if(touches.size===2){const [a,b]=[...touches.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(dist)zoomAt(z*d/dist,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2);dist=d;start=null}
   else if(z>1){zx+=e.clientX-old.clientX;zy+=e.clientY-old.clientY;applyZoom()}};
  lbImg.onpointerup=lbImg.onpointercancel=e=>{touches.delete(e.pointerId);dist=0;if(z===1&&start!==null&&e.pointerType==="touch"){const dx=e.clientX-start;if(Math.abs(dx)>50)openLb(gi+(dx<0?1:-1))}}}
-addEventListener("keydown",e=>{if(!lightbox.classList.contains("on"))return;if(e.key==="ArrowLeft")openLb(gi-1);if(e.key==="ArrowRight")openLb(gi+1);if(e.key==="Escape")closeLb();if(e.key===" "){e.preventDefault();setPlay(!play)}if(e.key==="+"||e.key==="=")zoomAt(z*1.4,innerWidth/2,innerHeight/2);if(e.key==="-")zoomAt(z/1.4,innerWidth/2,innerHeight/2)});
+addEventListener("keydown",e=>{if(!lightbox.classList.contains("on"))return;if(e.key==="ArrowLeft")openLb(gi-1);if(e.key==="ArrowRight")openLb(gi+1);if(e.key==="Escape")closeLb();if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();setPlay(!play)}if(e.key==="+"||e.key==="=")zoomAt(z*1.4,innerWidth/2,innerHeight/2);if(e.key==="-")zoomAt(z/1.4,innerWidth/2,innerHeight/2)});
