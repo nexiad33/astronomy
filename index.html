@@ -6,8 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nexiad Astro</title>
 <meta name="description" content="Observing the night sky from Rhodes, Greece.">
-<link rel="preload" as="image" type="image/webp" href="background-phone.webp" media="(max-aspect-ratio:2/3) and (max-width:820px)">
-<link rel="preload" as="image" type="image/webp" href="background-1920.webp" media="(max-width:1920px) and (min-width:820.1px), (max-width:1920px) and (min-aspect-ratio:2001/3000)">
+<link rel="preload" as="image" type="image/webp" href="sky-phone.webp" media="(max-aspect-ratio:3/5) and (max-width:820px)">
+<link rel="preload" as="image" type="image/webp" href="sky-1920.webp" media="(max-width:1920px) and (min-width:820.1px), (max-width:1920px) and (min-aspect-ratio:601/1000)">
+<link rel="preload" as="image" type="image/webp" href="land-phone.webp" media="(max-aspect-ratio:3/5) and (max-width:820px)">
+<link rel="preload" as="image" type="image/webp" href="land-1920.webp" media="(max-width:1920px) and (min-width:820.1px), (max-width:1920px) and (min-aspect-ratio:601/1000)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap">
 <style>
@@ -42,12 +44,25 @@ b,strong{font-weight:600}small{font-size:var(--t-s)}
 /* night vision always uses the dark theme, so every light rule says :not(.red). The theme button rests meanwhile */
 #theme:disabled{opacity:.4;cursor:default;border-color:var(--line)}
 .red :fullscreen{filter:grayscale(1) brightness(.6) sepia(1) hue-rotate(-50deg) saturate(6)}
-/* Background photo, in three sizes: background.jpg (2560px, very wide screens), background-1920.webp (the same picture, smaller)
-   and background-phone.webp (1080 x 1620, the middle part). To change it replace all three (also update the photo credit in the footer). Shooting stars are drawn on top by sky.js */
-#neb{position:fixed;inset:0;z-index:-3;background:linear-gradient(90deg,rgba(5,8,20,.45),transparent 60%),url(background.jpg) center 35%/cover no-repeat}
-@media(max-width:1920px){#neb{background-image:linear-gradient(90deg,rgba(5,8,20,.45),transparent 60%),url(background-1920.webp)}}
-@media(max-aspect-ratio:2/3) and (max-width:820px){#neb{background-image:linear-gradient(90deg,rgba(5,8,20,.45),transparent 60%),url(background-phone.webp)}}
-#neb canvas{display:block;width:100%;height:100%}
+/* TURNING SKY: the background photo in two layers, the sky (sky-*.webp) and the observatories cut out of it (land-*.webp). The sky turns slowly
+   behind them, like a time lapse. Sizes: 2560 (very wide screens), 1920 and phone (1080 x 1620, the middle part). All are made from background.jpg,
+   which the page does not load itself. Another photo needs both layers again, a new photo credit in the footer and its own horizon (the 75% below).
+   The twinkling and shooting stars are drawn between the two layers by sky.js */
+#neb{--ar:1.2494;--iw:max(100vw,calc(100vh*var(--ar)));--ih:calc(var(--iw)/var(--ar));--top:calc((100vh - var(--ih))*.35);position:fixed;inset:0;z-index:-3;overflow:hidden;background:#050814}
+#neb>*{position:absolute}
+#neb div{left:calc((100vw - var(--iw))/2);top:var(--top);width:var(--iw);height:var(--ih);background:url(sky-2560.webp) 0 0/100% 100%}
+#neb .land{background-image:url(land-2560.webp)}
+@media(max-width:1920px){#neb div{background-image:url(sky-1920.webp)}#neb .land{background-image:url(land-1920.webp)}}
+@media(max-aspect-ratio:3/5) and (max-width:820px){#neb{--ar:.6667}#neb div{background-image:url(sky-phone.webp)}#neb .land{background-image:url(land-phone.webp)}}
+#neb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,20,.45),transparent 60%)}
+/* on narrow screens the bright core passes behind the text */
+@media(max-width:56.25em){#neb::after{background:linear-gradient(90deg,rgba(5,8,20,.6) 45%,rgba(5,8,20,.3))}}
+#neb canvas{inset:0;width:100%;height:100%}
+/* both turn around the same point on the horizon and are 1.2 times larger, so no corner is ever empty. It starts in the middle, where the photo is level */
+@media(prefers-reduced-motion:no-preference){#neb .sky,#neb canvas{animation:turn 80s ease-in-out -40s infinite alternate;will-change:transform}}
+#neb .sky{transform-origin:50% 75%}#neb canvas{transform-origin:50vw calc(var(--top) + var(--ih)*.75)}
+@keyframes turn{from{transform:rotate(-7deg) scale(1.2)}to{transform:rotate(7deg) scale(1.2)}}
+[data-theme=light]:not(.red) #neb{opacity:.14}
 [data-theme=light]:not(.red) #neb{opacity:.14}
 /* Screen widths are written in em (16px each), so a visitor with larger text gets the roomier layout sooner */
 /* ===== NAV ===== */
@@ -81,7 +96,7 @@ h2{font-size:clamp(2rem,4.2vw,3rem);letter-spacing:-.015em}
 .hero{margin-block:auto}
 #home .btn.ghost{background:var(--navbg);border-color:var(--muted)}#home .btn.ghost:hover{border-color:var(--accent)}
 #home h1{font-size:clamp(2.8rem,8.5vw,6.6rem);font-weight:400;letter-spacing:.02em;line-height:1;text-shadow:0 4px 40px rgba(0,0,0,.6)}
-#home .lead{font-size:clamp(1.1rem,1.8vw,1.35rem);margin:18px 0 28px;max-width:40ch;min-height:1.6em;text-shadow:0 2px 12px #000}
+#home .lead{font-size:clamp(1.1rem,1.8vw,1.35rem);margin:18px 0 28px;max-width:40ch;min-height:1.6em;text-shadow:0 0 3px var(--bg),0 0 10px var(--bg),0 0 18px var(--bg)}
 [data-theme=light]:not(.red) #home h1,[data-theme=light]:not(.red) #home .lead{text-shadow:none}
 /* Tonight: the real night from sunset to sunrise */
 .tonight{background:var(--navbg);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:22px clamp(16px,2.5vw,30px);min-height:268px}
@@ -340,7 +355,7 @@ footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:va
 </head>
 <body>
 <a class="btn skip" href="#home" data-i="skip"></a>
-<div id="neb"></div>
+<div id="neb"><div class="sky"></div><div class="land"></div></div>
 
 <!-- ===== MENU: edit labels in the I18N block below ===== -->
 <nav>
@@ -451,8 +466,8 @@ footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:va
 
 </main>
 
-<!-- The photo licence (CC BY 4.0) requires this credit: keep it while background.jpg is this observatory photo -->
-<footer><div class="f-by" data-i="footer"></div><div>Background photo: <a href="https://commons.wikimedia.org/wiki/File:Milky_Way_Front_and_Center_(iotw2334a).jpg" target="_blank" rel="noopener">CTIO/NOIRLab/NSF/AURA/T. Slovinský</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, resized</div><div class="f-rights">&copy; <span id="fYear"></span> Nexiad Astro &middot; <span data-i="rights"></span></div></footer>
+<!-- The photo licence (CC BY 4.0) requires this credit: keep it while the background is this observatory photo -->
+<footer><div class="f-by" data-i="footer"></div><div>Background photo: <a href="https://commons.wikimedia.org/wiki/File:Milky_Way_Front_and_Center_(iotw2334a).jpg" target="_blank" rel="noopener">CTIO/NOIRLab/NSF/AURA/T. Slovinský</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, resized and animated</div><div class="f-rights">&copy; <span id="fYear"></span> Nexiad Astro &middot; <span data-i="rights"></span></div></footer>
 <div id="dayModal" class="modal"><div class="mbox" id="mBox" role="dialog" aria-labelledby="mTitle" tabindex="-1"><div class="mctl"><button id="mPrev" data-l="prev">&#8249;</button><button id="mNext" data-l="next">&#8250;</button><button id="mClose" data-l="close_fs">&#10005;</button></div><div id="mBody"></div></div></div>
 <div id="redveil"></div>
 <a href="#home" id="toTop"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></a>

@@ -1,4 +1,4 @@
-/* ===== NIGHT SKY LAYER over the Milky Way photo (the photo itself does not move)
+/* ===== NIGHT SKY LAYER between the Milky Way and the observatories (it turns together with the sky: see TURNING SKY in index.html)
    Twinkling stars in three depths. They shift gently with the mouse and with the scroll, so the sky feels deep.
    Shooting stars cross it from time to time.
    STARS sets how dense the sky is, GAP how often a shooting star appears, SHIFT how far the stars follow the mouse.
@@ -10,7 +10,7 @@ const DEPTH=[.25,.55,1];    // how much each layer moves: far, middle, near
 const SHIFT=24;             // largest mouse shift in pixels, for the nearest layer
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const cv=document.createElement("canvas"),c=cv.getContext("2d");
-document.getElementById("neb").appendChild(cv);
+document.querySelector("#neb .land").before(cv);
 let W=0,H=0,stars=[],list=[],wait=1,last=0,mx=0,my=0,px=0,py=0;
 
 /* star colours as a telescope shows them: blue white, white, warm white, gold */

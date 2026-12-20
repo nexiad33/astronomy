@@ -160,7 +160,7 @@ The mood is calm and full of awe. The sky does the impressing and the interface 
 It must never look like neon sci-fi and never like an old hobby page with busy backgrounds, mixed fonts and link banners.
 
 **Key Characteristics:**
-- One real sky photograph, fixed behind everything.
+- One real sky photograph behind everything. Its sky turns slowly and its observatories stand still.
 - Frosted glass panels with a thin light edge on top.
 - Gold for action and for now, blue for links and for darkness.
 - Literata for titles and stories, Commissioner for everything you operate.
@@ -282,6 +282,7 @@ The photo is always the brightest thing in view. The stage fills its background 
 Slow and settling, as eyes adapt to the dark. Motion shows where something came from or went. Arrivals use cubic-bezier(.2,.65,.2,1) and never bounce.
 
 - **The one authored moment:** night falls once over the Tonight card. The twilight band and the Moon line are drawn from sunset to sunrise (1.1s) and each time appears as the night reaches it. It is complete about 1.5s after the card arrives and it does not restart when the weather comes in.
+- **The turning sky:** the Milky Way turns 14 degrees behind the observatories in 80s and then back, like a time lapse. It is slow enough to ignore while reading. Nothing else in the background may move faster except a shooting star.
 - **Continuity:** a photo flies from its mosaic tile to the exhibit stage (0.42s). Months, days and photos come from the side of their direction (0.22s to 0.32s). The day popup grows out of its day and travels with it.
 - **State:** the light, dark and night vision screens change with a short cross fade (0.22s). Popups open in 0.24s and close in 0.14s.
 - **Feedback:** buttons change colour in 0.15s and press in slightly (0.96).

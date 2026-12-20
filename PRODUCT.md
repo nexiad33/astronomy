@@ -50,7 +50,7 @@ One amateur's own photos and real observing practice in Rhodes, next to free too
 - Real photos in `gallery/`: Comets, Deep Sky, Planets, Stars.
 - Owner's story in the About text in `index.html`, in both languages.
 - Donations page: https://ko-fi.com/nexiad
-- `background.jpg` is not the owner's photo. It is by CTIO/NOIRLab/NSF/AURA/T. Slovinský under CC BY 4.0, so its footer credit must stay while it is used.
+- `background.jpg` (and the `sky-*` and `land-*` layers made from it) is not the owner's photo. It is by CTIO/NOIRLab/NSF/AURA/T. Slovinský under CC BY 4.0, so its footer credit must stay while it is used.
 - Constellation lines and art come from Stellarium and their credit must stay.
 - There are no social channels at the moment. Do not add social links, follower counts, testimonials or press quotes.
 
