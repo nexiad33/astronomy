@@ -1,4 +1,4 @@
-# Fetches the astronomy headlines and the seeing forecast, then commits news.json and seeing.json.
+# Fetches the astronomy headlines, then commits news.json.
 # GitHub's schedule trigger is best effort: events get delayed for hours or dropped completely,
 # so there are five tries between 00:29 and 04:07 UTC (02:29 to 06:07 Greek time in winter).
 # The first try that finds news.json stale does the work, the rest exit after a few seconds.
@@ -36,12 +36,10 @@ jobs:
           EVENT: ${{ github.event_name }}
       - if: steps.check.outputs.done != 'true'
         run: python fetch_news.py
-      - if: ${{ steps.check.outputs.done != 'true' && !cancelled() }}
-        run: python fetch_seeing.py
-      - if: ${{ steps.check.outputs.done != 'true' && !cancelled() }}
+      - if: steps.check.outputs.done != 'true'
         run: |
           git config user.name "news-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add news.json seeing.json
-          git diff --staged --quiet || git commit -m "Daily news and seeing update"
+          git add news.json
+          git diff --staged --quiet || git commit -m "Daily news update"
           git push

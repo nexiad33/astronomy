@@ -32,7 +32,7 @@ One amateur's own photos and real observing practice in Rhodes, next to free too
 ## Capabilities and Constraints
 
 - Sections: Tonight, Calendar (events and weather), Research (astronomy websites), Stellarium, Sky Map (PDF), Space News, Gallery (with a map of where each object is in the sky), Donations, About me.
-- Static site on GitHub Pages with no backend. GitHub Actions scripts refresh news and seeing data and build the gallery.
+- Static site on GitHub Pages with no backend. GitHub Actions scripts refresh the news and build the gallery.
 - Every visible text exists in both English and Greek, with a switch in the navigation.
 - Visitor statistics use GoatCounter only. Do not add other trackers.
 - The sky map PDF must not trigger a download unless the visitor presses the download button.
