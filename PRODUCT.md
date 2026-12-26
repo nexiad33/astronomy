@@ -36,7 +36,7 @@ One amateur's own photos and real observing practice in Rhodes, next to free too
 - Every visible text exists in both English and Greek, with a switch in the navigation.
 - Visitor statistics use GoatCounter only. Do not add other trackers.
 - The sky map PDF must not trigger a download unless the visitor presses the download button.
-- External services in use: Stellarium, Open-Meteo, BigDataCloud, timeanddate.com news, pdf.js from cdnjs.
+- External services in use: Stellarium, Open-Meteo (ECMWF model), Windy cloud map, BigDataCloud, timeanddate.com news, pdf.js from cdnjs.
 
 ## Brand Commitments
 
