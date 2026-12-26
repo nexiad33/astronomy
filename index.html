@@ -204,10 +204,9 @@ html.pfull-on{overflow:hidden}
 /* ===== NEWS: newest story is large ===== */
 #newsGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px;min-height:240px;align-content:start}
 #newsGrid .card{color:var(--text);display:block}
-.nthumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--inset);border-radius:14px;margin-bottom:10px;border:1px solid var(--line)}
 #newsGrid small{color:var(--muted)}#newsGrid h3{font-size:var(--t-l);margin-top:2px}#newsGrid .card:hover h3{color:var(--accent)}
-#newsGrid .card:first-child{grid-column:span 2;grid-row:span 2}#newsGrid .card:first-child h3{font-size:var(--t-h2)}
-@media(max-width:62.5em){#newsGrid{grid-template-columns:1fr 1fr}#newsGrid .card:first-child{grid-row:auto}}
+#newsGrid .card:first-child{grid-column:span 2}#newsGrid .card:first-child h3{font-size:var(--t-h2)}
+@media(max-width:62.5em){#newsGrid{grid-template-columns:1fr 1fr}}
 @media(max-width:38.75em){#newsGrid{grid-template-columns:1fr}#newsGrid .card:first-child{grid-column:auto}#newsGrid .card:first-child h3{font-size:var(--t-h3)}}
 /* ===== GALLERY ===== */
 .g-bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:20px 0}
@@ -310,7 +309,7 @@ footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:va
 .mbox,.locdd{border-color:var(--accent)}
 .panel{border-radius:24px;padding:clamp(18px,3vw,36px)}
 #sites.panel{padding-block:8px 20px}
-#newsGrid .card{padding:10px 10px 16px;border-radius:18px}#newsGrid .nthumb{border-radius:11px}#newsGrid .b{padding:0 6px}
+#newsGrid .card{padding:16px;border-radius:18px}
 #newsGrid .card:hover{border-color:var(--accent)}
 /* ===== SCROLL REVEAL: blocks rise softly into place the first time they reach the screen (script near the end) ===== */
 .rv{opacity:0;transform:translateY(12px);transition:opacity .5s cubic-bezier(.2,.65,.2,1),transform .5s cubic-bezier(.2,.65,.2,1)}
@@ -562,7 +561,7 @@ fetch("news.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{news=d;renderNe
 function renderNews(){
  const g=document.getElementById("newsGrid");
  document.getElementById("newsDate").textContent=news.updated?"("+news.updated.split("-").reverse().join("-")+")":"";
- g.innerHTML=news.items.length?news.items.map(n=>`<a class="card" target="_blank" rel="noopener" href="${esc(n.url)}">${n.image?`<img class="nthumb" loading="lazy" referrerpolicy="no-referrer" src="${esc(n.image)}" alt="">`:""}<div class="b"><small>${esc(n.date||"")}</small><h3>${esc(n.title)}</h3></div></a>`).join(""):`<a class="card" target="_blank" rel="noopener" href="https://www.timeanddate.com/news/astronomy/"><div class="b"><h3>${t("news_empty")}</h3></div></a>`}
+ g.innerHTML=news.items.length?news.items.map(n=>`<a class="card" target="_blank" rel="noopener" href="${esc(n.url)}"><div class="b"><small>${esc(n.date||"")}</small><h3>${esc(n.title)}</h3></div></a>`).join(""):`<a class="card" target="_blank" rel="noopener" href="https://www.timeanddate.com/news/astronomy/"><div class="b"><h3>${t("news_empty")}</h3></div></a>`}
 
 /* ===== GALLERY ===== */
 let gal={},cur="",galState="";   // "" while loading, then "ok" or "fail"
