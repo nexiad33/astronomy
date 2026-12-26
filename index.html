@@ -187,6 +187,7 @@ h2{font-size:clamp(2rem,4.2vw,3rem);letter-spacing:-.015em}
 .wxh{display:flex;justify-content:space-between;align-items:center}.wxh b{font-family:var(--display);font-weight:500;font-size:var(--t-l);text-transform:capitalize}
 .bar2{height:5px;border-radius:3px;background:var(--line);margin:12px 0 8px;overflow:hidden}.bar2 i{display:block;height:100%}
 .wxc .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:var(--t-s);padding:4px 0}.wxc .row span{color:var(--muted)}.wxc .row b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tn-chips :is(a,button){position:relative;background:none;color:var(--blue);cursor:pointer}.tn-chips :is(a,button):hover{border-color:var(--accent)}.tn-chips :is(a,button)::after{content:"";position:absolute;inset:-7px 0}
 .tn-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1 1 200px;min-width:0}
 #mbNote{margin-top:-14px}.wxc .row a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 /* ===== WEBSITES: a directory ===== */
@@ -323,6 +324,8 @@ footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:va
 /* ===== SCROLL REVEAL: blocks rise softly into place the first time they reach the screen (script near the end) ===== */
 .rv{opacity:0;transform:translateY(12px);transition:opacity .5s cubic-bezier(.2,.65,.2,1),transform .5s cubic-bezier(.2,.65,.2,1)}
 .rv.in{opacity:1;transform:none}
+/* a frame opened full screen before it was scrolled to */
+.rv:has(>.pfull){opacity:1;transform:none;transition:none}
 /* on page load the title, text, buttons and the Tonight card arrive one after another */
 .hero>*,.tonight{animation:rise .8s cubic-bezier(.2,.65,.2,1) both}
 .hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.tonight{animation-delay:.24s}
@@ -735,7 +738,7 @@ function renderTonight(){
  const dot=v=>v>=4?"var(--good)":v>=3?"var(--fair)":"var(--poor)";calcCd();
  const head=`<div class="tn-head"><div><h2>${t("tonight")}</h2><div class="tn-where"><button type="button" class="tn-loc" title="${t("loc_change")}">${esc(place())}</button>, ${new Date(noon).toLocaleDateString(locale(),{timeZone:TZ,weekday:"long",day:"numeric",month:"long"})}</div></div>
   <div class="tn-cd" id="tnCd"><small></small><b></b></div>
-  <div class="tn-chips">${w?`<span class="chip" style="--c:${w.c<25?"var(--good)":w.c<60?"var(--fair)":"var(--poor)"}">${t(w.c<25?"r_good":w.c<60?"r_fair":"r_poor")}, ${t("cloud")} ${w.c}%</span>`:""}
+  <div class="tn-chips">${w?`<button type="button" class="chip tn-cloud" title="${t("windy_h")}" style="--c:${w.c<25?"var(--good)":w.c<60?"var(--fair)":"var(--poor)"}">${t(w.c<25?"r_good":w.c<60?"r_fair":"r_poor")}, ${t("cloud")} ${w.c}%</button>`:""}
   ${mb?mb.map((v,i)=>`<a class="chip" style="--c:${dot(v)}" href="${mbUrl()}" target="_blank" rel="noopener">Meteoblue Index ${i+1}: ${v}/5</a>`).join(""):w&&w.e?`<span class="chip" style="--c:${dot(w.e)}">${t("seeing")} (${t("est")}): ${w.e}/5</span>`:""}</div>
   <div class="tn-moon">${moonSVG(p,52)}<div><b>${PH[lang][Math.round(p*8)%8]}</b><span>${((1-Math.cos(e))*50).toFixed(1)}% ${t("illum")}</span></div></div></div>`;
  if(!sun.down||!sun.up){tonight.innerHTML=head;tickCd();return}
@@ -751,7 +754,9 @@ function renderTonight(){
  tonight.innerHTML=head+`<div class="tn-sky" aria-hidden="true"><div class="tn-band" style="background:linear-gradient(90deg,${grad})"></div><div class="tn-up">${up.map(u=>`<i style="left:${pc(u[0])}%;width:${pc(u[1])-pc(u[0])}%"></i>`).join("")}${ml}</div>${now>a&&now<b?`<div class="tn-now" style="left:${pc(now)}%"></div>`:""}</div>
   <div class="tn-times">${cell("sunset",sun.down)}${cell("dark_from",dk.down)}${cell("dark_to",dk.up)}${cell("sunrise",sun.up)}</div>
   <div class="tn-foot"><span><i class="tn-key"></i>${t("moon_up")}</span></div>`;tickCd()}
-tonight.onclick=e=>{if(!e.target.closest(".tn-loc"))return;locIn.scrollIntoView({block:"center"});locIn.focus({preventScroll:true})};
+/* the cloud label opens the Windy map over the page, for the chosen place */
+tonight.onclick=e=>{if(e.target.closest(".tn-cloud")){pfull(windyFrame,1);pfClose.focus();return}
+ if(!e.target.closest(".tn-loc"))return;locIn.scrollIntoView({block:"center"});locIn.focus({preventScroll:true})};
 setInterval(renderTonight,6e4);setTimeout(()=>tonight.classList.remove("intro"),5000);
 
 /* ===== COUNTDOWN: live time until astronomical darkness starts (the Sun 18° below the horizon), or until it ends ===== */
