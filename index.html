@@ -66,24 +66,26 @@ b,strong{font-weight:600}small{font-size:var(--t-s)}
 [data-theme=light]:not(.red) #neb{opacity:.14}
 /* Screen widths are written in em (16px each), so a visitor with larger text gets the roomier layout sooner */
 /* ===== NAV ===== */
-nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);background:var(--navbg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 clamp(16px,3vw,56px);background:var(--navbg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .logo{display:block;line-height:0;flex:none}.logo img{height:52px;width:52px;border-radius:50%;background:#000}
-nav ul{display:flex;min-height:38px;gap:4px;list-style:none;align-items:center}
-nav ul a{display:block;color:var(--muted);font-size:var(--t-m);padding:7px 13px;border-radius:99px;white-space:nowrap}
+nav ul{display:flex;flex:1;justify-content:center;gap:clamp(2px,.7vw,14px);list-style:none;align-items:center}
+nav ul a{display:block;color:var(--muted);font-size:var(--t-m);padding:10px 14px;border-radius:99px;white-space:nowrap}
 nav ul a:hover{color:var(--text)}
 nav ul a.on{color:var(--text);background:var(--sel);box-shadow:inset 0 0 0 1px var(--line)}
-.tools{display:flex;gap:8px;margin-left:auto}
-.tools button,#burger{height:40px;min-width:40px;padding:0 10px;display:grid;place-items:center;background:none;border:1px solid var(--line);border-radius:99px;font-size:var(--t-m);line-height:1}
-.tools button:hover,#burger:hover{border-color:var(--accent)}
-/* the clock: a dial and the digits. Phones get a smaller dial with the seconds below the hours; up to 344px and on the narrowest PC header only the digits fit */
-#clock{display:flex;align-items:center;gap:8px;margin-right:4px;font-size:var(--t-m);line-height:1.1;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}#clock b{font-weight:600}
+.tools{display:flex;align-items:center;gap:10px;margin-left:auto}
+.tools button{height:44px;min-width:44px;padding:0 10px;display:grid;place-items:center;background:none;border:1px solid var(--line);border-radius:99px;font-size:var(--t-m);line-height:1}
+.tools button:hover{border-color:var(--accent)}
+/* the clock: a dial and the digits, always in one line */
+#clock{display:flex;align-items:center;gap:10px;margin-right:10px;font-size:var(--t-l);line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}#clock b{font-weight:600}
 #clock svg{width:40px;height:40px;fill:none;stroke:var(--muted);stroke-width:1.2}#clock .fc{fill:var(--inset);stroke:var(--line);stroke-width:1.5}#clock .hd{stroke:var(--text);stroke-linecap:round}#clock .sc{stroke:var(--accent)}#clock .pin{fill:var(--accent);stroke:none}
-@media(max-width:27em){#clock{gap:5px;font-size:var(--t-s)}#clock svg{width:32px;height:32px}#clock span{display:block}}@media(max-width:24em){nav{gap:8px}.tools{gap:4px}}@media(max-width:21.5em){#clock{margin-right:0}#clock svg{display:none}}@media(min-width:75.01em) and (max-width:80em){#clock svg{display:none}}
+/* phones: the clock moves next to the logo, the language and theme buttons go in the menu (see toolsHome) */
+@media(max-width:38.75em){nav{gap:12px}.tools{flex:1}#clock{gap:8px;margin-right:auto}#clock svg{width:34px;height:34px}}@media(max-width:19.5em){nav{gap:8px}#clock svg{display:none}}
+#menu button:is(#lang,#theme){display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 14px;border:0;background:none;color:var(--muted);font-size:var(--t-l);text-align:left}#menu #theme::after{content:attr(aria-label)}#menu #lang::after{content:"Ελληνικά"}:lang(el) #menu #lang::after{content:"English"}
 #night i{width:14px;height:14px;border-radius:50%;background:#e5342b}
 #night[aria-pressed=true]{border-color:#e5342b;box-shadow:0 0 0 2px #e5342b}
 #burger{display:none;font-size:1.3rem}
-@media(max-width:92em){nav ul a{font-size:var(--t-m);padding:7px 8px}}
-@media(max-width:75em){#burger{display:grid}nav ul{display:none;position:absolute;top:var(--nav);left:0;right:0;flex-direction:column;align-items:stretch;background:var(--panel);border-bottom:1px solid var(--line);padding:10px var(--gut) 16px;max-height:calc(100vh - var(--nav));overflow:auto}nav ul.open{display:flex;animation:drop .2s cubic-bezier(.2,.65,.2,1)}nav ul a{font-size:var(--t-l);padding:11px 14px}}
+@media(max-width:92em){nav ul{gap:2px}nav ul a{padding:10px 9px}}
+@media(max-width:84em){#burger{display:grid}nav ul{display:none;position:absolute;top:var(--nav);left:0;right:0;flex-direction:column;justify-content:flex-start;align-items:stretch;background:var(--panel);border-bottom:1px solid var(--line);padding:10px var(--gut) 16px;max-height:calc(100vh - var(--nav));overflow:auto}nav ul.open{display:flex;animation:drop .2s cubic-bezier(.2,.65,.2,1)}nav ul a{font-size:var(--t-l);padding:11px 14px}}
 /* ===== SECTIONS ===== */
 /* every section gets the same space above and below (--sp), so the gaps between all categories are even */
 section{--sp:48px;padding:var(--sp) var(--pad);position:relative;background:var(--veil)}
@@ -531,6 +533,10 @@ function applyLang(){
 }
 document.getElementById("lang").onclick=()=>{lang=lang==="en"?"el":"en";try{localStorage.setItem("lang",lang)}catch(e){}applyLang()};
 const setMenu=o=>{menu.classList.toggle("open",o);burger.setAttribute("aria-expanded",o)};
+/* phones have no room for the language and theme buttons in the header, there they sit in the menu */
+const phone=matchMedia("(max-width:38.75em)"),toolsLi=document.createElement("li");menu.append(toolsLi);
+function toolsHome(){const L=document.getElementById("lang");if(phone.matches)toolsLi.append(L,theme);else{night.before(L);night.after(theme)}toolsLi.hidden=!phone.matches}
+toolsHome();phone.onchange=toolsHome;
 burger.onclick=()=>setMenu(!menu.classList.contains("open"));
 menu.onclick=()=>setMenu(false);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.classList.contains("open")){setMenu(false);burger.focus()}});
