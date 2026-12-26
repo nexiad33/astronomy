@@ -782,7 +782,12 @@ let wxToken=0,wxErr=false;
 /* meteoblue Index 1 and 2 for the ready places, from seeing.json (GitHub downloads it once per night). Their terms: non-commercial site and a direct link next to the data (the row label). They also ask for their logo, which the owner chose not to show.
    Average over the same dark hours as the forecast, or null when the place is not in the file or it has fewer than half of the hours */
 let mbHours={};
-fetch("seeing.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{mbHours=d.places||{};renderWx();renderTonight()}).catch(()=>{});
+function loadMb(){fetch("seeing.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{mbHours=d.places||{};renderWx();renderTonight()}).catch(()=>{})}
+loadMb();
+/* a page that stays open, or that you come back to, gets new numbers when they are older than 30 minutes */
+let wxAt=0;
+function freshen(){if(!document.hidden&&Date.now()-wxAt>18e5){loadWx();loadMb()}}
+setInterval(freshen,6e4);document.addEventListener("visibilitychange",freshen);
 function mbNight(w){
  const L=mbList(w),V=L.filter(x=>x[1]),avg=i=>(V.reduce((a,x)=>a+x[1][i],0)/V.length).toFixed(1);
  return V.length&&V.length*2>=L.length?[avg(0),avg(1)]:null}
@@ -804,7 +809,7 @@ function seeHr(H,j){
  const jet=Math.max(v[2][0],x[0],x[1]),sh=d(a,b)+d(b,c),sf=x[2];
  return 5-(jet<100?0:jet<150?.5:jet<200?1:jet<250?1.5:2)-(sh<100?0:sh<150?.5:1)-(sf<15?0:sf<25?.5:1)}
 function loadWx(){
- const tok=++wxToken;if(wxErr){wxErr=false;renderWx()}
+ const tok=++wxToken;wxAt=Date.now();if(wxErr){wxErr=false;renderWx()}
  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LNG}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,wind_speed_850hPa,wind_direction_850hPa,wind_speed_500hPa,wind_direction_500hPa,wind_speed_300hPa,wind_speed_250hPa,wind_direction_250hPa,wind_speed_200hPa&wind_speed_unit=kmh&timeformat=unixtime&timezone=GMT&forecast_days=8&models=ecmwf_ifs025`).then(r=>r.json()).then(om=>{
   if(tok!==wxToken)return;if(!om.hourly)throw om;
   const H=om.hourly,td=new Date().toLocaleDateString("sv-SE",{timeZone:TZ}).split("-").map(Number);wx=[];
@@ -813,7 +818,7 @@ function loadWx(){
    const a=dk.down||t0+21*36e5,b=dk.up||t0+27*36e5,o={n:0,c:0,l:0,m:0,h:0,t:0,r:0,w:0,g:0,s:0,sn:0};
    H.time.forEach((u,j)=>{const ts=u*1000;if(ts>=a-18e5&&ts<=b+18e5){o.n++;o.c+=H.cloud_cover[j];o.l+=H.cloud_cover_low[j];o.m+=H.cloud_cover_mid[j];o.h+=H.cloud_cover_high[j];o.t+=H.temperature_2m[j];o.r+=H.relative_humidity_2m[j];o.w+=H.wind_speed_10m[j];o.g=Math.max(o.g,H.wind_gusts_10m[j]);const e=seeHr(H,j);if(e!=null){o.s+=e;o.sn++}}});
    if(o.n){const r=v=>Math.round(v/o.n);wx.push({k:`${Y}-${String(M+1).padStart(2,"0")}-${String(Dd).padStart(2,"0")}`,ds:a,de:b,c:r(o.c),l:r(o.l),m:r(o.m),h:r(o.h),t:r(o.t),r:r(o.r),w:r(o.w),g:Math.round(o.g),e:o.sn?Math.round(o.s/o.sn):null})}}
-  renderWx();renderTonight()}).catch(()=>{if(tok===wxToken){wxErr=true;renderWx()}})}
+  renderWx();renderTonight()}).catch(()=>{if(tok===wxToken){wxErr=!wx.length;renderWx()}})}
 
 /* ===== LOCATION: default Rhodes, change with search or GPS (saved in the browser) ===== */
 /* the ready places: button id, text key, then the place. The names must match PLACES in fetch_seeing.py */
