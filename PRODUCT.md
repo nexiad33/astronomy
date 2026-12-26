@@ -25,7 +25,7 @@ One amateur's own photos and real observing practice in Rhodes, next to free too
 
 ## Operating Context
 
-- Visitors can change the location; Rhodes is the default and Monolithos, Rhodes is the second ready choice.
+- Visitors can change the location; Rhodes is the default and Monolithos, Rhodes and Rhodes Observatory are the other ready choices.
 - The owner's favourite observing spot is Monolithos, Rhodes (Bortle 3).
 - The owner adds photos to the `gallery/` folders and replaces `skymap.pdf` under the same name.
 

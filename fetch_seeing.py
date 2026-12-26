@@ -1,11 +1,12 @@
 # Software created by Giorgos Kontos via Python
-# Reads the free seeing forecast for Rhodes and Monolithos from meteoblue.com and saves seeing.json (Index 1 and 2 per hour).
+# Reads the free seeing forecast for the ready places of the website from meteoblue.com and saves seeing.json (Index 1 and 2 per hour).
 # Data by meteoblue.com: non-commercial use only, and the website must credit it with a direct link.
 # Run by GitHub Actions once a day, or manually: python fetch_seeing.py
 import json, re, sys, datetime, urllib.request
 
 BASE = "https://www.meteoblue.com/en/weather/outdoorsports/seeing/"
-PLACES = {"Rhodes, Greece": "rhodes_greece_400666", "Monolithos, Rhodes": "36.129N27.730E"}   # the names must match DEF and MONO in index.html
+PLACES = {"Rhodes, Greece": "rhodes_greece_400666", "Monolithos, Rhodes": "36.129N27.730E",
+          "Rhodes Observatory": "36.327N28.212E"}   # the names must match SPOTS in index.html
 # Index 1 and Index 2 are the first two coloured cells of the row that hold a number from 1 to 5
 pair = re.compile(r'<td class="coloured"[^>]*>\s*([1-5])\s*</td>\s*<td class="coloured"[^>]*>\s*([1-5])\s*</td>')
 
