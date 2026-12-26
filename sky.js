@@ -15,8 +15,8 @@ let W=0,H=0,stars=[],list=[],wait=1,last=0,mx=0,my=0,px=0,py=0;
 
 /* star colours as a telescope shows them: blue white, white, warm white, gold */
 const TINTS=[[196,216,255],[255,255,255],[255,255,255],[255,242,222],[255,212,160]];
-/* each star is a small glowing dot, painted once per colour and reused (much faster than drawing every glow) */
-const dot=TINTS.map(([r,g,b])=>{const s=document.createElement("canvas");s.width=s.height=32;const x=s.getContext("2d"),gr=x.createRadialGradient(16,16,0,16,16,16);
+/* each star is a small glowing dot (the last one, green, is the head of a shooting star), painted once per colour and reused (much faster than drawing every glow) */
+const dot=[...TINTS,[150,255,205]].map(([r,g,b])=>{const s=document.createElement("canvas");s.width=s.height=32;const x=s.getContext("2d"),gr=x.createRadialGradient(16,16,0,16,16,16);
  gr.addColorStop(0,`rgba(${r},${g},${b},1)`);gr.addColorStop(.2,`rgba(${r},${g},${b},.8)`);gr.addColorStop(.5,`rgba(${r},${g},${b},.15)`);gr.addColorStop(1,`rgba(${r},${g},${b},0)`);
  x.fillStyle=gr;x.fillRect(0,0,32,32);return s});
 /* the brightest stars get thin diffraction spikes, like in a photo through a reflector telescope */
@@ -37,7 +37,7 @@ function makeStars(){
 function spawn(){
  const a=(150-Math.random()*25)*Math.PI/180,v=700+Math.random()*600;      // falling down and to the left
  list.push({x:W*(.2+Math.random()*.9),y:H*Math.random()*.45,vx:Math.cos(a)*v,vy:Math.sin(a)*v,
-  len:110+Math.random()*160,life:.6+Math.random()*.7,w:1.2+Math.random()*1.4,t:0})}
+  len:110+Math.random()*160,life:.6+Math.random()*.7,w:.8+Math.random()*.9,b:.3+Math.random()*.35,t:0})}   // w: thickness, b: brightness
 
 function size(){
  const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(w===W&&h===H)return false;
@@ -67,11 +67,12 @@ function frame(now){
  if((wait-=dt)<=0){spawn();wait=GAP[0]+Math.random()*(GAP[1]-GAP[0])}
  list=list.filter(s=>(s.t+=dt)<s.life);
  for(const s of list){
-  const x=s.x+s.vx*s.t,y=s.y+s.vy*s.t,a=Math.sin(Math.PI*s.t/s.life),k=s.len*Math.min(1,s.t*4)/Math.hypot(s.vx,s.vy),
+  const x=s.x+s.vx*s.t,y=s.y+s.vy*s.t,a=s.b*Math.sin(Math.PI*s.t/s.life),v=Math.hypot(s.vx,s.vy),k=s.len*Math.min(1,s.t*4)/v,nx=-s.vy/v*s.w,ny=s.vx/v*s.w,
    tx=x-s.vx*k,ty=y-s.vy*k,g=c.createLinearGradient(x,y,tx,ty);
-  g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(.3,`rgba(180,208,255,${a*.6})`);g.addColorStop(1,"rgba(180,208,255,0)");
-  c.strokeStyle=g;c.lineWidth=s.w;c.lineCap="round";c.beginPath();c.moveTo(x,y);c.lineTo(tx,ty);c.stroke();
-  c.fillStyle=`rgba(255,255,255,${a})`;c.beginPath();c.arc(x,y,s.w,0,7);c.fill()}
+  /* real meteors glow green at the front (hot magnesium, nickel and oxygen) and the tail thins out to nothing */
+  g.addColorStop(0,`rgba(175,255,215,${a})`);g.addColorStop(.25,`rgba(105,225,165,${a*.55})`);g.addColorStop(1,"rgba(90,190,150,0)");
+  c.fillStyle=g;c.beginPath();c.moveTo(x+nx,y+ny);c.lineTo(tx,ty);c.lineTo(x-nx,y-ny);c.fill();
+  const h=s.w*7;c.globalAlpha=a;c.drawImage(dot[TINTS.length],x-h/2,y-h/2,h,h);c.globalAlpha=1}
 }
 
 if(still){const paint=()=>{if(size()){c.clearRect(0,0,W,H);drawStars(0)}};paint();addEventListener("resize",paint);return}
