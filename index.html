@@ -75,11 +75,11 @@ nav ul a.on{color:var(--text);background:var(--sel);box-shadow:inset 0 0 0 1px v
 .tools{display:flex;align-items:center;gap:10px;margin-left:auto}
 .tools button{height:44px;min-width:44px;padding:0 10px;display:grid;place-items:center;background:none;border:1px solid var(--line);border-radius:99px;font-size:var(--t-m);line-height:1}
 .tools button:hover{border-color:var(--accent)}
-/* the clock: a dial and the digits, always in one line */
-#clock{display:flex;align-items:center;gap:10px;margin-right:10px;font-size:var(--t-l);line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}#clock b{font-weight:600}
-#clock svg{width:40px;height:40px;fill:none;stroke:var(--muted);stroke-width:1.2}#clock .fc{fill:var(--inset);stroke:var(--line);stroke-width:1.5}#clock .hd{stroke:var(--text);stroke-linecap:round}#clock .sc{stroke:var(--accent)}#clock .pin{fill:var(--accent);stroke:none}
-/* phones: the clock moves next to the logo, the language and theme buttons go in the menu (see toolsHome) */
-@media(max-width:38.75em){nav{gap:12px}.tools{flex:1}#clock{gap:8px;margin-right:auto}#clock svg{width:34px;height:34px}}@media(max-width:19.5em){nav{gap:8px}#clock svg{display:none}}
+/* the clock: a dial, the time in one line and the date centred below it */
+#clock{display:flex;align-items:center;gap:10px;margin-right:10px;font-size:var(--t-l);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}#clock>span{display:grid;justify-items:center;gap:3px}#clock b{font-weight:600}#clock small{font-size:var(--t-s);font-weight:500;color:var(--accent)}
+#clock svg{width:48px;height:48px;fill:none;stroke:var(--muted);stroke-width:1.2}#clock .fc{fill:var(--inset);stroke:var(--line);stroke-width:1.5}#clock .hd{stroke:var(--text);stroke-linecap:round}#clock .sc{stroke:var(--accent)}#clock .pin{fill:var(--accent);stroke:none}
+/* phones: the clock sits in the middle, the language and theme buttons go in the menu (see toolsHome) */
+@media(max-width:38.75em){nav{gap:12px}.tools{flex:1}#clock{gap:8px;margin-inline:auto}#clock svg{width:40px;height:40px}}@media(max-width:21.5em){#clock svg{width:34px;height:34px}}@media(max-width:19.5em){nav{gap:8px}#clock svg{display:none}}
 #menu button:is(#lang,#theme){display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 14px;border:0;background:none;color:var(--muted);font-size:var(--t-l);text-align:left}#menu #theme::after{content:attr(aria-label)}#menu #lang::after{content:"Ελληνικά"}:lang(el) #menu #lang::after{content:"English"}
 #night i{width:14px;height:14px;border-radius:50%;background:#e5342b}
 #night[aria-pressed=true]{border-color:#e5342b;box-shadow:0 0 0 2px #e5342b}
@@ -393,7 +393,7 @@ footer{text-align:center;color:var(--muted);padding:30px var(--gut);font-size:va
     <li><a href="#donations" data-i="nav_don"></a></li>
     <li><a href="#about" data-i="nav_about"></a></li>
   </ul>
-  <div class="tools"><time id="clock"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="fc" cx="20" cy="20" r="18.5"/><circle cx="20" cy="20" r="14.5" pathLength="60" stroke-width="2" stroke-dasharray=".8 4.2" stroke-dashoffset=".4"/><path class="hd" d="M20 21V12" stroke-width="2.6"/><path class="hd" d="M20 21V7.5" stroke-width="1.8"/><path class="hd sc" d="M20 24V6"/><circle class="pin" cx="20" cy="20" r="1.6"/></svg><b></b></time>
+  <div class="tools"><time id="clock"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="fc" cx="20" cy="20" r="18.5"/><circle cx="20" cy="20" r="14.5" pathLength="60" stroke-width="2" stroke-dasharray=".8 4.2" stroke-dashoffset=".4"/><path class="hd" d="M20 21V12" stroke-width="2.6"/><path class="hd" d="M20 21V7.5" stroke-width="1.8"/><path class="hd sc" d="M20 24V6"/><circle class="pin" cx="20" cy="20" r="1.6"/></svg><span><b></b><small></small></span></time>
 
     <button id="lang">EL</button>
     <button id="night" aria-pressed="false"><i></i></button>
@@ -791,8 +791,8 @@ function tickCd(){
  const b=el.querySelector("b");b.textContent=v;b.hidden=!v}
 setInterval(tickCd,1000);
 /* the clock in the header shows the time of the chosen location, like all the other times of the page */
-(function tickClock(){const s=new Date().toLocaleTimeString("en-GB",{timeZone:TZ}),[h,m,c]=s.split(":").map(Number);
- clock.lastChild.innerHTML=`${s.slice(0,5)}<span>${s.slice(5)}</span>`;clock.querySelectorAll(".hd").forEach((e,i)=>e.setAttribute("transform",`rotate(${[h%12*30+m/2,m*6+c/10,c*6][i]} 20 20)`));
+(function tickClock(){const now=new Date(),s=now.toLocaleTimeString("en-GB",{timeZone:TZ}),[h,m,c]=s.split(":").map(Number);
+ clock.querySelector("b").textContent=s;clock.querySelector("small").textContent=now.toLocaleDateString(locale(),{timeZone:TZ,weekday:"short",day:"numeric",month:"short"}).replace(",","");clock.querySelectorAll(".hd").forEach((e,i)=>e.setAttribute("transform",`rotate(${[h%12*30+m/2,m*6+c/10,c*6][i]} 20 20)`));
  setTimeout(tickClock,1000-Date.now()%1000)})();
 
 /* ===== OBSERVING WEATHER (ECMWF model through Open-Meteo, the model Windy opens with): only the hours between "darkness starts" and "darkness ends" of each night ===== */
