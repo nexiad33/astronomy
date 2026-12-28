@@ -93,7 +93,7 @@ h2{font-size:clamp(2rem,4.2vw,3rem);letter-spacing:-.015em}
 .sub{color:var(--muted);margin:10px 0 28px;max-width:50ch;text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 20px;border-radius:99px;border:1px solid var(--accent);background:var(--accent);color:var(--onaccent);font-weight:600;font-size:var(--t-m)}
 .btn:hover{filter:brightness(1.1)}
-:is(.btn,.tools button,#burger,.mctl button,.g-arrow,#gviews button){transition:border-color .15s,color .15s,background-color .15s,scale .12s}:is(.btn,.tools button,#burger,.mctl button,.g-arrow,#gviews button):active{scale:.96}
+:is(.btn,.tools button,#burger,.mctl button,.mb-go,.g-arrow,#gviews button){transition:border-color .15s,color .15s,background-color .15s,scale .12s}:is(.btn,.tools button,#burger,.mctl button,.mb-go,.g-arrow,#gviews button):active{scale:.96}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--text)}
 .btn.ghost:hover{border-color:var(--accent);filter:none}
 /* the Best night button: the Moon of that night, the date and its clear hours */
@@ -170,7 +170,7 @@ h2{font-size:clamp(2rem,4.2vw,3rem);letter-spacing:-.015em}
 #cEvents b{flex:0 0 4.2em;font-weight:600;font-variant-numeric:tabular-nums}#cEvents span{min-width:0;overflow-wrap:anywhere;display:flex;align-items:center;gap:8px;line-height:1.3}#cEvents span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
 @media(max-width:38.75em){.days,.dow{gap:3px}.dow span{font-size:var(--t-xs)}.day{min-height:88px;padding:5px 3px;gap:4px;align-items:center;border-radius:9px}.dtop b{font-size:var(--t-m)}.dtop em{display:none}.drow{align-items:center;gap:1px}.drow img{width:30px;height:30px}.ptxt span{font-size:var(--t-xs)}.ptxt i{display:none}}
 /* fingers need larger buttons than a mouse */
-@media(pointer:coarse){.tools button,#burger,.mctl button,.g-mapctl button{min-width:44px;min-height:44px}}
+@media(pointer:coarse){.tools button,#burger,.mctl button,.mb-go,.g-mapctl button{min-width:44px;min-height:44px}}
 /* ===== DAY POPUP ===== */
 .modal{position:fixed;inset:0;z-index:120;display:none;pointer-events:none;transition:display .14s allow-discrete,background-color .14s}.modal.on{display:block}
 /* it closes faster than it opens; older browsers close it at once */
@@ -180,7 +180,10 @@ h2{font-size:clamp(2rem,4.2vw,3rem);letter-spacing:-.015em}
 .modal.dim .mbox{position:relative;left:auto!important;top:auto!important}
 @keyframes drop{from{transform:translateY(-8px);opacity:0}}
 @keyframes mpop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
-.mctl{display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px}.mctl button{background:none;border:1px solid var(--line);border-radius:50%;width:34px;height:34px;line-height:1}.mctl button:hover{border-color:var(--accent)}
+.mctl{display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px}.mctl button{background:none;border:1px solid var(--line);border-radius:50%;width:34px;height:34px;line-height:1}.mctl button:hover,.mb-go:hover{border-color:var(--accent)}
+.mb-tb{display:flex;align-items:center;gap:10px}.mb-tb table{flex:1;min-width:0}.mb-go{flex:none;background:none;border:1px solid var(--line);border-radius:50%;width:34px;height:34px;line-height:1}
+/* narrow phones: a slim arrow at the edge of the window leaves the width to the five cloud columns */
+@media(max-width:400px){.mb-tb{gap:4px}.mb-tb .mb-go{width:28px;min-width:28px;height:44px;border-radius:99px}.mb-go:first-child{margin-left:-12px}.mb-go:last-child{margin-right:-12px}#mbBody .mb-tb thead th{font-size:var(--t-xs)}}
 .mhead{display:flex;gap:14px;align-items:center}.mhead h3{font-size:var(--t-l);text-transform:capitalize}.mph{font-size:var(--t-m);font-weight:600}.msub{color:var(--muted);font-size:var(--t-s)}
 .pev{display:inline-block;background:var(--accent);color:var(--onaccent);font-weight:600;border-radius:99px;padding:5px 14px;margin-top:12px;font-size:var(--t-m)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
@@ -767,7 +770,7 @@ function renderTonight(){
  const head=`<div class="tn-head"><div><h2>${t("tonight")}</h2><div class="tn-where"><button type="button" class="tn-loc" title="${t("loc_change")}">${esc(place())}</button>, ${new Date(noon).toLocaleDateString(locale(),{timeZone:TZ,weekday:"long",day:"numeric",month:"long"})}</div></div>
   <div class="tn-cd" id="tnCd"><small></small><b></b></div>
   <div class="tn-chips">${w?`<button type="button" class="chip tn-cloud" title="${t("cl_title")}" style="--c:${w.c<25?"var(--good)":w.c<60?"var(--fair)":"var(--poor)"}">${t(w.c<25?"r_good":w.c<60?"r_fair":"r_poor")}, ${t("cloud")} ${w.c}%</button>`:""}
-  ${mb?mb.map((v,i)=>`<button type="button" class="chip tn-mb" title="${t("mb_title")}" style="--c:${dot(v)}">Meteoblue Index ${i+1}: ${v}/5</button>`).join(""):w&&w.e?`<span class="chip" style="--c:${dot(w.e)}">${t("seeing")} (${t("est")}): ${w.e}/5</span>`:""}</div>
+  ${mb?`<button type="button" class="chip tn-mb" title="${t("mb_title")}" style="--c:${dot((+mb[0]+ +mb[1])/2)}">Meteoblue Seeing: ${mb.join(" & ")}</button>`:w&&w.e?`<span class="chip" style="--c:${dot(w.e)}">${t("seeing")} (${t("est")}): ${w.e}/5</span>`:""}</div>
   <div class="tn-moon">${moonSVG(p,52)}<div><b>${PH[lang][Math.round(p*8)%8]}</b><span>${((1-Math.cos(e))*50).toFixed(1)}% ${t("illum")}</span></div></div></div>`;
  if(!sun.down||!sun.up){tonight.innerHTML=head;tickCd();return}
  const a=sun.down-18e5,b=sun.up+18e5,pc=ts=>((ts-a)/(b-a)*100).toFixed(2);
@@ -823,7 +826,10 @@ function mbList(w){const H=mbHours[LOCNAME],L=[];if(H)for(let ts=Math.ceil((w.ds
 let hrBack="";   /* the label that gets the focus back */
 function openHours(from,title,heads,rows,btn){
  hrBack=from;
- mbBody.innerHTML=`<h3 id="mbTitle">${t(title)}</h3><p>${esc(place())}</p><table><thead><tr>${[t("mb_hour"),...heads].map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(([ts,...c])=>`<tr><th scope="row">${hm(ts)}</th>${c.map(([v,col])=>`<td><i style="background:${col}"></i>${v}</td>`).join("")}</tr>`).join("")}</tbody></table>${btn}`;
+ /* the arrow to the other window: clouds > meteoblue, meteoblue < clouds. Places without meteoblue data have no arrow */
+ const cl=from===".tn-cloud",go=document.querySelector(cl?".tn-mb":".tn-cloud")?`<button type="button" class="mb-go" id="mbGo" aria-label="${t(cl?"mb_title":"cl_title")}">${cl?"&#8250;":"&#8249;"}</button>`:"";
+ mbBody.innerHTML=`<h3 id="mbTitle">${t(title)}</h3><p>${esc(place())}</p><div class="mb-tb">${cl?"":go}<table><thead><tr>${[t("mb_hour"),...heads].map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(([ts,...c])=>`<tr><th scope="row">${hm(ts)}</th>${c.map(([v,col])=>`<td><i style="background:${col}"></i>${v}</td>`).join("")}</tr>`).join("")}</tbody></table>${cl?go:""}</div>${btn}`;
+ if(go)mbGo.onclick=cl?openMb:openCloud;
  mbModal.classList.add("on");cover(true);focusOn(mbBox)}
 function openMb(){openHours(".tn-mb","mb_title",["Index 1","Index 2"],mbList(tnW).filter(x=>x[1]).map(([ts,v])=>[ts,...v.map(n=>[n+"/5",dot(n)])]),`<a class="btn ghost" href="${mbUrl()}" target="_blank" rel="noopener">${t("mb_open")}</a>`)}
 function openCloud(){
@@ -831,7 +837,8 @@ function openCloud(){
  openHours(".tn-cloud","cl_title",[t("cl_low"),t("cl_mid"),t("cl_high"),t("cl_all")],tnW.hrs.map(([ts,...c])=>[ts,...c.map(cell)]),`<button type="button" class="btn ghost" id="mbMap">${t("windy_h")}</button>`);
  mbMap.onclick=()=>{closeMb();pfull(windyFrame,1);pfClose.focus()}}
 function closeMb(){if(!mbModal.classList.contains("on"))return;mbModal.classList.remove("on");cover(false);document.querySelector(hrBack)?.focus({preventScroll:true})}
-mbClose.onclick=closeMb;mbModal.onclick=e=>{if(e.target===mbModal)closeMb()};addEventListener("keydown",e=>{if(e.key==="Escape")closeMb()});
+mbClose.onclick=closeMb;mbModal.onclick=e=>{if(e.target===mbModal)closeMb()};addEventListener("keydown",e=>{if(e.key==="Escape")closeMb();
+ if(mbModal.classList.contains("on")&&e.key===(hrBack===".tn-cloud"?"ArrowRight":"ArrowLeft"))document.getElementById("mbGo")?.click()});
 /* ===== BEST NIGHT: the longest run of at least 2 dark hours with few clouds and no strong gusts, for each of the 7 nights.
    Order: clouds and length first, then gusts, then seeing (the estimate, so all nights and places compare the same way). The Moon is shown but does not count */
 const BN_GUST=45; /* km/h, a telescope shakes too much above this */
