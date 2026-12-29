@@ -663,7 +663,7 @@ const evsOn=(y,m,d)=>[...RECUR.filter(e=>e[0]===m+1&&e[1]===d).map(e=>({n:e[lang
  ...ONEOFF.filter(e=>e[0]===y&&e[1]===m+1&&e[2]===d).map(e=>({n:e[lang==="el"?4:3],t:e[5]}))];
 
 /* ===== RENDER ===== */
-const now0=new Date();let cy=now0.getFullYear(),cm=now0.getMonth(),csel=now0.getDate(),wx=[];
+const now0=new Date();let cy=now0.getFullYear(),cm=now0.getMonth(),csel=now0.getDate(),wx=[],wxPrev=null; /* wxPrev: the night that began yesterday, for the Tonight card until sunrise */
 const locale=()=>lang==="el"?"el-GR":"en-GB";
 const TL={k:["Moon","Σελήνη"],m:["Meteor","Μετεωρίτες"],e:["Eclipse","Έκλειψη"],s:["Season","Εποχή"],p:["Planets","Πλανήτες"]};
 const chip=ty=>`<span class="chip" style="--c:${COL[ty]}">${TL[ty][lang==="el"?1:0]}</span>`;
@@ -765,7 +765,7 @@ function renderTonight(){
  const at=back=>{const [y,m,d]=key(now).split("-").map(Number),t0=dayStart(y,m-1,d-back);return{t0,sun:cross(sunAlt,-.833,t0+12*36e5,t0+36*36e5)}};
  introT+=+tonight.querySelector(".tn-band")?.getAnimations()[0]?.currentTime||0;tonight.style.setProperty("--t",Math.round(introT)+"ms");
  let n=at(1);if(!n.sun.up||now>n.sun.up)n=at(0); /* before sunrise we are still in last night */
- const {t0,sun}=n,noon=t0+12*36e5,e=elong(t0+DAY),p=e/(2*Math.PI),w=wx.find(x=>x.k===key(noon)),mb=w&&mbNight(w);tnW=w;renderBest(); /* the ready places show the meteoblue indexes, other places the estimate */
+ const {t0,sun}=n,noon=t0+12*36e5,e=elong(t0+DAY),p=e/(2*Math.PI),w=[wxPrev,...wx].find(x=>x?.k===key(noon)),mb=w&&mbNight(w);tnW=w;renderBest(); /* the ready places show the meteoblue indexes, other places the estimate */
  calcCd();
  const head=`<div class="tn-head"><div><h2>${t("tonight")}</h2><div class="tn-where"><button type="button" class="tn-loc" title="${t("loc_change")}">${esc(place())}</button>, ${new Date(noon).toLocaleDateString(locale(),{timeZone:TZ,weekday:"long",day:"numeric",month:"long"})}</div></div>
   <div class="tn-cd" id="tnCd"><small></small><b></b></div>
@@ -877,14 +877,14 @@ function seeHr(H,j){
  return 5-(jet<100?0:jet<150?.5:jet<200?1:jet<250?1.5:2)-(sh<100?0:sh<150?.5:1)-(sf<15?0:sf<25?.5:1)}
 function loadWx(){
  const tok=++wxToken;wxAt=Date.now();if(wxErr){wxErr=false;renderWx()}
- fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LNG}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,wind_speed_850hPa,wind_direction_850hPa,wind_speed_500hPa,wind_direction_500hPa,wind_speed_300hPa,wind_speed_250hPa,wind_direction_250hPa,wind_speed_200hPa&wind_speed_unit=kmh&timeformat=unixtime&timezone=GMT&forecast_days=8&models=ecmwf_ifs025`).then(r=>r.json()).then(om=>{
+ fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LNG}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,wind_speed_850hPa,wind_direction_850hPa,wind_speed_500hPa,wind_direction_500hPa,wind_speed_300hPa,wind_speed_250hPa,wind_direction_250hPa,wind_speed_200hPa&wind_speed_unit=kmh&timeformat=unixtime&timezone=GMT&past_days=1&forecast_days=8&models=ecmwf_ifs025`).then(r=>r.json()).then(om=>{
   if(tok!==wxToken)return;if(!om.hourly)throw om;
-  const H=om.hourly,td=new Date().toLocaleDateString("sv-SE",{timeZone:TZ}).split("-").map(Number);wx=[];
-  for(let i=0;i<7;i++){
+  const H=om.hourly,td=new Date().toLocaleDateString("sv-SE",{timeZone:TZ}).split("-").map(Number);wx=[];wxPrev=null;
+  for(let i=-1;i<7;i++){
    const D=new Date(Date.UTC(td[0],td[1]-1,td[2]+i)),Y=D.getUTCFullYear(),M=D.getUTCMonth(),Dd=D.getUTCDate(),t0=dayStart(Y,M,Dd),dk=cross(sunAlt,-18,t0+12*36e5,t0+36*36e5);
    const a=dk.down||t0+21*36e5,b=dk.up||t0+27*36e5,o={n:0,c:0,l:0,m:0,h:0,t:0,r:0,w:0,g:0,s:0,sn:0,hrs:[],xs:[]};
    H.time.forEach((u,j)=>{const ts=u*1000;if(ts>=a-18e5&&ts<=b+18e5){o.n++;o.hrs.push([ts,H.cloud_cover_low[j],H.cloud_cover_mid[j],H.cloud_cover_high[j],H.cloud_cover[j]]);o.c+=H.cloud_cover[j];o.l+=H.cloud_cover_low[j];o.m+=H.cloud_cover_mid[j];o.h+=H.cloud_cover_high[j];o.t+=H.temperature_2m[j];o.r+=H.relative_humidity_2m[j];o.w+=H.wind_speed_10m[j];o.g=Math.max(o.g,H.wind_gusts_10m[j]);const e=seeHr(H,j);if(e!=null){o.s+=e;o.sn++}o.xs.push([ts,H.cloud_cover[j],H.wind_gusts_10m[j],e])}});
-   if(o.n){const r=v=>Math.round(v/o.n);wx.push({k:`${Y}-${String(M+1).padStart(2,"0")}-${String(Dd).padStart(2,"0")}`,ds:a,de:b,c:r(o.c),l:r(o.l),m:r(o.m),h:r(o.h),t:r(o.t),r:r(o.r),w:r(o.w),g:Math.round(o.g),hrs:o.hrs,xs:o.xs,e:o.sn?Math.round(o.s/o.sn):null})}}
+   if(o.n){const r=v=>Math.round(v/o.n),w={k:`${Y}-${String(M+1).padStart(2,"0")}-${String(Dd).padStart(2,"0")}`,ds:a,de:b,c:r(o.c),l:r(o.l),m:r(o.m),h:r(o.h),t:r(o.t),r:r(o.r),w:r(o.w),g:Math.round(o.g),hrs:o.hrs,xs:o.xs,e:o.sn?Math.round(o.s/o.sn):null};if(i<0)wxPrev=w;else wx.push(w)}}
   renderWx();renderTonight()}).catch(()=>{if(tok===wxToken){wxErr=!wx.length;renderWx();renderBest()}})}
 
 /* ===== LOCATION: default Rhodes, change with search or GPS (saved in the browser) ===== */
@@ -893,7 +893,7 @@ const SPOTS=[["locReset","loc_reset",{name:"Rhodes, Greece",lat:36.43,lng:28.22,
  ["locMono","loc_mono",{name:"Monolithos, Rhodes",lat:36.129,lng:27.73,tz:"Europe/Athens"}],
  ["locObs","loc_obs",{name:"Rhodes Observatory",lat:36.327,lng:28.212,tz:"Europe/Athens"}]];
 function setLoc(o){LAT=o.lat;LNG=o.lng;TZ=o.tz;LOCNAME=o.name;try{localStorage.setItem("loc",JSON.stringify(o))}catch(e){}
- showLoc();refreshStellarium();refreshWindy();wx=[];renderWx();renderCal();renderTonight();loadWx();renderLinks();renderGallery()}
+ showLoc();refreshStellarium();refreshWindy();wx=[];wxPrev=null;renderWx();renderCal();renderTonight();loadWx();renderLinks();renderGallery()}
 /* the ready places are written in the language of the page; other places keep the name the search gave */
 function place(){const s=SPOTS.find(s=>s[2].name===LOCNAME);return s?t(s[1]):LOCNAME}
 function showLoc(){clock.title=`${t("clock")}: ${place()}`;locName.textContent=place();SPOTS.forEach(([id,,p])=>document.getElementById(id).setAttribute("aria-pressed",p.name===LOCNAME))}

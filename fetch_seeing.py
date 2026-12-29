@@ -27,6 +27,19 @@ def read(url):
         print("Could not read the seeing table. Page size:", len(html)); sys.exit(1)   # makes the Action fail visibly
     return hours
 
-places = {name: read(BASE + path) for name, path in PLACES.items()}
+def keep(old, new, today):
+    """Adds the saved hours since yesterday: meteoblue drops past hours, but the website shows last night until sunrise."""
+    since = (today - datetime.timedelta(days=1)).isoformat()
+    return {**{h: v for h, v in old.items() if h >= since}, **new}
+
+# self-check: old hours go, last night stays, new values win
+assert keep({"2026-12-28 23": [1, 1], "2026-12-29 20": [2, 2], "2026-12-30 05": [3, 3]}, {"2026-12-30 05": [4, 4]},
+            datetime.date(2026, 12, 30)) == {"2026-12-29 20": [2, 2], "2026-12-30 05": [4, 4]}
+
+try:
+    saved = json.load(open("seeing.json", encoding="utf-8"))["places"]
+except (OSError, ValueError, KeyError):
+    saved = {}   # no usable file yet: start with the new hours only
+places = {name: keep(saved.get(name, {}), read(BASE + path), datetime.date.today()) for name, path in PLACES.items()}
 out = {"updated": datetime.date.today().isoformat(), "places": places}
 open("seeing.json", "w", encoding="utf-8").write(json.dumps(out, separators=(",", ":")))
