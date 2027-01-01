@@ -228,7 +228,7 @@ One long page with a fixed menu (68px). Content sits in a 1240px column with a f
 
 Grids are dense inside and generous outside. Calendar days sit 6px apart, weather cards 10px apart in columns of at least 250px, news cards 18px by 28px with the newest story at double width. The gallery offers a stage with a 360px information panel, a mosaic with rows of equal height and a sky map.
 
-Breakpoints are written in em, so larger text gets the roomier layout sooner. At normal text size the main ones are 1200px (the menu folds into a button), 1000px (compact calendar, two news columns), 900px (the gallery stacks) and 620px (phones). About stacks at 760px.
+Breakpoints are written in em, so larger text gets the roomier layout sooner. At normal text size the main ones are 1488px (the menu folds into a button), 1000px (compact calendar, two news columns), 900px (the gallery stacks) and 620px (phones). About stacks at 760px.
 
 ## Elevation & Depth
 
